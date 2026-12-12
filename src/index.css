@@ -1,0 +1,94 @@
+@import "tailwindcss";
+
+@layer base {
+  html {
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    scroll-behavior: smooth;
+  }
+
+  .font-mono {
+    font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+.tactical-grid-light {
+  background-image:
+    linear-gradient(to right, rgba(15, 23, 42, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(15, 23, 42, 0.04) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+.preserve-3d {
+  transform-style: preserve-3d;
+}
+
+.backface-hidden {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.rotate-y-180 {
+  transform: rotateY(180deg);
+}
+
+@keyframes hero-card-float {
+  0%, 100% {
+    transform: rotateX(4deg) rotateY(-7deg) translateY(0px);
+  }
+  50% {
+    transform: rotateX(6deg) rotateY(-4deg) translateY(-6px);
+  }
+}
+
+@keyframes luminous-border-flow {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+.hero-float-card {
+  animation: hero-card-float 6s ease-in-out infinite;
+  transform-style: preserve-3d;
+}
+
+.hero-float-delay-1 {
+  animation-delay: 0s;
+}
+
+.hero-float-delay-2 {
+  animation-delay: -2s;
+}
+
+.hero-float-delay-3 {
+  animation-delay: -4s;
+}
+
+.luminous-border-bg {
+  background: linear-gradient(
+    125deg,
+    rgba(56, 189, 248, 0.9),
+    rgba(37, 99, 235, 0.45),
+    rgba(139, 92, 246, 0.85),
+    rgba(56, 189, 248, 0.9)
+  );
+  background-size: 240% 240%;
+  animation: luminous-border-flow 5s ease infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
