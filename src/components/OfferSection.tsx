@@ -130,7 +130,7 @@ export const OfferSection: React.FC<OfferSectionProps> = ({ onOpenCheckout }) =>
               {!upsellImgError && (
                 <div className="flex items-center gap-4 py-3 mb-4 border-t border-slate-800/80">
                   <img
-                    src="/assets/aistudio/upsell_hooks_prompts_a8ebaadb.png"
+                    src="/assets/aistudio/upsell_hooks_prompts_a8ebaadb.webp"
                     alt="Mockup 3D del Pack Acelerador IA: 50 Hooks Probados + Prompts Maestros de IA"
                     referrerPolicy="no-referrer"
                     decoding="async"

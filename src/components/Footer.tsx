@@ -13,8 +13,14 @@ export const Footer: React.FC<FooterProps> = ({ onOpenCheckout, onOpenLegalDoc, 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-6 pb-8 border-b border-slate-200">
           <div>
-            <div className="text-base font-extrabold text-[#0F172A] tracking-tight mb-1.5">
-              Sinergia Digital
+            <div className="inline-flex items-center gap-2.5 text-base font-extrabold text-[#0F172A] tracking-tight mb-1.5">
+              <img
+                src="/assets/aistudio/favicon_a338cf28.png"
+                alt="Isotipo Sinergia Digital"
+                referrerPolicy="no-referrer"
+                className="w-6 h-6 object-contain shrink-0"
+              />
+              <span>Sinergia Digital</span>
             </div>
             <p className="text-slate-500 text-xs max-w-md">
               El Atajo de Meta Ads · Sistema práctico en 3 Planos Tácticos PDF para Web y Mensajes.

@@ -21,7 +21,7 @@ export const BlueprintsSection: React.FC = () => {
       title: 'Arquitectura ABO y CBO para Web y Mensajes',
       summary:
         'El diagrama paso a paso para lanzar las 2 campañas más rentables sin desperdiciar presupuesto en estructuras complejas.',
-      mockupSrc: '/assets/aistudio/mockup_plano_1_372c48c8.png',
+      mockupSrc: '/assets/aistudio/mockup_plano_1_372c48c8.webp',
       mockupAlt: 'Mockup 3D de la Guía Táctica 01: Arquitectura Exacta ABO y CBO de Sinergia Digital',
       bullets: [
         'Montaje exacto para Ventas al Sitio Web (CAPI) y Mensajes (WhatsApp / Instagram Direct)',
@@ -35,7 +35,7 @@ export const BlueprintsSection: React.FC = () => {
       title: 'Matriz de ángulos, 4 niveles y planilla de 12 anuncios',
       summary:
         'Dejá de subir anuncios aislados: ordená tus creativos por intención real de compra para productos físicos o servicios.',
-      mockupSrc: '/assets/aistudio/mockup_plano_2_70d8de03.png',
+      mockupSrc: '/assets/aistudio/mockup_plano_2_70d8de03.webp',
       mockupAlt: 'Mockup 3D de la Guía Táctica 02: Ángulos, Niveles y Creativos que Venden de Sinergia Digital',
       bullets: [
         'Ángulos psicológicos (Dolor, Deseo, Objeción, Diferencial) cruzados con 4 niveles de consciencia',
@@ -49,7 +49,7 @@ export const BlueprintsSection: React.FC = () => {
       title: 'Tableros de KPIs, semáforos y diccionario de términos',
       summary:
         'Leé tu cuenta en 2 minutos sabiendo exactamente qué significa cada número y qué botón tocar según el caso.',
-      mockupSrc: '/assets/aistudio/mockup_plano_3_dab7ee0a.png',
+      mockupSrc: '/assets/aistudio/mockup_plano_3_dab7ee0a.webp',
       mockupAlt: 'Mockup 3D de la Guía Táctica 03: Tableros de KPIs y Semáforos de Decisión de Sinergia Digital',
       bullets: [
         'Guía de Personalizar columnas, Comparar períodos iguales y Ver gráficos antes de decidir',
@@ -154,7 +154,7 @@ export const BlueprintsSection: React.FC = () => {
             <div className="shrink-0 flex items-center justify-center">
               {!failedImages['bonus'] ? (
                 <img
-                  src="/assets/aistudio/bonus_guiones_de_cierre_c96091b1.png"
+                  src="/assets/aistudio/bonus_giones_de_cierre_blanco_9542916a.webp"
                   alt="Mockup 3D del Bonus 01: Guiones de Cierre por WhatsApp e Instagram de Sinergia Digital"
                   referrerPolicy="no-referrer"
                   decoding="async"
@@ -349,7 +349,7 @@ export const BlueprintsSection: React.FC = () => {
             <div className="lg:col-span-5 flex items-center justify-center">
               {!failedImages['bonus2'] ? (
                 <img
-                  src="/assets/aistudio/mockup_calculadora_2e5a24f5.png"
+                  src="/assets/aistudio/mockup_calculadora_blanca_afd39669.webp"
                   alt="Mockup 3D de la Mini App Calculadora de Márgenes y Semáforo Real de Decisión de Sinergia Digital"
                   referrerPolicy="no-referrer"
                   decoding="async"

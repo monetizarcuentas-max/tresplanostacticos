@@ -9,13 +9,19 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenCheckout, onNavigateHome }
   return (
     <header className="sticky top-0 z-40 w-full bg-white/95 backdrop-blur-md border-b border-slate-200">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-8">
-        {/* Zone 1: Wordmark */}
+        {/* Zone 1: Wordmark + Isotipo */}
         <a
           href="#"
           onClick={() => onNavigateHome?.()}
-          className="text-base sm:text-lg font-extrabold tracking-tight text-[#0F172A] hover:text-[#1E40AF] transition-colors whitespace-nowrap shrink-0"
+          className="inline-flex items-center gap-2.5 text-base sm:text-lg font-extrabold tracking-tight text-[#0F172A] hover:text-[#1E40AF] transition-colors whitespace-nowrap shrink-0"
         >
-          Sinergia Digital
+          <img
+            src="/assets/aistudio/favicon_a338cf28.png"
+            alt="Isotipo Sinergia Digital"
+            referrerPolicy="no-referrer"
+            className="w-7 h-7 object-contain shrink-0"
+          />
+          <span>Sinergia Digital</span>
         </a>
 
         {/* Zone 2: 5 concise single-line nav links */}

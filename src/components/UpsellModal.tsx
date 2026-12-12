@@ -51,7 +51,7 @@ export const UpsellModal: React.FC<UpsellModalProps> = ({
         <div className="p-4 sm:p-5 rounded-2xl bg-[#F8FAFC] border border-[#1E40AF]/20 mb-5 flex flex-col sm:flex-row items-center gap-4">
           {!imgError && (
             <img
-              src="/assets/aistudio/upsell_hooks_prompts_a8ebaadb.png"
+              src="/assets/aistudio/upsell_hooks_prompts_a8ebaadb.webp"
               alt="Mockup 3D del Pack Acelerador IA: 50 Hooks Probados + Prompts Maestros de IA"
               referrerPolicy="no-referrer"
               decoding="async"
