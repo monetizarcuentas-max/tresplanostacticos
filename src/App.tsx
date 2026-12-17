@@ -1,158 +1,213 @@
 import React, { useState, useEffect } from 'react';
 import { Navbar } from './components/Navbar';
-import { Hero } from './components/Hero';
-import { ManifestoSection } from './components/ManifestoSection';
-import { CapabilitiesSection } from './components/CapabilitiesSection';
-import { BlueprintsSection } from './components/BlueprintsSection';
-import { ResultsSection } from './components/ResultsSection';
-import { OfferSection } from './components/OfferSection';
-import { GuaranteeSection } from './components/GuaranteeSection';
-import { FaqSection } from './components/FaqSection';
 import { Footer } from './components/Footer';
-import { CheckoutModal } from './components/CheckoutModal';
-import { UpsellModal } from './components/UpsellModal';
+import { MobileStickyCta } from './components/MobileStickyCta';
 import { LegalDocumentView, type LegalDocType } from './components/LegalDocumentView';
+import { LongLandingPage } from './pages/LongLandingPage';
+import { ShortLandingPage } from './pages/ShortLandingPage';
+import { PaymentPage, type CheckoutOrderData } from './pages/PaymentPage';
+import { ThankYouPage } from './pages/ThankYouPage';
 
-const getLegalDocFromLocation = (): LegalDocType | null => {
-  const hash = window.location.hash.replace('#', '').toLowerCase();
+type PageRoute =
+  | 'home'
+  | 'larga'
+  | 'corta'
+  | 'pago'
+  | 'gracias'
+  | LegalDocType;
+
+type LandingPath = '/' | '/larga' | '/corta';
+
+const getRouteFromLocation = (): PageRoute => {
   const path = window.location.pathname.replace(/^\/+|\/+$/g, '').toLowerCase();
-  const candidate = hash || path;
-  if (candidate === 'privacidad' || candidate === 'terminos' || candidate === 'garantias') {
-    return candidate;
+  const hash = window.location.hash.replace('#', '').toLowerCase();
+
+  if (path === 'larga') return 'larga';
+  if (path === 'corta') return 'corta';
+  if (path === 'pago' || path === 'checkout') return 'pago';
+  if (path === 'gracias') return 'gracias';
+  if (path === 'privacidad' || path === 'terminos' || path === 'garantias') {
+    return path;
   }
+
+  if (hash === 'privacidad' || hash === 'terminos' || hash === 'garantias') {
+    return hash;
+  }
+  if (hash === 'politica-garantias') {
+    return 'garantias';
+  }
+
+  return 'home';
+};
+
+const getLandingPathFromRoute = (route: PageRoute): LandingPath | null => {
+  if (route === 'home') return '/';
+  if (route === 'larga') return '/larga';
+  if (route === 'corta') return '/corta';
   return null;
 };
 
 export default function App() {
-  const [isUpsellOpen, setIsUpsellOpen] = useState(false);
-  const [isCheckoutOpen, setIsCheckoutOpen] = useState(false);
-  const [hasUpsell, setHasUpsell] = useState(false);
-  const [activeLegalDoc, setActiveLegalDoc] = useState<LegalDocType | null>(() => getLegalDocFromLocation());
+  const [activeRoute, setActiveRoute] = useState<PageRoute>(() => getRouteFromLocation());
+  const [lastLandingPath, setLastLandingPath] = useState<LandingPath>(() => {
+    const initial = getRouteFromLocation();
+    return getLandingPathFromRoute(initial) ?? '/';
+  });
+  const [completedOrder, setCompletedOrder] = useState<CheckoutOrderData | null>(null);
 
   useEffect(() => {
-    const handleHashChange = () => {
-      const nextDoc = getLegalDocFromLocation();
-      setActiveLegalDoc(nextDoc);
-      if (nextDoc) {
+    const stripStaleCheckoutHash = () => {
+      const hash = window.location.hash.replace('#', '').toLowerCase();
+      if (hash === 'checkout' || hash === 'pago' || hash === 'gracias') {
+        window.history.replaceState(
+          null,
+          '',
+          window.location.pathname + window.location.search
+        );
+      }
+    };
+
+    stripStaleCheckoutHash();
+
+    const handleRouteChange = () => {
+      stripStaleCheckoutHash();
+      const nextRoute = getRouteFromLocation();
+      const maybeLanding = getLandingPathFromRoute(nextRoute);
+      if (maybeLanding) {
+        setLastLandingPath(maybeLanding);
+      }
+      setActiveRoute(nextRoute);
+      if (nextRoute !== 'home' && nextRoute !== 'larga' && nextRoute !== 'corta') {
         window.scrollTo({ top: 0, behavior: 'smooth' });
       }
     };
 
-    window.addEventListener('hashchange', handleHashChange);
-    window.addEventListener('popstate', handleHashChange);
+    window.addEventListener('hashchange', handleRouteChange);
+    window.addEventListener('popstate', handleRouteChange);
     return () => {
-      window.removeEventListener('hashchange', handleHashChange);
-      window.removeEventListener('popstate', handleHashChange);
+      window.removeEventListener('hashchange', handleRouteChange);
+      window.removeEventListener('popstate', handleRouteChange);
     };
   }, []);
 
+  const navigateToPath = (path: string, route: PageRoute) => {
+    if (window.location.pathname !== path || window.location.hash) {
+      window.history.pushState(null, '', path);
+    }
+    const maybeLanding = getLandingPathFromRoute(route);
+    if (maybeLanding) {
+      setLastLandingPath(maybeLanding);
+    }
+    setActiveRoute(route);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
   const handleOpenLegalDoc = (doc: LegalDocType) => {
-    window.location.hash = doc;
-    setActiveLegalDoc(doc);
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    navigateToPath(`/${doc}`, doc);
   };
 
-  const handleBackToHome = () => {
-    if (window.location.hash) {
-      window.history.pushState(null, '', window.location.pathname);
+  const handleBackToLanding = () => {
+    const routeForLanding: PageRoute =
+      lastLandingPath === '/corta'
+        ? 'corta'
+        : lastLandingPath === '/larga'
+          ? 'larga'
+          : 'home';
+    navigateToPath(lastLandingPath, routeForLanding);
+  };
+
+  const handleNavigateLandingSection = (sectionId?: string) => {
+    const isOnLanding =
+      activeRoute === 'home' || activeRoute === 'larga' || activeRoute === 'corta';
+
+    if (!isOnLanding) {
+      const routeForLanding: PageRoute =
+        lastLandingPath === '/corta'
+          ? 'corta'
+          : lastLandingPath === '/larga'
+            ? 'larga'
+            : 'home';
+      window.history.pushState(null, '', lastLandingPath);
+      setActiveRoute(routeForLanding);
+      if (sectionId) {
+        setTimeout(() => {
+          document.getElementById(sectionId)?.scrollIntoView({ behavior: 'smooth' });
+        }, 80);
+      } else {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+      return;
     }
-    setActiveLegalDoc(null);
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  };
 
-  const handleNavigateHomeSection = () => {
-    if (activeLegalDoc) {
-      setActiveLegalDoc(null);
+    if (sectionId) {
+      document.getElementById(sectionId)?.scrollIntoView({ behavior: 'smooth' });
+    } else {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
     }
   };
 
-  // Triggered when user clicks any CTA button on the page -> opens Upsell (+$6 USD) first
   const handleInitiatePurchase = () => {
-    setIsUpsellOpen(true);
+    navigateToPath('/pago', 'pago');
   };
 
-  const handleAcceptUpsell = () => {
-    setHasUpsell(true);
-    setIsUpsellOpen(false);
-    setIsCheckoutOpen(true);
+  const handleCompleteOrder = (order: CheckoutOrderData) => {
+    setCompletedOrder(order);
+    navigateToPath('/gracias', 'gracias');
   };
 
-  const handleSkipUpsell = () => {
-    setHasUpsell(false);
-    setIsUpsellOpen(false);
-    setIsCheckoutOpen(true);
-  };
-
-  const handleCloseCheckout = () => {
-    setIsCheckoutOpen(false);
-  };
+  const isLegalRoute =
+    activeRoute === 'privacidad' || activeRoute === 'terminos' || activeRoute === 'garantias';
+  const isLongLanding = activeRoute === 'home' || activeRoute === 'larga';
+  const isShortLanding = activeRoute === 'corta';
 
   return (
-    <div className="min-h-screen bg-white text-[#334155] flex flex-col font-['Plus_Jakarta_Sans',sans-serif]">
-      {/* Top Bar Navigation */}
-      <Navbar
-        onOpenCheckout={handleInitiatePurchase}
-        onNavigateHome={handleNavigateHomeSection}
-      />
+    <div className="min-h-screen overflow-x-clip bg-white text-[#334155] flex flex-col font-['Plus_Jakarta_Sans',sans-serif]">
+      {/* Encabezado superior no fijo */}
+      <Navbar onNavigateHome={() => handleNavigateLandingSection()} />
 
-      {/* Main Content or Dedicated Legal Document View */}
       <main className="flex-1">
-        {activeLegalDoc ? (
+        {isLegalRoute ? (
           <LegalDocumentView
-            docType={activeLegalDoc}
-            onBack={handleBackToHome}
+            docType={activeRoute}
+            onBack={handleBackToLanding}
             onSelectDoc={handleOpenLegalDoc}
           />
+        ) : activeRoute === 'pago' ? (
+          <PaymentPage
+            onBack={handleBackToLanding}
+            onCompleteOrder={handleCompleteOrder}
+          />
+        ) : activeRoute === 'gracias' ? (
+          <ThankYouPage
+            order={completedOrder}
+            onBackToHome={handleBackToLanding}
+          />
+        ) : isShortLanding ? (
+          <ShortLandingPage
+            onOpenCheckout={handleInitiatePurchase}
+            onOpenLegalDoc={handleOpenLegalDoc}
+          />
         ) : (
-          <>
-            {/* 1. Hero */}
-            <Hero onOpenCheckout={handleInitiatePurchase} />
-
-            {/* 2. Manifiesto / Por qué importa el criterio antes del botón */}
-            <ManifestoSection onOpenCheckout={handleInitiatePurchase} />
-
-            {/* 3. Grilla contrastante 01 a 08 ("Qué vas a poder resolver") */}
-            <CapabilitiesSection />
-
-            {/* 4. Desglose de los 3 Planos Tácticos PDF + Bonus */}
-            <BlueprintsSection />
-
-            {/* Evidencia en cuentas reales */}
-            <ResultsSection />
-
-            {/* 5. Bloque de compra / Oferta ($27 USD) */}
-            <OfferSection onOpenCheckout={handleInitiatePurchase} />
-
-            {/* Garantía de Implementación Real */}
-            <GuaranteeSection onOpenGuaranteePolicy={() => handleOpenLegalDoc('garantias')} />
-
-            {/* 6. Preguntas Frecuentes (FAQ) */}
-            <FaqSection onOpenCheckout={handleInitiatePurchase} />
-          </>
+          <LongLandingPage
+            onOpenCheckout={handleInitiatePurchase}
+            onOpenLegalDoc={handleOpenLegalDoc}
+          />
         )}
       </main>
 
-      {/* Footer */}
       <Footer
         onOpenCheckout={handleInitiatePurchase}
         onOpenLegalDoc={handleOpenLegalDoc}
-        onNavigateHome={handleNavigateHomeSection}
+        onNavigateSection={handleNavigateLandingSection}
+        isShortLanding={isShortLanding || lastLandingPath === '/corta'}
       />
 
-      {/* Step 1: Upsell Modal Popup (+$6 USD) */}
-      <UpsellModal
-        isOpen={isUpsellOpen}
-        onClose={() => setIsUpsellOpen(false)}
-        onAcceptUpsell={handleAcceptUpsell}
-        onSkipUpsell={handleSkipUpsell}
-      />
-
-      {/* Step 2: Checkout Modal ($27 USD or $33 USD) */}
-      <CheckoutModal
-        isOpen={isCheckoutOpen}
-        onClose={handleCloseCheckout}
-        initialUpsell={hasUpsell}
-      />
+      {(isLongLanding || isShortLanding) && (
+        <MobileStickyCta
+          mode={isShortLanding ? 'short' : 'long'}
+          onOpenCheckout={handleInitiatePurchase}
+        />
+      )}
     </div>
   );
 }

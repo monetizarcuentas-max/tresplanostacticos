@@ -120,7 +120,7 @@ export const LegalDocumentView: React.FC<LegalDocumentViewProps> = ({
                   4. Tus Derechos
                 </h2>
                 <p className="text-sm sm:text-base leading-relaxed">
-                  Podés solicitar el acceso, rectificación o eliminación de tus datos personales de nuestra base de contactos en cualquier momento enviando un correo a{' '}
+                  Puedes solicitar el acceso, rectificación o eliminación de tus datos personales de nuestra base de contactos en cualquier momento enviando un correo a{' '}
                   <a
                     href="mailto:hola@sinergiadigital.agency"
                     className="font-bold text-[#1E40AF] hover:underline inline-flex items-center gap-1"
@@ -148,7 +148,7 @@ export const LegalDocumentView: React.FC<LegalDocumentViewProps> = ({
               </div>
 
               <p className="text-sm sm:text-base leading-relaxed">
-                Bienvenido a <strong className="text-[#0F172A]">Sinergia Digital</strong> (<span className="font-mono text-xs bg-[#F1F5F9] px-1.5 py-0.5 rounded text-[#1E40AF]">sinergiadigital.agency</span>). Al acceder a este sitio web y adquirir el producto digital <strong className="text-[#0F172A]">«El Atajo de Meta Ads»</strong>, aceptás quedar vinculado por los siguientes Términos y Condiciones de Uso.
+                Bienvenido a <strong className="text-[#0F172A]">Sinergia Digital</strong> (<span className="font-mono text-xs bg-[#F1F5F9] px-1.5 py-0.5 rounded text-[#1E40AF]">sinergiadigital.agency</span>). Al acceder a este sitio web y adquirir el producto digital <strong className="text-[#0F172A]">«El Atajo de Meta Ads»</strong>, aceptas quedar vinculado por los siguientes Términos y Condiciones de Uso.
               </p>
 
               <div className="space-y-3">
@@ -197,7 +197,7 @@ export const LegalDocumentView: React.FC<LegalDocumentViewProps> = ({
                   5. Jurisdicción y Contacto
                 </h2>
                 <p className="text-sm sm:text-base leading-relaxed">
-                  Para cualquier consulta técnica o administrativa, podés contactarnos a través de{' '}
+                  Para cualquier consulta técnica o administrativa, puedes contactarnos a través de{' '}
                   <a
                     href="mailto:hola@sinergiadigital.agency"
                     className="font-bold text-[#1E40AF] hover:underline"
@@ -242,7 +242,7 @@ export const LegalDocumentView: React.FC<LegalDocumentViewProps> = ({
                   2. ¿En qué consiste la Garantía de Acompañamiento?
                 </h2>
                 <p className="text-sm sm:text-base leading-relaxed">
-                  Si dentro de los primeros 7 días aplicás el método, montás y corrés tus campañas de prueba siguiendo las indicaciones del entrenamiento, pero tenés dudas técnicas o no lográs que funcionen correctamente, <strong className="text-[#0F172A]">agendamos una llamada de auditoría 1 a 1 de 20 minutos conmigo por videollamada</strong>. En esa sesión revisaremos juntos tus activos en el Administrador de Anuncios, detectaremos cualquier error de montaje y dejaremos tu campaña rodando de forma óptima.
+                  Si dentro de los primeros 7 días aplicas el método, montas y corres tus campañas de prueba siguiendo las indicaciones del entrenamiento, pero tienes dudas técnicas o no logras que funcionen correctamente, <strong className="text-[#0F172A]">agendamos una llamada de auditoría 1 a 1 de 20 minutos conmigo por videollamada</strong>. En esa sesión revisaremos juntos tus activos en el Administrador de Anuncios, detectaremos cualquier error de montaje y dejaremos tu campaña rodando de forma óptima.
                 </p>
               </div>
 
@@ -268,7 +268,7 @@ export const LegalDocumentView: React.FC<LegalDocumentViewProps> = ({
                   4. Cómo Solicitar tu Auditoría
                 </h2>
                 <p className="text-sm sm:text-base leading-relaxed">
-                  Envianos un correo a{' '}
+                  Envíanos un correo a{' '}
                   <a
                     href="mailto:hola@sinergiadigital.agency"
                     className="font-bold text-[#1E40AF] hover:underline"

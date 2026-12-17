@@ -32,15 +32,6 @@
   transform: rotateY(180deg);
 }
 
-@keyframes hero-card-float {
-  0%, 100% {
-    transform: rotateX(4deg) rotateY(-7deg) translateY(0px);
-  }
-  50% {
-    transform: rotateX(6deg) rotateY(-4deg) translateY(-6px);
-  }
-}
-
 @keyframes luminous-border-flow {
   0% {
     background-position: 0% 50%;
@@ -53,23 +44,6 @@
   }
 }
 
-.hero-float-card {
-  animation: hero-card-float 6s ease-in-out infinite;
-  transform-style: preserve-3d;
-}
-
-.hero-float-delay-1 {
-  animation-delay: 0s;
-}
-
-.hero-float-delay-2 {
-  animation-delay: -2s;
-}
-
-.hero-float-delay-3 {
-  animation-delay: -4s;
-}
-
 .luminous-border-bg {
   background: linear-gradient(
     125deg,
@@ -80,6 +54,70 @@
   );
   background-size: 240% 240%;
   animation: luminous-border-flow 5s ease infinite;
+}
+
+/* Hide native scrollbar on horizontal swipe carousel */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@keyframes neon-orbit-spin {
+  from {
+    transform: translate(-50%, -50%) rotate(0deg);
+  }
+  to {
+    transform: translate(-50%, -50%) rotate(360deg);
+  }
+}
+
+.neon-orbit-gradient {
+  background: conic-gradient(
+    from 0deg,
+    rgba(56, 189, 248, 0.95) 0deg,
+    rgba(37, 99, 235, 0.85) 90deg,
+    rgba(168, 85, 247, 0.95) 180deg,
+    rgba(56, 189, 248, 0.25) 270deg,
+    rgba(56, 189, 248, 0.95) 360deg
+  );
+  animation: neon-orbit-spin 4.5s linear infinite;
+}
+
+@keyframes mockup-float-a {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-7px);
+  }
+}
+
+@keyframes mockup-float-b {
+  0%, 100% {
+    transform: translateY(-4px);
+  }
+  50% {
+    transform: translateY(5px);
+  }
+}
+
+.mockup-float-1 {
+  animation: mockup-float-a 5.5s ease-in-out infinite;
+}
+.mockup-float-2 {
+  animation: mockup-float-b 6.2s ease-in-out infinite;
+}
+.mockup-float-3 {
+  animation: mockup-float-a 6.8s ease-in-out infinite 0.6s;
+}
+.mockup-float-4 {
+  animation: mockup-float-b 5.8s ease-in-out infinite 0.3s;
+}
+.mockup-float-5 {
+  animation: mockup-float-a 6.4s ease-in-out infinite 0.9s;
 }
 
 @media (prefers-reduced-motion: reduce) {

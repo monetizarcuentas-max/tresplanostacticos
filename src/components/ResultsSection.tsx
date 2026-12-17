@@ -4,19 +4,6 @@ import { TrendingUp, ShoppingBag, MessageCircle, RotateCw } from 'lucide-react';
 export const ResultsSection: React.FC = () => {
   const [flippedCards, setFlippedCards] = useState<Record<number, boolean>>({});
 
-  const supportsHover = () =>
-    typeof window !== 'undefined' && window.matchMedia('(hover: hover)').matches;
-
-  const handleMouseEnter = (idx: number) => {
-    if (!supportsHover()) return;
-    setFlippedCards((prev) => ({ ...prev, [idx]: true }));
-  };
-
-  const handleMouseLeave = (idx: number) => {
-    if (!supportsHover()) return;
-    setFlippedCards((prev) => ({ ...prev, [idx]: false }));
-  };
-
   const handleToggle = (idx: number) => {
     setFlippedCards((prev) => ({ ...prev, [idx]: !prev[idx] }));
   };
@@ -29,32 +16,31 @@ export const ResultsSection: React.FC = () => {
   };
 
   return (
-    <section id="resultados" className="py-20 lg:py-24 bg-[#F8FAFC] border-b border-slate-200">
+    <section id="resultados" className="py-16 lg:py-20 bg-[#F8FAFC] border-b border-slate-200">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
-        <div className="max-w-3xl mb-14">
-          <div className="text-xs font-mono font-semibold text-[#1E40AF] mb-3">
+        <div className="max-w-3xl mb-10">
+          <div className="text-sm font-mono font-semibold text-[#1E40AF] mb-2">
             Evidencia en cuentas reales
           </div>
-          <h2 className="text-2xl sm:text-4xl font-extrabold text-[#0F172A] tracking-tight leading-tight text-balance mb-4">
-            Lo que pasa cuando ordenás estructura, creativos y lectura de KPIs
+          <h2 className="text-2xl sm:text-4xl font-extrabold text-[#0F172A] tracking-tight leading-tight text-balance mb-3">
+            Lo que pasa con dinero real cuando ordenas tus campañas
           </h2>
           <p className="text-base text-[#334155] leading-relaxed">
-            Pasá el mouse o tocá cada tarjeta para ver el desglose real de la campaña.
+            Aquí ves cuánto se invirtió, cuántos mensajes o compras entraron y cuánto facturó cada campaña. El ROAS (retorno sobre la inversión publicitaria) surge directo de esos números.{' '}
+            <strong className="font-bold text-[#1E40AF]">Toca aquí para ver los números</strong> completos de cada tarjeta.
           </p>
         </div>
 
-        {/* 3 Interactive 3D Flip Cards */}
+        {/* 3 Interactive 3D Flip Cards: Mates 1, Mates 2, Motos 3 */}
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-          {/* TARJETA 1: 1714x ROAS · Rubro Motos */}
+          {/* TARJETA 1: Rubro Mates, termos y accesorios (3 semanas) */}
           <div
             className="[perspective:1200px] cursor-pointer focus:outline-none"
             role="button"
             tabIndex={0}
             aria-pressed={!!flippedCards[0]}
-            aria-label="Tarjeta Rubro Motos 1714x ROAS. Tocá o pasá el mouse para ver el desglose."
-            onMouseEnter={() => handleMouseEnter(0)}
-            onMouseLeave={() => handleMouseLeave(0)}
+            aria-label="Tarjeta Mates, termos y accesorios $3.031.104,45 ARS en ventas. Toca para ver los números."
             onClick={() => handleToggle(0)}
             onKeyDown={(e) => handleKeyDown(e, 0)}
           >
@@ -66,32 +52,297 @@ export const ResultsSection: React.FC = () => {
               {/* FRENTE 1 */}
               <div className="col-start-1 row-start-1 backface-hidden p-6 sm:p-7 rounded-2xl bg-[#0F172A] text-white border border-slate-800 flex flex-col justify-between">
                 <div>
-                  <div className="flex items-center justify-between gap-2 mb-5">
-                    <span className="text-xs font-mono font-semibold text-[#38BDF8]">
-                      Mensajes Directos · Rubro Motos
+                  <div className="flex items-center justify-between gap-2 mb-4">
+                    <span className="text-sm font-semibold text-[#F472B6]">
+                      Sitio Web · Mates, termos y accesorios
                     </span>
-                    <MessageCircle className="w-4 h-4 text-[#38BDF8]" />
+                    <TrendingUp className="w-4 h-4 text-[#F472B6] shrink-0" />
                   </div>
 
-                  <div className="flex items-baseline gap-2 mb-1">
-                    <span className="text-4xl sm:text-5xl font-black font-mono text-white tracking-tight">
-                      1714x
+                  <div className="text-3xl sm:text-4xl font-black font-mono text-white tracking-tight mb-1">
+                    $3.031.104,45 ARS
+                  </div>
+                  <div className="text-sm font-mono font-bold text-[#F472B6] mb-3">
+                    Invertido: $79.871 ARS · 37,95x ROAS
+                  </div>
+
+                  <p className="text-base text-slate-300 leading-relaxed mb-5">
+                    En 3 semanas entraron <strong className="text-white">47 ventas</strong> en tienda online y <strong className="text-white">61 mensajes</strong> de consulta con una inversión acotada y constante.
+                  </p>
+
+                  {/* Gráfico de Barras Comparativo Real */}
+                  <div className="rounded-xl bg-slate-900/90 border border-slate-800 p-4 mb-4">
+                    <div className="flex items-center justify-between text-xs font-mono text-slate-400 mb-3">
+                      <span>Inversión vs. Ventas</span>
+                      <span className="text-[#FBBF24] font-bold">37,95x ROAS</span>
+                    </div>
+
+                    <div className="space-y-3 py-1">
+                      <div>
+                        <div className="flex items-center justify-between text-xs font-mono mb-1.5">
+                          <span className="text-slate-300">Inversión en pauta</span>
+                          <span className="font-bold text-[#38BDF8]">$79.871 ARS</span>
+                        </div>
+                        <div className="h-5 w-full rounded-lg bg-slate-800 overflow-hidden p-0.5">
+                          <div className="h-full w-[12%] min-w-[26px] rounded-md bg-gradient-to-r from-[#3B82F6] to-[#06B6D4]"></div>
+                        </div>
+                      </div>
+
+                      <div>
+                        <div className="flex items-center justify-between text-xs font-mono mb-1.5">
+                          <span className="text-white font-semibold">47 ventas generadas</span>
+                          <span className="font-black text-[#FBBF24]">$3.031.104,45 ARS</span>
+                        </div>
+                        <div className="h-7 w-full rounded-lg bg-slate-800 overflow-hidden p-0.5">
+                          <div className="h-full w-full rounded-md bg-gradient-to-r from-[#8B5CF6] via-[#EC4899] to-[#F59E0B] flex items-center justify-end pr-2.5">
+                            <span className="text-[11px] font-mono font-extrabold text-white">
+                              37,95x
+                            </span>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="pt-3 border-t border-slate-800 flex items-center justify-between gap-2 text-sm text-slate-300">
+                  <span>Plano 01 + Plano 03</span>
+                  <span className="inline-flex items-center gap-1.5 font-semibold text-[#F472B6]">
+                    <RotateCw className="w-4 h-4 shrink-0" />
+                    <span>Toca aquí para ver los números</span>
+                  </span>
+                </div>
+              </div>
+
+              {/* DORSO 1 */}
+              <div className="col-start-1 row-start-1 backface-hidden rotate-y-180 p-6 sm:p-7 rounded-2xl bg-[#0B1324] text-white border border-[#F472B6]/50 flex flex-col justify-between">
+                <div>
+                  <div className="flex items-center justify-between gap-2 pb-3 mb-4 border-b border-slate-800">
+                    <span className="text-sm font-bold text-[#F472B6]">
+                      Sitio web · Mates y termos
                     </span>
-                    <span className="text-sm font-mono font-bold text-[#38BDF8]">
-                      ROAS
+                    <span className="text-sm font-mono font-bold text-white">
+                      37,95x ROAS
                     </span>
                   </div>
-                  <p className="text-xs sm:text-sm text-slate-300 leading-relaxed mb-5">
-                    Retorno sobre inversión en campaña a mensajes cerrando ventas de motos.
+
+                  <div className="divide-y divide-slate-800/90 text-base">
+                    <div className="py-2.5 flex items-center justify-between gap-3">
+                      <span className="text-slate-400">Estado y duración</span>
+                      <span className="font-mono text-sm font-semibold text-white">Activa · 3 semanas</span>
+                    </div>
+                    <div className="py-2.5 flex items-center justify-between gap-3">
+                      <span className="text-slate-400">Mensajes recibidos</span>
+                      <span className="font-mono font-bold text-white">61</span>
+                    </div>
+                    <div className="py-2.5 flex items-center justify-between gap-3">
+                      <span className="text-slate-400">Ventas en tienda</span>
+                      <span className="font-mono font-bold text-[#F472B6]">47</span>
+                    </div>
+                    <div className="py-2.5 flex items-center justify-between gap-3">
+                      <span className="text-slate-400">Inversión</span>
+                      <span className="font-mono font-bold text-white">$79.871 ARS</span>
+                    </div>
+                    <div className="py-2.5 flex items-center justify-between gap-3">
+                      <span className="text-slate-400">Ventas totales</span>
+                      <span className="font-mono font-extrabold text-[#FBBF24]">$3.031.104,45 ARS</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="pt-4 mt-4 border-t border-slate-800 flex items-center justify-between text-sm text-slate-300">
+                  <span>Campaña al sitio web</span>
+                  <span className="inline-flex items-center gap-1.5 font-semibold text-[#F472B6]">
+                    <RotateCw className="w-4 h-4 shrink-0" />
+                    <span>Toca para volver</span>
+                  </span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* TARJETA 2: Rubro Mates, termos y accesorios (2 semanas) */}
+          <div
+            className="[perspective:1200px] cursor-pointer focus:outline-none"
+            role="button"
+            tabIndex={0}
+            aria-pressed={!!flippedCards[1]}
+            aria-label="Tarjeta Ventas Sitio Web Mates y termos $503.030 ARS en ventas. Toca para ver los números."
+            onClick={() => handleToggle(1)}
+            onKeyDown={(e) => handleKeyDown(e, 1)}
+          >
+            <div
+              className={`grid preserve-3d transition-transform duration-500 ease-out h-full ${
+                flippedCards[1] ? 'rotate-y-180' : ''
+              }`}
+            >
+              {/* FRENTE 2 */}
+              <div className="col-start-1 row-start-1 backface-hidden p-6 sm:p-7 rounded-2xl bg-[#0F172A] text-white border border-slate-800 flex flex-col justify-between">
+                <div>
+                  <div className="flex items-center justify-between gap-2 mb-4">
+                    <span className="text-sm font-semibold text-[#FBBF24]">
+                      Ventas Sitio Web · Mates y termos
+                    </span>
+                    <ShoppingBag className="w-4 h-4 text-[#FBBF24] shrink-0" />
+                  </div>
+
+                  <div className="text-3xl sm:text-4xl font-black font-mono text-white tracking-tight mb-1">
+                    $503.030 ARS
+                  </div>
+                  <div className="text-sm font-mono font-bold text-[#FBBF24] mb-3">
+                    Invertido: $100.606 ARS · 5,00x ROAS
+                  </div>
+
+                  <p className="text-base text-slate-300 leading-relaxed mb-5">
+                    En 2 semanas se cerraron <strong className="text-white">7 compras web</strong> más <strong className="text-white">35 mensajes</strong> de interesados directos sin tocar los anuncios antes de tiempo.
+                  </p>
+
+                  {/* Gráfico SVG Semicircular */}
+                  <div className="rounded-xl bg-slate-900/90 border border-slate-800 p-4 mb-4">
+                    <div className="flex items-center justify-between text-xs font-mono text-slate-400 mb-1">
+                      <span>Eficiencia Web</span>
+                      <span className="text-[#FBBF24] font-bold">5,00x ROAS</span>
+                    </div>
+
+                    <svg viewBox="0 0 260 122" className="w-full h-32 overflow-visible" role="img" aria-label="Medidor gráfico de rendimiento web con 5,00x ROAS">
+                      <defs>
+                        <linearGradient id="amberGaugeGrad" x1="0" y1="0" x2="1" y2="0">
+                          <stop offset="0%" stopColor="#F43F5E" />
+                          <stop offset="50%" stopColor="#F97316" />
+                          <stop offset="100%" stopColor="#FACC15" />
+                        </linearGradient>
+                      </defs>
+
+                      <path
+                        d="M 40 96 A 90 90 0 0 1 220 96"
+                        fill="none"
+                        stroke="#1E293B"
+                        strokeWidth="16"
+                        strokeLinecap="round"
+                      />
+
+                      <path
+                        d="M 40 96 A 90 90 0 0 1 178 24"
+                        fill="none"
+                        stroke="url(#amberGaugeGrad)"
+                        strokeWidth="16"
+                        strokeLinecap="round"
+                      />
+
+                      <circle cx="178" cy="24" r="6" fill="#FACC15" stroke="#0F172A" strokeWidth="2.5" />
+
+                      <text x="130" y="80" textAnchor="middle" fill="#FFFFFF" fontSize="22" fontWeight="900" fontFamily="monospace">
+                        5,00x
+                      </text>
+                      <text x="130" y="98" textAnchor="middle" fill="#FB923C" fontSize="9.5" fontWeight="700" fontFamily="monospace">
+                        VENTAS SITIO WEB
+                      </text>
+
+                      <text x="34" y="116" textAnchor="middle" fill="#94A3B8" fontSize="8.5" fontFamily="monospace">0x</text>
+                      <text x="224" y="116" textAnchor="middle" fill="#FBBF24" fontSize="8.5" fontWeight="700" fontFamily="monospace">RENTABLE</text>
+                    </svg>
+                  </div>
+                </div>
+
+                <div className="pt-3 border-t border-slate-800 flex items-center justify-between gap-2 text-sm text-slate-300">
+                  <span>Plano 01 + Plano 02</span>
+                  <span className="inline-flex items-center gap-1.5 font-semibold text-[#FB923C]">
+                    <RotateCw className="w-4 h-4 shrink-0" />
+                    <span>Toca aquí para ver los números</span>
+                  </span>
+                </div>
+              </div>
+
+              {/* DORSO 2 */}
+              <div className="col-start-1 row-start-1 backface-hidden rotate-y-180 p-6 sm:p-7 rounded-2xl bg-[#0B1324] text-white border border-[#FBBF24]/50 flex flex-col justify-between">
+                <div>
+                  <div className="flex items-center justify-between gap-2 pb-3 mb-4 border-b border-slate-800">
+                    <span className="text-sm font-bold text-[#FBBF24]">
+                      Ventas web · Mates y termos
+                    </span>
+                    <span className="text-sm font-mono font-bold text-white">
+                      5,00x ROAS
+                    </span>
+                  </div>
+
+                  <div className="divide-y divide-slate-800/90 text-base">
+                    <div className="py-2.5 flex items-center justify-between gap-3">
+                      <span className="text-slate-400">Estado y duración</span>
+                      <span className="font-mono text-sm font-semibold text-white">Activa · 2 semanas</span>
+                    </div>
+                    <div className="py-2.5 flex items-center justify-between gap-3">
+                      <span className="text-slate-400">Mensajes recibidos</span>
+                      <span className="font-mono font-bold text-white">35</span>
+                    </div>
+                    <div className="py-2.5 flex items-center justify-between gap-3">
+                      <span className="text-slate-400">Ventas web</span>
+                      <span className="font-mono font-bold text-[#FBBF24]">7</span>
+                    </div>
+                    <div className="py-2.5 flex items-center justify-between gap-3">
+                      <span className="text-slate-400">Inversión</span>
+                      <span className="font-mono font-bold text-white">$100.606 ARS</span>
+                    </div>
+                    <div className="py-2.5 flex items-center justify-between gap-3">
+                      <span className="text-slate-400">Ventas totales</span>
+                      <span className="font-mono font-extrabold text-emerald-400">$503.030 ARS</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="pt-4 mt-4 border-t border-slate-800 flex items-center justify-between text-sm text-slate-300">
+                  <span>Campaña ventas al sitio web</span>
+                  <span className="inline-flex items-center gap-1.5 font-semibold text-[#FB923C]">
+                    <RotateCw className="w-4 h-4 shrink-0" />
+                    <span>Toca para volver</span>
+                  </span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* TARJETA 3: Rubro Motos (2 semanas, ticket alto por mensajes) */}
+          <div
+            className="[perspective:1200px] cursor-pointer focus:outline-none"
+            role="button"
+            tabIndex={0}
+            aria-pressed={!!flippedCards[2]}
+            aria-label="Tarjeta Rubro Motos $60.000 USD en ventas. Toca para ver los números."
+            onClick={() => handleToggle(2)}
+            onKeyDown={(e) => handleKeyDown(e, 2)}
+          >
+            <div
+              className={`grid preserve-3d transition-transform duration-500 ease-out h-full ${
+                flippedCards[2] ? 'rotate-y-180' : ''
+              }`}
+            >
+              {/* FRENTE 3 */}
+              <div className="col-start-1 row-start-1 backface-hidden p-6 sm:p-7 rounded-2xl bg-[#0F172A] text-white border border-slate-800 flex flex-col justify-between">
+                <div>
+                  <div className="flex items-center justify-between gap-2 mb-4">
+                    <span className="text-sm font-semibold text-[#38BDF8]">
+                      Mensajes · Rubro Motos (ticket alto)
+                    </span>
+                    <MessageCircle className="w-4 h-4 text-[#38BDF8] shrink-0" />
+                  </div>
+
+                  <div className="text-3xl sm:text-4xl font-black font-mono text-white tracking-tight mb-1">
+                    $60.000 USD
+                  </div>
+                  <div className="text-sm font-mono font-bold text-[#38BDF8] mb-3">
+                    Invertido: $35 USD · 1714x ROAS
+                  </div>
+
+                  <p className="text-base text-slate-300 leading-relaxed mb-5">
+                    En 2 semanas entraron <strong className="text-white">209 mensajes</strong> calificados y se cerraron <strong className="text-white">3 motos</strong> siguiendo los guiones por chat.
                   </p>
 
                   {/* Gráfico SVG de Área */}
                   <div className="rounded-xl bg-slate-900/90 border border-slate-800 p-4 mb-4">
-                    <div className="flex items-center justify-between text-[11px] font-mono text-slate-400 mb-2">
-                      <span>Curva de retorno</span>
-                      <span className="text-[#38BDF8] font-bold">ROAS: 1714x</span>
+                    <div className="flex items-center justify-between text-xs font-mono text-slate-400 mb-2">
+                      <span>Curva en mensajes</span>
+                      <span className="text-[#38BDF8] font-bold">209 chats · 3 ventas</span>
                     </div>
-                    <svg viewBox="0 0 280 125" className="w-full h-32 overflow-visible" role="img" aria-label="Gráfico de curva de retorno alcanzando 1714x ROAS">
+                    <svg viewBox="0 0 280 125" className="w-full h-32 overflow-visible" role="img" aria-label="Gráfico de ventas en mensajes alcanzando $60.000 USD">
                       <defs>
                         <linearGradient id="cyanAreaGrad" x1="0" y1="0" x2="0" y2="1">
                           <stop offset="0%" stopColor="#06B6D4" stopOpacity="0.55" />
@@ -139,31 +390,31 @@ export const ResultsSection: React.FC = () => {
                   </div>
                 </div>
 
-                <div className="pt-3 border-t border-slate-800 flex items-center justify-between text-xs font-mono text-slate-400">
+                <div className="pt-3 border-t border-slate-800 flex items-center justify-between gap-2 text-sm text-slate-300">
                   <span>Plano 01 + Bonus Cierre</span>
-                  <span className="inline-flex items-center gap-1.5 text-[#38BDF8]">
-                    <RotateCw className="w-3.5 h-3.5" />
-                    <span>Ver desglose</span>
+                  <span className="inline-flex items-center gap-1.5 font-semibold text-[#38BDF8]">
+                    <RotateCw className="w-4 h-4 shrink-0" />
+                    <span>Toca aquí para ver los números</span>
                   </span>
                 </div>
               </div>
 
-              {/* DORSO 1: Detalle real Rubro Motos */}
+              {/* DORSO 3 */}
               <div className="col-start-1 row-start-1 backface-hidden rotate-y-180 p-6 sm:p-7 rounded-2xl bg-[#0B1324] text-white border border-[#38BDF8]/50 flex flex-col justify-between">
                 <div>
-                  <div className="flex items-center justify-between gap-2 pb-3 mb-5 border-b border-slate-800">
-                    <span className="text-xs font-mono font-bold text-[#38BDF8]">
+                  <div className="flex items-center justify-between gap-2 pb-3 mb-4 border-b border-slate-800">
+                    <span className="text-sm font-bold text-[#38BDF8]">
                       Campaña a mensajes · Rubro Motos
                     </span>
-                    <span className="text-xs font-mono font-bold text-white">
+                    <span className="text-sm font-mono font-bold text-white">
                       1714x ROAS
                     </span>
                   </div>
 
-                  <div className="divide-y divide-slate-800/90 text-sm">
+                  <div className="divide-y divide-slate-800/90 text-base">
                     <div className="py-2.5 flex items-center justify-between gap-3">
                       <span className="text-slate-400">Estado y duración</span>
-                      <span className="font-mono font-semibold text-white">Activa · 2 semanas</span>
+                      <span className="font-mono text-sm font-semibold text-white">Activa · 2 semanas</span>
                     </div>
                     <div className="py-2.5 flex items-center justify-between gap-3">
                       <span className="text-slate-400">Mensajes recibidos</span>
@@ -184,283 +435,11 @@ export const ResultsSection: React.FC = () => {
                   </div>
                 </div>
 
-                <div className="pt-4 mt-4 border-t border-slate-800 flex items-center justify-between text-xs font-mono text-slate-400">
+                <div className="pt-4 mt-4 border-t border-slate-800 flex items-center justify-between text-sm text-slate-300">
                   <span>Estructura + Cierre por chat</span>
-                  <span className="inline-flex items-center gap-1.5 text-[#38BDF8]">
-                    <RotateCw className="w-3.5 h-3.5" />
-                    <span>Ver gráfico</span>
-                  </span>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          {/* TARJETA 2: 37,95x ROAS · Rubro Mates, termos y accesorios */}
-          <div
-            className="[perspective:1200px] cursor-pointer focus:outline-none"
-            role="button"
-            tabIndex={0}
-            aria-pressed={!!flippedCards[1]}
-            aria-label="Tarjeta Mates, termos y accesorios 37,95x ROAS. Tocá o pasá el mouse para ver el desglose."
-            onMouseEnter={() => handleMouseEnter(1)}
-            onMouseLeave={() => handleMouseLeave(1)}
-            onClick={() => handleToggle(1)}
-            onKeyDown={(e) => handleKeyDown(e, 1)}
-          >
-            <div
-              className={`grid preserve-3d transition-transform duration-500 ease-out h-full ${
-                flippedCards[1] ? 'rotate-y-180' : ''
-              }`}
-            >
-              {/* FRENTE 2 */}
-              <div className="col-start-1 row-start-1 backface-hidden p-6 sm:p-7 rounded-2xl bg-[#0F172A] text-white border border-slate-800 flex flex-col justify-between">
-                <div>
-                  <div className="flex items-center justify-between gap-2 mb-5">
-                    <span className="text-xs font-mono font-semibold text-[#F472B6]">
-                      Sitio Web · Mates, termos y accesorios
-                    </span>
-                    <TrendingUp className="w-4 h-4 text-[#F472B6]" />
-                  </div>
-
-                  <div className="flex items-baseline gap-2 mb-1">
-                    <span className="text-4xl sm:text-5xl font-black font-mono text-white tracking-tight">
-                      37,95x
-                    </span>
-                    <span className="text-sm font-mono font-bold text-[#F472B6]">
-                      ROAS
-                    </span>
-                  </div>
-                  <p className="text-xs sm:text-sm text-slate-300 leading-relaxed mb-5">
-                    Generando <strong className="text-white">$3.031.104,45 ARS</strong> en 47 ventas con una inversión de <strong className="text-white">$79.871 ARS</strong> en 3 semanas.
-                  </p>
-
-                  {/* Gráfico de Barras Comparativo Real */}
-                  <div className="rounded-xl bg-slate-900/90 border border-slate-800 p-4 mb-4">
-                    <div className="flex items-center justify-between text-[11px] font-mono text-slate-400 mb-3">
-                      <span>Inversión vs. Ventas</span>
-                      <span className="text-[#FBBF24] font-bold">37,95x</span>
-                    </div>
-
-                    <div className="space-y-3.5 py-1">
-                      <div>
-                        <div className="flex items-center justify-between text-xs font-mono mb-1.5">
-                          <span className="text-slate-300">Inversión en pauta</span>
-                          <span className="font-bold text-[#38BDF8]">$79.871 ARS</span>
-                        </div>
-                        <div className="h-5 w-full rounded-lg bg-slate-800 overflow-hidden p-0.5">
-                          <div className="h-full w-[12%] min-w-[26px] rounded-md bg-gradient-to-r from-[#3B82F6] to-[#06B6D4]"></div>
-                        </div>
-                      </div>
-
-                      <div>
-                        <div className="flex items-center justify-between text-xs font-mono mb-1.5">
-                          <span className="text-white font-semibold">Ventas generadas</span>
-                          <span className="font-black text-[#FBBF24]">$3.031.104,45 ARS</span>
-                        </div>
-                        <div className="h-7 w-full rounded-lg bg-slate-800 overflow-hidden p-0.5">
-                          <div className="h-full w-full rounded-md bg-gradient-to-r from-[#8B5CF6] via-[#EC4899] to-[#F59E0B] flex items-center justify-end pr-2.5">
-                            <span className="text-[10px] font-mono font-extrabold text-white">
-                              37,95x
-                            </span>
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-
-                <div className="pt-3 border-t border-slate-800 flex items-center justify-between text-xs font-mono text-slate-400">
-                  <span>Plano 01 + Plano 03 KPIs</span>
-                  <span className="inline-flex items-center gap-1.5 text-[#F472B6]">
-                    <RotateCw className="w-3.5 h-3.5" />
-                    <span>Ver desglose</span>
-                  </span>
-                </div>
-              </div>
-
-              {/* DORSO 2 */}
-              <div className="col-start-1 row-start-1 backface-hidden rotate-y-180 p-6 sm:p-7 rounded-2xl bg-[#0B1324] text-white border border-[#F472B6]/50 flex flex-col justify-between">
-                <div>
-                  <div className="flex items-center justify-between gap-2 pb-3 mb-5 border-b border-slate-800">
-                    <span className="text-xs font-mono font-bold text-[#F472B6]">
-                      Sitio web · Mates, termos y accesorios
-                    </span>
-                    <span className="text-xs font-mono font-bold text-white">
-                      37,95x ROAS
-                    </span>
-                  </div>
-
-                  <div className="divide-y divide-slate-800/90 text-sm">
-                    <div className="py-2.5 flex items-center justify-between gap-3">
-                      <span className="text-slate-400">Estado y duración</span>
-                      <span className="font-mono font-semibold text-white">Activa · 3 semanas</span>
-                    </div>
-                    <div className="py-2.5 flex items-center justify-between gap-3">
-                      <span className="text-slate-400">Mensajes recibidos</span>
-                      <span className="font-mono font-bold text-white">61</span>
-                    </div>
-                    <div className="py-2.5 flex items-center justify-between gap-3">
-                      <span className="text-slate-400">Ventas</span>
-                      <span className="font-mono font-bold text-[#F472B6]">47</span>
-                    </div>
-                    <div className="py-2.5 flex items-center justify-between gap-3">
-                      <span className="text-slate-400">Inversión</span>
-                      <span className="font-mono font-bold text-white">$79.871 ARS</span>
-                    </div>
-                    <div className="py-2.5 flex items-center justify-between gap-3">
-                      <span className="text-slate-400">Ventas totales</span>
-                      <span className="font-mono font-extrabold text-[#FBBF24]">$3.031.104,45 ARS</span>
-                    </div>
-                  </div>
-                </div>
-
-                <div className="pt-4 mt-4 border-t border-slate-800 flex items-center justify-between text-xs font-mono text-slate-400">
-                  <span>Campaña al sitio web</span>
-                  <span className="inline-flex items-center gap-1.5 text-[#F472B6]">
-                    <RotateCw className="w-3.5 h-3.5" />
-                    <span>Ver gráfico</span>
-                  </span>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          {/* TARJETA 3: 5,00x ROAS · Rubro Mates, termos y accesorios */}
-          <div
-            className="[perspective:1200px] cursor-pointer focus:outline-none"
-            role="button"
-            tabIndex={0}
-            aria-pressed={!!flippedCards[2]}
-            aria-label="Tarjeta Ventas Sitio Web Mates, termos y accesorios 5,00x ROAS. Tocá o pasá el mouse para ver el desglose."
-            onMouseEnter={() => handleMouseEnter(2)}
-            onMouseLeave={() => handleMouseLeave(2)}
-            onClick={() => handleToggle(2)}
-            onKeyDown={(e) => handleKeyDown(e, 2)}
-          >
-            <div
-              className={`grid preserve-3d transition-transform duration-500 ease-out h-full ${
-                flippedCards[2] ? 'rotate-y-180' : ''
-              }`}
-            >
-              {/* FRENTE 3 */}
-              <div className="col-start-1 row-start-1 backface-hidden p-6 sm:p-7 rounded-2xl bg-[#0F172A] text-white border border-slate-800 flex flex-col justify-between">
-                <div>
-                  <div className="flex items-center justify-between gap-2 mb-5">
-                    <span className="text-xs font-mono font-semibold text-[#FBBF24]">
-                      Ventas Sitio Web · Mates y termos
-                    </span>
-                    <ShoppingBag className="w-4 h-4 text-[#FBBF24]" />
-                  </div>
-
-                  <div className="flex items-baseline gap-2 mb-1">
-                    <span className="text-4xl sm:text-5xl font-black font-mono text-white tracking-tight">
-                      5,00x
-                    </span>
-                    <span className="text-sm font-mono font-bold text-[#FBBF24]">
-                      ROAS
-                    </span>
-                  </div>
-                  <p className="text-xs sm:text-sm text-slate-300 leading-relaxed mb-5">
-                    Generando <strong className="text-white">$503.030 ARS</strong> en 7 ventas al sitio web con una inversión de <strong className="text-white">$100.606 ARS</strong> en 2 semanas.
-                  </p>
-
-                  {/* Gráfico SVG Semicircular */}
-                  <div className="rounded-xl bg-slate-900/90 border border-slate-800 p-4 mb-4">
-                    <div className="flex items-center justify-between text-[11px] font-mono text-slate-400 mb-1">
-                      <span>Eficiencia Web</span>
-                      <span className="text-[#FBBF24] font-bold">5,00x ROAS</span>
-                    </div>
-
-                    <svg viewBox="0 0 260 122" className="w-full h-32 overflow-visible" role="img" aria-label="Medidor gráfico de rendimiento web con 5,00x ROAS">
-                      <defs>
-                        <linearGradient id="amberGaugeGrad" x1="0" y1="0" x2="1" y2="0">
-                          <stop offset="0%" stopColor="#F43F5E" />
-                          <stop offset="50%" stopColor="#F97316" />
-                          <stop offset="100%" stopColor="#FACC15" />
-                        </linearGradient>
-                      </defs>
-
-                      <path
-                        d="M 40 96 A 90 90 0 0 1 220 96"
-                        fill="none"
-                        stroke="#1E293B"
-                        strokeWidth="16"
-                        strokeLinecap="round"
-                      />
-
-                      <path
-                        d="M 40 96 A 90 90 0 0 1 178 24"
-                        fill="none"
-                        stroke="url(#amberGaugeGrad)"
-                        strokeWidth="16"
-                        strokeLinecap="round"
-                      />
-
-                      <circle cx="178" cy="24" r="6" fill="#FACC15" stroke="#0F172A" strokeWidth="2.5" />
-
-                      <text x="130" y="80" textAnchor="middle" fill="#FFFFFF" fontSize="22" fontWeight="900" fontFamily="monospace">
-                        5,00x
-                      </text>
-                      <text x="130" y="98" textAnchor="middle" fill="#FB923C" fontSize="9.5" fontWeight="700" fontFamily="monospace">
-                        VENTAS SITIO WEB
-                      </text>
-
-                      <text x="34" y="116" textAnchor="middle" fill="#94A3B8" fontSize="8.5" fontFamily="monospace">0x</text>
-                      <text x="224" y="116" textAnchor="middle" fill="#FBBF24" fontSize="8.5" fontWeight="700" fontFamily="monospace">RENTABLE</text>
-                    </svg>
-                  </div>
-                </div>
-
-                <div className="pt-3 border-t border-slate-800 flex items-center justify-between text-xs font-mono text-slate-400">
-                  <span>Plano 01 + Plano 02</span>
-                  <span className="inline-flex items-center gap-1.5 text-[#FB923C]">
-                    <RotateCw className="w-3.5 h-3.5" />
-                    <span>Ver desglose</span>
-                  </span>
-                </div>
-              </div>
-
-              {/* DORSO 3 */}
-              <div className="col-start-1 row-start-1 backface-hidden rotate-y-180 p-6 sm:p-7 rounded-2xl bg-[#0B1324] text-white border border-[#FBBF24]/50 flex flex-col justify-between">
-                <div>
-                  <div className="flex items-center justify-between gap-2 pb-3 mb-5 border-b border-slate-800">
-                    <span className="text-xs font-mono font-bold text-[#FBBF24]">
-                      Ventas web · Mates, termos y accesorios
-                    </span>
-                    <span className="text-xs font-mono font-bold text-white">
-                      5,00x ROAS
-                    </span>
-                  </div>
-
-                  <div className="divide-y divide-slate-800/90 text-sm">
-                    <div className="py-2.5 flex items-center justify-between gap-3">
-                      <span className="text-slate-400">Estado y duración</span>
-                      <span className="font-mono font-semibold text-white">Activa · 2 semanas</span>
-                    </div>
-                    <div className="py-2.5 flex items-center justify-between gap-3">
-                      <span className="text-slate-400">Mensajes recibidos</span>
-                      <span className="font-mono font-bold text-white">35</span>
-                    </div>
-                    <div className="py-2.5 flex items-center justify-between gap-3">
-                      <span className="text-slate-400">Ventas</span>
-                      <span className="font-mono font-bold text-[#FBBF24]">7</span>
-                    </div>
-                    <div className="py-2.5 flex items-center justify-between gap-3">
-                      <span className="text-slate-400">Inversión</span>
-                      <span className="font-mono font-bold text-white">$100.606 ARS</span>
-                    </div>
-                    <div className="py-2.5 flex items-center justify-between gap-3">
-                      <span className="text-slate-400">Ventas totales</span>
-                      <span className="font-mono font-extrabold text-emerald-400">$503.030 ARS</span>
-                    </div>
-                  </div>
-                </div>
-
-                <div className="pt-4 mt-4 border-t border-slate-800 flex items-center justify-between text-xs font-mono text-slate-400">
-                  <span>Campaña ventas al sitio web</span>
-                  <span className="inline-flex items-center gap-1.5 text-[#FB923C]">
-                    <RotateCw className="w-3.5 h-3.5" />
-                    <span>Ver gráfico</span>
+                  <span className="inline-flex items-center gap-1.5 font-semibold text-[#38BDF8]">
+                    <RotateCw className="w-4 h-4 shrink-0" />
+                    <span>Toca para volver</span>
                   </span>
                 </div>
               </div>
