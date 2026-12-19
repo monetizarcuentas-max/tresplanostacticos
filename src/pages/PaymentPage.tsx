@@ -3,10 +3,9 @@ import {
   ArrowLeft,
   Check,
   CreditCard,
-  ImageIcon,
+  Landmark,
   Lock,
   ShieldCheck,
-  Sparkles,
   Zap,
 } from 'lucide-react';
 
@@ -14,53 +13,8 @@ export interface CheckoutOrderData {
   name: string;
   email: string;
   whatsapp: string;
-  includeUpsell: boolean;
   totalUsd: number;
 }
-
-export interface EditableCheckoutReviewSlot {
-  id: string;
-  /** Ruta de la foto o captura en /assets/aistudio/... cuando la cargues */
-  imageSrc: string;
-  imageAlt: string;
-  /** Frase corta del cliente (déjala vacía hasta cargar tu reseña real) */
-  quote: string;
-  /** Nombre del cliente */
-  name: string;
-  /** Qué vende su negocio */
-  business: string;
-}
-
-/**
- * BLOQUE EDITABLE DE 3 RESEÑAS CORTAS PARA /pago
- * Completa los campos imageSrc, quote, name y business con tus capturas y frases reales.
- */
-const EDITABLE_CHECKOUT_REVIEWS: EditableCheckoutReviewSlot[] = [
-  {
-    id: 'resena-1',
-    imageSrc: '',
-    imageAlt: '',
-    quote: '',
-    name: '',
-    business: '',
-  },
-  {
-    id: 'resena-2',
-    imageSrc: '',
-    imageAlt: '',
-    quote: '',
-    name: '',
-    business: '',
-  },
-  {
-    id: 'resena-3',
-    imageSrc: '',
-    imageAlt: '',
-    quote: '',
-    name: '',
-    business: '',
-  },
-];
 
 interface PaymentPageProps {
   onBack: () => void;
@@ -74,13 +28,33 @@ export const PaymentPage: React.FC<PaymentPageProps> = ({
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [whatsapp, setWhatsapp] = useState('');
-  const [includeUpsell, setIncludeUpsell] = useState(false);
-  const [upsellImgError, setUpsellImgError] = useState(false);
+  const [paymentMethod, setPaymentMethod] = useState<'card' | 'local'>('card');
+  const [cardNumber, setCardNumber] = useState('');
+  const [cardExpiry, setCardExpiry] = useState('');
+  const [cardCvc, setCardCvc] = useState('');
+  const [cardHolder, setCardHolder] = useState('');
+  const [localCountry, setLocalCountry] = useState('MX');
+  const [localOption, setLocalOption] = useState('transfer');
   const [isSubmitting, setIsSubmitting] = useState(false);
 
-  const basePrice = 27;
-  const upsellPrice = 6;
-  const totalUsd = includeUpsell ? basePrice + upsellPrice : basePrice;
+  const totalUsd = 27;
+
+  const handleCardNumberChange = (value: string) => {
+    const digits = value.replace(/\D/g, '').slice(0, 16);
+    const formatted = digits.replace(/(\d{4})(?=\d)/g, '$1 ');
+    setCardNumber(formatted);
+  };
+
+  const handleCardExpiryChange = (value: string) => {
+    const digits = value.replace(/\D/g, '').slice(0, 4);
+    const formatted =
+      digits.length > 2 ? `${digits.slice(0, 2)}/${digits.slice(2)}` : digits;
+    setCardExpiry(formatted);
+  };
+
+  const handleCardCvcChange = (value: string) => {
+    setCardCvc(value.replace(/\D/g, '').slice(0, 4));
+  };
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -93,7 +67,6 @@ export const PaymentPage: React.FC<PaymentPageProps> = ({
         name: name.trim(),
         email: email.trim(),
         whatsapp: whatsapp.trim(),
-        includeUpsell,
         totalUsd,
       });
     }, 450);
@@ -121,8 +94,8 @@ export const PaymentPage: React.FC<PaymentPageProps> = ({
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-          {/* Columna izquierda: Datos + complemento opcional + Dodo Payments + 3 espacios de reseña */}
-          <div className="lg:col-span-7 space-y-6">
+          {/* Columna izquierda: Datos + Dodo Payments */}
+          <div className="lg:col-span-7">
             <div className="rounded-2xl bg-white border border-slate-200 p-6 sm:p-8 shadow-xs">
               <div className="text-sm font-mono font-semibold text-[#1E40AF] mb-1">
                 Acceso inmediato · Pago único
@@ -188,70 +161,187 @@ export const PaymentPage: React.FC<PaymentPageProps> = ({
                   />
                 </div>
 
-                {/* Complemento opcional integrado */}
-                <div
-                  className={`rounded-2xl border p-4 sm:p-5 transition-colors ${
-                    includeUpsell
-                      ? 'bg-blue-50/70 border-[#1E40AF]'
-                      : 'bg-[#F8FAFC] border-slate-200'
-                  }`}
-                >
-                  <label className="flex items-start gap-3.5 cursor-pointer">
-                    <input
-                      type="checkbox"
-                      checked={includeUpsell}
-                      onChange={(e) => setIncludeUpsell(e.target.checked)}
-                      className="mt-1 h-5 w-5 rounded border-slate-300 text-[#1E40AF] focus:ring-[#1E40AF] cursor-pointer shrink-0"
-                    />
-
-                    <div className="flex-1 flex flex-col sm:flex-row sm:items-center gap-3.5">
-                      {!upsellImgError && (
-                        <img
-                          src="/assets/aistudio/upsell_hooks_prompts_a8ebaadb.webp"
-                          alt="Pack Acelerador IA: 50 Hooks y Prompts Maestros"
-                          decoding="async"
-                          onError={() => setUpsellImgError(true)}
-                          className="h-20 w-auto object-contain shrink-0 drop-shadow-[0_8px_14px_rgba(15,23,42,0.16)]"
-                        />
-                      )}
-                      <div className="space-y-1">
-                        <div className="flex flex-wrap items-center gap-2">
-                          <span className="inline-flex items-center gap-1 text-sm font-bold text-[#1E40AF]">
-                            <Sparkles className="w-4 h-4 text-[#06B6D4]" />
-                            <span>Sumar Pack Acelerador IA</span>
-                          </span>
-                          <span className="font-mono text-sm font-bold text-[#0F172A]">
-                            +$6 USD
-                          </span>
-                        </div>
-                        <p className="text-sm text-[#334155] leading-snug">
-                          50 hooks probados + prompts maestros para armar tus 12 anuncios en menos de 10 minutos.
-                        </p>
-                      </div>
-                    </div>
-                  </label>
-                </div>
-
-                {/* Pasarela Dodo Payments pendiente de vinculación */}
-                <div className="rounded-2xl border border-slate-200 bg-[#F8FAFC] p-4 sm:p-5 space-y-2.5">
-                  <div className="flex items-center justify-between gap-2">
+                {/* Casilleros de método de pago (Dodo Payments pendiente de vincular) */}
+                <div className="rounded-2xl border border-slate-200 bg-[#F8FAFC] p-4 sm:p-5 space-y-4">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
                     <div className="flex items-center gap-2 text-base font-bold text-[#0F172A]">
                       <CreditCard className="w-5 h-5 text-[#1E40AF]" />
-                      <span>Dodo Payments</span>
+                      <span>Método de pago</span>
                     </div>
-                    <span className="font-mono text-sm font-semibold text-[#1E40AF]">
-                      Pendiente de vincular
+                    <span className="font-mono text-xs sm:text-sm font-semibold text-[#1E40AF]">
+                      Dodo Payments · Pendiente de vincular
                     </span>
                   </div>
-                  <p className="text-sm text-[#334155] leading-relaxed">
-                    Los cobros con tarjeta y moneda local se procesarán mediante <strong>Dodo Payments</strong>. Mientras vinculamos la pasarela, al confirmar pasas directo a la página de gracias para probar el recorrido completo.
+
+                  {/* Selector de tipo de método */}
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                    <button
+                      type="button"
+                      onClick={() => setPaymentMethod('card')}
+                      className={`flex items-center justify-center gap-2 px-3.5 py-2.5 rounded-xl border text-sm font-bold transition-all cursor-pointer ${
+                        paymentMethod === 'card'
+                          ? 'bg-white border-[#1E40AF] text-[#0F172A] ring-2 ring-[#1E40AF]/15'
+                          : 'bg-white/60 border-slate-200 text-[#475569] hover:border-slate-300'
+                      }`}
+                    >
+                      <CreditCard className="w-4 h-4 text-[#1E40AF] shrink-0" />
+                      <span>Tarjeta crédito / débito</span>
+                    </button>
+
+                    <button
+                      type="button"
+                      onClick={() => setPaymentMethod('local')}
+                      className={`flex items-center justify-center gap-2 px-3.5 py-2.5 rounded-xl border text-sm font-bold transition-all cursor-pointer ${
+                        paymentMethod === 'local'
+                          ? 'bg-white border-[#1E40AF] text-[#0F172A] ring-2 ring-[#1E40AF]/15'
+                          : 'bg-white/60 border-slate-200 text-[#475569] hover:border-slate-300'
+                      }`}
+                    >
+                      <Landmark className="w-4 h-4 text-[#1E40AF] shrink-0" />
+                      <span>Pago local / Transferencia</span>
+                    </button>
+                  </div>
+
+                  {paymentMethod === 'card' ? (
+                    <div className="space-y-3.5 pt-1">
+                      <div>
+                        <label
+                          htmlFor="checkout-card-number"
+                          className="block text-sm font-bold text-[#0F172A] mb-1.5"
+                        >
+                          Número de tarjeta
+                        </label>
+                        <div className="relative">
+                          <input
+                            id="checkout-card-number"
+                            type="text"
+                            inputMode="numeric"
+                            autoComplete="cc-number"
+                            placeholder="0000 0000 0000 0000"
+                            value={cardNumber}
+                            onChange={(e) => handleCardNumberChange(e.target.value)}
+                            className="w-full px-4 py-3 pr-24 text-base font-mono rounded-xl bg-white border border-slate-300 text-[#0F172A] placeholder-slate-400 focus:outline-none focus:border-[#1E40AF] focus:ring-2 focus:ring-[#1E40AF]/10 transition-all"
+                          />
+                          <span className="pointer-events-none absolute right-3.5 top-1/2 -translate-y-1/2 text-[11px] font-mono font-semibold text-slate-400">
+                            VISA · MC · AMEX
+                          </span>
+                        </div>
+                      </div>
+
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                        <div>
+                          <label
+                            htmlFor="checkout-card-expiry"
+                            className="block text-sm font-bold text-[#0F172A] mb-1.5"
+                          >
+                            Vencimiento
+                          </label>
+                          <input
+                            id="checkout-card-expiry"
+                            type="text"
+                            inputMode="numeric"
+                            autoComplete="cc-exp"
+                            placeholder="MM/AA"
+                            value={cardExpiry}
+                            onChange={(e) => handleCardExpiryChange(e.target.value)}
+                            className="w-full px-4 py-3 text-base font-mono rounded-xl bg-white border border-slate-300 text-[#0F172A] placeholder-slate-400 focus:outline-none focus:border-[#1E40AF] focus:ring-2 focus:ring-[#1E40AF]/10 transition-all"
+                          />
+                        </div>
+
+                        <div>
+                          <label
+                            htmlFor="checkout-card-cvc"
+                            className="block text-sm font-bold text-[#0F172A] mb-1.5"
+                          >
+                            Código de seguridad (CVC)
+                          </label>
+                          <input
+                            id="checkout-card-cvc"
+                            type="text"
+                            inputMode="numeric"
+                            autoComplete="cc-csc"
+                            placeholder="123"
+                            value={cardCvc}
+                            onChange={(e) => handleCardCvcChange(e.target.value)}
+                            className="w-full px-4 py-3 text-base font-mono rounded-xl bg-white border border-slate-300 text-[#0F172A] placeholder-slate-400 focus:outline-none focus:border-[#1E40AF] focus:ring-2 focus:ring-[#1E40AF]/10 transition-all"
+                          />
+                        </div>
+                      </div>
+
+                      <div>
+                        <label
+                          htmlFor="checkout-card-holder"
+                          className="block text-sm font-bold text-[#0F172A] mb-1.5"
+                        >
+                          Nombre del titular
+                        </label>
+                        <input
+                          id="checkout-card-holder"
+                          type="text"
+                          autoComplete="cc-name"
+                          placeholder="Como aparece en tu tarjeta"
+                          value={cardHolder}
+                          onChange={(e) => setCardHolder(e.target.value)}
+                          className="w-full px-4 py-3 text-base rounded-xl bg-white border border-slate-300 text-[#0F172A] placeholder-slate-400 focus:outline-none focus:border-[#1E40AF] focus:ring-2 focus:ring-[#1E40AF]/10 transition-all"
+                        />
+                      </div>
+                    </div>
+                  ) : (
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 pt-1">
+                      <div>
+                        <label
+                          htmlFor="checkout-local-country"
+                          className="block text-sm font-bold text-[#0F172A] mb-1.5"
+                        >
+                          País de pago
+                        </label>
+                        <select
+                          id="checkout-local-country"
+                          value={localCountry}
+                          onChange={(e) => setLocalCountry(e.target.value)}
+                          className="w-full px-4 py-3 text-base rounded-xl bg-white border border-slate-300 text-[#0F172A] focus:outline-none focus:border-[#1E40AF] focus:ring-2 focus:ring-[#1E40AF]/10 transition-all"
+                        >
+                          <option value="MX">México (MXN)</option>
+                          <option value="CO">Colombia (COP)</option>
+                          <option value="AR">Argentina (ARS)</option>
+                          <option value="CL">Chile (CLP)</option>
+                          <option value="PE">Perú (PEN)</option>
+                          <option value="ES">España (EUR)</option>
+                          <option value="US">Estados Unidos (USD)</option>
+                        </select>
+                      </div>
+
+                      <div>
+                        <label
+                          htmlFor="checkout-local-option"
+                          className="block text-sm font-bold text-[#0F172A] mb-1.5"
+                        >
+                          Medio preferido
+                        </label>
+                        <select
+                          id="checkout-local-option"
+                          value={localOption}
+                          onChange={(e) => setLocalOption(e.target.value)}
+                          className="w-full px-4 py-3 text-base rounded-xl bg-white border border-slate-300 text-[#0F172A] focus:outline-none focus:border-[#1E40AF] focus:ring-2 focus:ring-[#1E40AF]/10 transition-all"
+                        >
+                          <option value="transfer">Transferencia bancaria / SPEI</option>
+                          <option value="wallet">Apple Pay / Google Pay</option>
+                          <option value="cash">Efectivo en punto de pago</option>
+                          <option value="pse">PSE / Débito local</option>
+                        </select>
+                      </div>
+                    </div>
+                  )}
+
+                  <p className="text-xs text-[#475569] leading-relaxed">
+                    Vista previa de campos para Dodo Payments: ningún dato de tarjeta se almacena ni se cobra todavía. Al confirmar pasas directo a la página de gracias para probar el recorrido completo.
                   </p>
                 </div>
 
                 <button
                   type="submit"
                   disabled={isSubmitting}
-                  className="w-full py-4 px-6 rounded-xl text-base font-bold text-white bg-[#1E40AF] hover:bg-[#1E3A8A] transition-colors flex items-center justify-center gap-2.5 cursor-pointer disabled:opacity-60"
+                  className="w-full py-4 px-6 rounded-xl text-base font-extrabold text-[#0F172A] bg-gradient-to-r from-[#FBBF24] to-[#F97316] hover:from-[#FCD34D] hover:to-[#FB923C] shadow-[0_12px_28px_-8px_rgba(245,158,11,0.55)] transition-all flex items-center justify-center gap-2.5 cursor-pointer disabled:opacity-60"
                 >
                   <Lock className="w-4 h-4 shrink-0" />
                   <span>
@@ -261,55 +351,6 @@ export const PaymentPage: React.FC<PaymentPageProps> = ({
                   </span>
                 </button>
               </form>
-
-              {/* Bloque preparado debajo del botón de pagar para cargar 3 reseñas cortas */}
-              <div className="mt-8 pt-6 border-t border-slate-200">
-                <div className="flex items-center justify-between gap-2 mb-4">
-                  <h2 className="text-sm font-mono font-bold uppercase tracking-wider text-[#1E40AF]">
-                    Reseñas de compradores
-                  </h2>
-                  <span className="text-xs text-slate-500 font-medium">
-                    Espacio para 3 reseñas cortas
-                  </span>
-                </div>
-
-                <div className="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
-                  {EDITABLE_CHECKOUT_REVIEWS.map((slot, index) => (
-                    <article
-                      key={slot.id}
-                      className="rounded-xl bg-[#F8FAFC] border border-dashed border-slate-300 p-3.5 flex flex-col justify-between gap-3"
-                    >
-                      {slot.imageSrc ? (
-                        <img
-                          src={slot.imageSrc}
-                          alt={slot.imageAlt || `Reseña ${index + 1}`}
-                          loading="lazy"
-                          decoding="async"
-                          className="w-full h-24 object-cover rounded-lg border border-slate-200"
-                        />
-                      ) : (
-                        <div className="w-full h-20 rounded-lg bg-white border border-slate-200 flex flex-col items-center justify-center gap-1 text-slate-400">
-                          <ImageIcon className="w-5 h-5" />
-                          <span className="text-[11px] font-mono">Foto / captura {index + 1}</span>
-                        </div>
-                      )}
-
-                      <p className="text-xs text-[#334155] leading-snug italic">
-                        {slot.quote || '«Frase corta del comprador aquí»'}
-                      </p>
-
-                      <div className="pt-2 border-t border-slate-200/80 text-xs">
-                        <div className="font-bold text-[#0F172A]">
-                          {slot.name || `Nombre ${index + 1}`}
-                        </div>
-                        <div className="text-[#1E40AF] font-medium">
-                          {slot.business || 'Qué vende'}
-                        </div>
-                      </div>
-                    </article>
-                  ))}
-                </div>
-              </div>
             </div>
           </div>
 
@@ -352,15 +393,6 @@ export const PaymentPage: React.FC<PaymentPageProps> = ({
                   </span>
                 </li>
 
-                {includeUpsell && (
-                  <li className="flex items-start justify-between gap-3 pt-2 border-t border-slate-800">
-                    <span className="flex items-start gap-2 text-[#38BDF8] font-medium">
-                      <Sparkles className="w-4 h-4 shrink-0 mt-0.5" />
-                      <span>Pack Acelerador IA (50 hooks + prompts)</span>
-                    </span>
-                    <span className="font-mono font-bold text-white shrink-0">+$6 USD</span>
-                  </li>
-                )}
               </ul>
             </div>
 

@@ -66,7 +66,7 @@ export const ReviewsSection: React.FC = () => {
             Reseñas completas
           </div>
           <h2 className="text-2xl sm:text-4xl font-extrabold text-[#0F172A] tracking-tight leading-tight text-balance mb-3">
-            Casos y capturas reales aplicando los 3 planos
+            Casos y capturas reales aplicando los 3 planos con mis clientes
           </h2>
           <p className="text-base text-[#334155] leading-relaxed">
             Historias de negocios que acompaño hace años y capturas reales de WhatsApp ordenando campañas sin perder semanas en teoría.

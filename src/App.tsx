@@ -163,7 +163,10 @@ export default function App() {
   return (
     <div className="min-h-screen overflow-x-clip bg-white text-[#334155] flex flex-col font-['Plus_Jakarta_Sans',sans-serif]">
       {/* Encabezado superior no fijo */}
-      <Navbar onNavigateHome={() => handleNavigateLandingSection()} />
+      <Navbar
+        onNavigateHome={() => handleNavigateLandingSection()}
+        showCheckoutTrust={activeRoute === 'pago'}
+      />
 
       <main className="flex-1">
         {isLegalRoute ? (

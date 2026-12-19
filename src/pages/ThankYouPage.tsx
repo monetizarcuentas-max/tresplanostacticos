@@ -12,7 +12,6 @@ export const ThankYouPage: React.FC<ThankYouPageProps> = ({
   onBackToHome,
 }) => {
   const email = order?.email;
-  const includeUpsell = Boolean(order?.includeUpsell);
   const totalUsd = order?.totalUsd ?? 27;
 
   return (
@@ -97,22 +96,6 @@ export const ThankYouPage: React.FC<ThankYouPageProps> = ({
                 <span className="font-mono font-bold text-emerald-700 shrink-0">Incluido</span>
               </div>
 
-              {includeUpsell && (
-                <div className="p-4 rounded-xl bg-blue-50/70 border border-[#1E40AF]/40 flex items-center justify-between gap-3">
-                  <div className="flex items-center gap-3">
-                    <Sparkles className="w-5 h-5 text-[#1E40AF] shrink-0" />
-                    <div>
-                      <div className="font-bold text-[#0F172A]">
-                        Pack Acelerador IA (50 hooks + prompts maestros)
-                      </div>
-                      <div className="text-[#334155]">
-                        Complemento opcional sumado en el checkout
-                      </div>
-                    </div>
-                  </div>
-                  <span className="font-mono font-bold text-[#1E40AF] shrink-0">+$6 USD</span>
-                </div>
-              )}
             </div>
           </div>
 

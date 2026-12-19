@@ -1,5 +1,5 @@
 import React from 'react';
-import { Check, Lock } from 'lucide-react';
+import { ArrowRight, Check, Lock } from 'lucide-react';
 
 interface OfferBreakdownProps {
   onOpenCheckout: () => void;
@@ -29,7 +29,9 @@ export const OfferBreakdown: React.FC<OfferBreakdownProps> = ({ onOpenCheckout }
                 <span className="font-['JetBrains_Mono',monospace] text-xs font-bold text-[#1E40AF] uppercase tracking-wider">
                   PLANO 01 · PDF
                 </span>
-                <span className="text-sm font-bold text-slate-500 tabular-nums">Valor: $29 USD</span>
+                <span className="text-sm font-bold text-slate-400 tabular-nums">
+                  Valor: <span className="line-through">$29 USD</span>
+                </span>
               </div>
 
               <div className="bg-[#000B18] rounded-xl p-4 mb-5 flex items-center justify-center">
@@ -65,7 +67,9 @@ export const OfferBreakdown: React.FC<OfferBreakdownProps> = ({ onOpenCheckout }
                 <span className="font-['JetBrains_Mono',monospace] text-xs font-bold text-[#1E40AF] uppercase tracking-wider">
                   PLANO 02 · PDF
                 </span>
-                <span className="text-sm font-bold text-slate-500 tabular-nums">Valor: $24 USD</span>
+                <span className="text-sm font-bold text-slate-400 tabular-nums">
+                  Valor: <span className="line-through">$24 USD</span>
+                </span>
               </div>
 
               <div className="bg-[#000B18] rounded-xl p-4 mb-5 flex items-center justify-center">
@@ -101,7 +105,9 @@ export const OfferBreakdown: React.FC<OfferBreakdownProps> = ({ onOpenCheckout }
                 <span className="font-['JetBrains_Mono',monospace] text-xs font-bold text-[#1E40AF] uppercase tracking-wider">
                   PLANO 03 · PDF
                 </span>
-                <span className="text-sm font-bold text-slate-500 tabular-nums">Valor: $24 USD</span>
+                <span className="text-sm font-bold text-slate-400 tabular-nums">
+                  Valor: <span className="line-through">$24 USD</span>
+                </span>
               </div>
 
               <div className="bg-[#000B18] rounded-xl p-4 mb-5 flex items-center justify-center">
@@ -265,8 +271,10 @@ export const OfferBreakdown: React.FC<OfferBreakdownProps> = ({ onOpenCheckout }
 
               <div className="mt-4 pt-3 border-t border-slate-100 space-y-1.5 text-[13px] sm:text-sm text-left">
                 <div className="flex items-center justify-between gap-2 whitespace-nowrap text-slate-600">
-                  <span className="font-medium truncate">3 Planos PDF ($29 + $24 + $24)</span>
-                  <span className="shrink-0 tabular-nums font-semibold text-slate-700">$77 USD</span>
+                  <span className="font-medium truncate">
+                    3 Planos PDF (<span className="line-through text-slate-400">$29 + $24 + $24</span>)
+                  </span>
+                  <span className="shrink-0 tabular-nums font-semibold text-slate-400 line-through">$77 USD</span>
                 </div>
                 <div className="flex items-center justify-between gap-2 whitespace-nowrap">
                   <span className="text-slate-700 font-semibold truncate">Bonus 1: Guiones WhatsApp e IG</span>
@@ -288,14 +296,10 @@ export const OfferBreakdown: React.FC<OfferBreakdownProps> = ({ onOpenCheckout }
                 type="button"
                 data-primary-cta="true"
                 onClick={onOpenCheckout}
-                className="mt-6 w-full py-3.5 px-5 text-base font-bold text-white bg-[#1E40AF] hover:bg-[#1E3A8A] active:scale-[0.98] transition-all rounded-lg shadow-md hover:shadow-lg flex flex-col items-center justify-center gap-1 cursor-pointer"
+                className="mt-6 w-full py-4 px-5 text-base font-extrabold text-[#0F172A] bg-gradient-to-r from-[#FBBF24] to-[#F97316] hover:from-[#FCD34D] hover:to-[#FB923C] active:scale-[0.98] transition-all rounded-lg shadow-md hover:shadow-lg flex items-center justify-center gap-2 cursor-pointer"
               >
-                <span>Quiero los 3 planos por $27 USD</span>
-                <span className="text-sm font-medium text-blue-100 leading-snug">
-                  + Bonus 1: Guiones WhatsApp e IG (Gratis)
-                  <br />
-                  + Bonus 2: Mini App «Tu Límite por Venta» (Gratis)
-                </span>
+                <span>Quiero los planos + bonus por $27 USD</span>
+                <ArrowRight className="w-4 h-4 shrink-0" />
               </button>
 
               <div className="mt-4 flex flex-wrap items-center justify-center gap-3 text-sm text-slate-500 font-medium">

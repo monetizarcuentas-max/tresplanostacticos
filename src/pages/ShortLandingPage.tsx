@@ -30,14 +30,14 @@ export const ShortLandingPage: React.FC<ShortLandingPageProps> = ({
       {/* Bloque 3: Qué incluye + Precio destacado */}
       <OfferBreakdown onOpenCheckout={onOpenCheckout} />
 
-      {/* Bloque 4: Comparativa Antes / Después */}
-      <ComparisonSection />
-
-      {/* Bloque 5: Caso Mates y capturas verificadas */}
+      {/* Bloque 4: Caso Mates y capturas verificadas de cuentas reales */}
       <ResultsAndReviewsSection />
 
-      {/* Bloque 6: Reseñas completas (texto intacto) */}
+      {/* Bloque 5: Reseñas completas (texto intacto) */}
       <ReviewsSection />
+
+      {/* Bloque 6: Comparativa Antes / Después */}
+      <ComparisonSection />
 
       {/* Bloque 7: Garantía de implementación */}
       <GuaranteeSection onOpenGuaranteePolicy={() => onOpenLegalDoc('garantias')} />

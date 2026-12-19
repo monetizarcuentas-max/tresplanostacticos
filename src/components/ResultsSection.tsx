@@ -329,18 +329,18 @@ export const ResultsSection: React.FC = () => {
                     $60.000 USD
                   </div>
                   <div className="text-sm font-mono font-bold text-[#38BDF8] mb-3">
-                    Invertido: $35 USD · 1714x ROAS
+                    Invertido: $31,32 USD · 1.915x ROAS
                   </div>
 
                   <p className="text-base text-slate-300 leading-relaxed mb-5">
-                    En 2 semanas entraron <strong className="text-white">209 mensajes</strong> calificados y se cerraron <strong className="text-white">3 motos</strong> siguiendo los guiones por chat.
+                    En 2 semanas entraron <strong className="text-white">205 mensajes</strong> calificados y se cerraron <strong className="text-white">3 motos</strong> siguiendo los guiones por chat.
                   </p>
 
                   {/* Gráfico SVG de Área */}
                   <div className="rounded-xl bg-slate-900/90 border border-slate-800 p-4 mb-4">
                     <div className="flex items-center justify-between text-xs font-mono text-slate-400 mb-2">
                       <span>Curva en mensajes</span>
-                      <span className="text-[#38BDF8] font-bold">209 chats · 3 ventas</span>
+                      <span className="text-[#38BDF8] font-bold">205 chats · 3 ventas</span>
                     </div>
                     <svg viewBox="0 0 280 125" className="w-full h-32 overflow-visible" role="img" aria-label="Gráfico de ventas en mensajes alcanzando $60.000 USD">
                       <defs>
@@ -380,7 +380,7 @@ export const ResultsSection: React.FC = () => {
 
                       <rect x="192" y="2" width="60" height="18" rx="5" fill="#06B6D4" />
                       <text x="222" y="14" textAnchor="middle" fill="#0F172A" fontSize="9.5" fontWeight="800" fontFamily="monospace">
-                        1714x
+                        1.915x
                       </text>
 
                       <text x="16" y="114" fill="#94A3B8" fontSize="9" fontFamily="monospace">Inicio</text>
@@ -407,7 +407,7 @@ export const ResultsSection: React.FC = () => {
                       Campaña a mensajes · Rubro Motos
                     </span>
                     <span className="text-sm font-mono font-bold text-white">
-                      1714x ROAS
+                      1.915x ROAS
                     </span>
                   </div>
 
@@ -418,7 +418,7 @@ export const ResultsSection: React.FC = () => {
                     </div>
                     <div className="py-2.5 flex items-center justify-between gap-3">
                       <span className="text-slate-400">Mensajes recibidos</span>
-                      <span className="font-mono font-bold text-white">209</span>
+                      <span className="font-mono font-bold text-white">205</span>
                     </div>
                     <div className="py-2.5 flex items-center justify-between gap-3">
                       <span className="text-slate-400">Motos vendidas</span>
@@ -426,7 +426,7 @@ export const ResultsSection: React.FC = () => {
                     </div>
                     <div className="py-2.5 flex items-center justify-between gap-3">
                       <span className="text-slate-400">Inversión</span>
-                      <span className="font-mono font-bold text-white">$35 USD</span>
+                      <span className="font-mono font-bold text-white">$31,32 USD</span>
                     </div>
                     <div className="py-2.5 flex items-center justify-between gap-3">
                       <span className="text-slate-400">Ventas totales</span>

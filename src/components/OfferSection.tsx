@@ -5,9 +5,46 @@ interface OfferSectionProps {
   onOpenCheckout: () => void;
 }
 
+const floatingMockups = [
+  {
+    id: 'plano-1',
+    src: '/assets/aistudio/mockup_plano_1_372c48c8.webp',
+    alt: 'Plano 01 PDF — Arquitectura Exacta ABO y CBO',
+    wrapperClass:
+      'left-[1%] sm:left-[0%] top-[4%] w-[39%] sm:w-[38%] z-10 -rotate-6 mockup-float-1',
+  },
+  {
+    id: 'plano-2',
+    src: '/assets/aistudio/mockup_plano_2_70d8de03.webp',
+    alt: 'Plano 02 PDF — Ángulos, Niveles y Creativos que Venden',
+    wrapperClass:
+      'left-[30%] top-[-2%] w-[41%] sm:w-[40%] z-20 rotate-1 mockup-float-2',
+  },
+  {
+    id: 'plano-3',
+    src: '/assets/aistudio/mockup_plano_3_dab7ee0a.webp',
+    alt: 'Plano 03 PDF — Tableros de KPIs y Semáforos de Decisión',
+    wrapperClass:
+      'right-[1%] sm:right-[0%] top-[5%] w-[39%] sm:w-[38%] z-10 rotate-6 mockup-float-3',
+  },
+  {
+    id: 'bonus-1',
+    src: '/assets/aistudio/bonus_giones_de_cierre_blanco_9542916a.webp',
+    alt: 'Bonus 1 — Guiones de Cierre por WhatsApp e Instagram',
+    wrapperClass:
+      'left-[4%] sm:left-[5%] bottom-[1%] w-[40%] sm:w-[39%] z-30 -rotate-3 mockup-float-4',
+  },
+  {
+    id: 'bonus-2',
+    src: '/assets/aistudio/mockup_calculadora_blanca_afd39669.webp',
+    alt: 'Bonus 2 — Mini App «Tu Límite por Venta»',
+    wrapperClass:
+      'right-[1%] sm:right-[0%] bottom-[-3%] w-[51%] sm:w-[51%] z-40 rotate-2 mockup-float-5',
+  },
+];
+
 export const OfferSection: React.FC<OfferSectionProps> = ({ onOpenCheckout }) => {
   const [failedImages, setFailedImages] = useState<Record<string, boolean>>({});
-  const [upsellImgError, setUpsellImgError] = useState(false);
 
   const includedPieces = [
     {
@@ -123,7 +160,7 @@ export const OfferSection: React.FC<OfferSectionProps> = ({ onOpenCheckout }) =>
                             <span className="font-extrabold text-emerald-700">GRATIS</span>
                           </div>
                         ) : (
-                          <span className="font-mono text-sm font-bold text-[#334155]">
+                          <span className="font-mono text-sm font-bold text-slate-400 line-through">
                             {item.value}
                           </span>
                         )}
@@ -178,40 +215,41 @@ export const OfferSection: React.FC<OfferSectionProps> = ({ onOpenCheckout }) =>
               <button
                 type="button"
                 onClick={onOpenCheckout}
-                className="w-full py-4 px-6 rounded-xl text-base font-bold text-white bg-[#1E40AF] hover:bg-[#2563EB] transition-colors flex items-center justify-center gap-2.5 cursor-pointer mb-5"
+                className="w-full py-4 px-6 rounded-xl text-base font-extrabold text-[#0F172A] bg-gradient-to-r from-[#FBBF24] to-[#F97316] hover:from-[#FCD34D] hover:to-[#FB923C] shadow-[0_12px_28px_-8px_rgba(245,158,11,0.55)] transition-all flex items-center justify-center gap-2.5 cursor-pointer mb-6"
               >
                 <span>Quiero los 3 planos · $27 USD</span>
                 <ArrowRight className="w-4 h-4 shrink-0" />
               </button>
 
-              <p className="text-sm text-slate-300 leading-relaxed mb-4">
-                En el siguiente paso podrás sumar opcionalmente el Pack Acelerador IA (50 hooks probados + prompts maestros) por +$6 USD o seguir solo con los $27 USD.
-              </p>
-
-              {/* Mockup del Upsell integrado */}
-              {!upsellImgError && (
-                <div className="flex items-center gap-4 py-3 mb-4 border-t border-slate-800/80">
-                  <img
-                    src="/assets/aistudio/upsell_hooks_prompts_a8ebaadb.webp"
-                    alt="Mockup 3D del Pack Acelerador IA: 50 Hooks Probados + Prompts Maestros"
-                    referrerPolicy="no-referrer"
-                    decoding="async"
-                    onError={() => setUpsellImgError(true)}
-                    className="h-28 sm:h-32 w-auto object-contain shrink-0 drop-shadow-[0_14px_22px_rgba(0,0,0,0.55)]"
+              {/* Escenario de mockups flotantes (mismo pack del hero de /corta) */}
+              <div className="relative flex items-center justify-center py-2 mb-4">
+                <div className="relative w-full max-w-[380px] h-[270px] sm:h-[310px] mx-auto">
+                  <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-4 rounded-full bg-gradient-to-tr from-[#2563EB]/25 via-[#38BDF8]/15 to-[#A855F7]/25 blur-3xl"
                   />
-                  <div className="space-y-1">
-                    <div className="font-mono text-sm font-bold text-[#38BDF8]">
-                      Opcional · +$6 USD
+                  <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[78%] aspect-square rounded-full border border-[#38BDF8]/15"
+                  />
+
+                  {floatingMockups.map((mockup) => (
+                    <div
+                      key={mockup.id}
+                      className={`absolute ${mockup.wrapperClass} transition-transform duration-300 hover:scale-[1.04] hover:z-50`}
+                    >
+                      <img
+                        src={mockup.src}
+                        alt={mockup.alt}
+                        loading="lazy"
+                        decoding="async"
+                        referrerPolicy="no-referrer"
+                        className="w-full h-auto object-contain select-none pointer-events-none drop-shadow-[0_18px_28px_rgba(0,0,0,0.8)]"
+                      />
                     </div>
-                    <div className="text-base font-bold text-white leading-snug">
-                      Pack Acelerador IA: 50 hooks y prompts maestros
-                    </div>
-                    <p className="text-sm text-slate-300 leading-snug">
-                      Arma tus 12 anuncios completos en menos de 10 minutos.
-                    </p>
-                  </div>
+                  ))}
                 </div>
-              )}
+              </div>
             </div>
 
             <div className="pt-5 border-t border-slate-800 space-y-2.5 text-sm text-slate-300">

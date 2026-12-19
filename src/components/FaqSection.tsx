@@ -26,10 +26,6 @@ export const FaqSection: React.FC<FaqSectionProps> = ({ onOpenCheckout }) => {
       a: 'Abres el plano correspondiente al lado de tu pantalla: armas la campaña con el Plano 01, defines tus 12 anuncios con el Plano 02 y lees las métricas del semáforo con el Plano 03 junto a la Mini App «Tu Límite por Venta».',
     },
     {
-      q: '¿Qué es el agregado opcional de +$6 USD?',
-      a: 'En la página de checkout puedes marcar la opción para sumar el Pack Acelerador IA (50 ganchos probados + prompts maestros para redactar tus 12 anuncios en menos de 10 minutos) por +$6 USD extra, o continuar solo con los $27 USD.',
-    },
-    {
       q: '¿Cómo pago y cuánto tarda en llegar?',
       a: 'Es un pago único de $27 USD que pagas en el checkout con tarjeta o en tu moneda local vía Dodo Payments. En cuanto se confirma, recibes el acceso automático en tu correo electrónico.',
     },
