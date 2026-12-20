@@ -1,9 +1,8 @@
-import React, { useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import {
   ArrowLeft,
   Check,
   CreditCard,
-  Landmark,
   Lock,
   ShieldCheck,
   Zap,
@@ -23,53 +22,28 @@ interface PaymentPageProps {
 
 export const PaymentPage: React.FC<PaymentPageProps> = ({
   onBack,
-  onCompleteOrder,
 }) => {
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [whatsapp, setWhatsapp] = useState('');
-  const [paymentMethod, setPaymentMethod] = useState<'card' | 'local'>('card');
-  const [cardNumber, setCardNumber] = useState('');
-  const [cardExpiry, setCardExpiry] = useState('');
-  const [cardCvc, setCardCvc] = useState('');
-  const [cardHolder, setCardHolder] = useState('');
-  const [localCountry, setLocalCountry] = useState('MX');
-  const [localOption, setLocalOption] = useState('transfer');
-  const [isSubmitting, setIsSubmitting] = useState(false);
+  const hasTrackedInitiateCheckout = useRef(false);
 
   const totalUsd = 27;
 
-  const handleCardNumberChange = (value: string) => {
-    const digits = value.replace(/\D/g, '').slice(0, 16);
-    const formatted = digits.replace(/(\d{4})(?=\d)/g, '$1 ');
-    setCardNumber(formatted);
-  };
+  useEffect(() => {
+    if (hasTrackedInitiateCheckout.current) return;
+    hasTrackedInitiateCheckout.current = true;
 
-  const handleCardExpiryChange = (value: string) => {
-    const digits = value.replace(/\D/g, '').slice(0, 4);
-    const formatted =
-      digits.length > 2 ? `${digits.slice(0, 2)}/${digits.slice(2)}` : digits;
-    setCardExpiry(formatted);
-  };
-
-  const handleCardCvcChange = (value: string) => {
-    setCardCvc(value.replace(/\D/g, '').slice(0, 4));
-  };
+    const win = window as Window & {
+      fbq?: (...args: unknown[]) => void;
+    };
+    if (typeof win.fbq === 'function') {
+      win.fbq('track', 'InitiateCheckout', { value: 27, currency: 'USD' });
+    }
+  }, []);
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    if (!name.trim() || !email.trim()) return;
-
-    setIsSubmitting(true);
-    setTimeout(() => {
-      setIsSubmitting(false);
-      onCompleteOrder({
-        name: name.trim(),
-        email: email.trim(),
-        whatsapp: whatsapp.trim(),
-        totalUsd,
-      });
-    }, 450);
   };
 
   return (
@@ -161,194 +135,30 @@ export const PaymentPage: React.FC<PaymentPageProps> = ({
                   />
                 </div>
 
-                {/* Casilleros de método de pago (Dodo Payments pendiente de vincular) */}
-                <div className="rounded-2xl border border-slate-200 bg-[#F8FAFC] p-4 sm:p-5 space-y-4">
-                  <div className="flex flex-wrap items-center justify-between gap-2">
+                {/* Pasarela Dodo Payments pendiente de vinculación */}
+                <div className="rounded-2xl border border-slate-200 bg-[#F8FAFC] p-4 sm:p-5 space-y-2.5">
+                  <div className="flex items-center justify-between gap-2">
                     <div className="flex items-center gap-2 text-base font-bold text-[#0F172A]">
                       <CreditCard className="w-5 h-5 text-[#1E40AF]" />
-                      <span>Método de pago</span>
+                      <span>Dodo Payments</span>
                     </div>
-                    <span className="font-mono text-xs sm:text-sm font-semibold text-[#1E40AF]">
-                      Dodo Payments · Pendiente de vincular
+                    <span className="font-mono text-sm font-semibold text-[#1E40AF]">
+                      Pendiente de vincular
                     </span>
                   </div>
-
-                  {/* Selector de tipo de método */}
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                    <button
-                      type="button"
-                      onClick={() => setPaymentMethod('card')}
-                      className={`flex items-center justify-center gap-2 px-3.5 py-2.5 rounded-xl border text-sm font-bold transition-all cursor-pointer ${
-                        paymentMethod === 'card'
-                          ? 'bg-white border-[#1E40AF] text-[#0F172A] ring-2 ring-[#1E40AF]/15'
-                          : 'bg-white/60 border-slate-200 text-[#475569] hover:border-slate-300'
-                      }`}
-                    >
-                      <CreditCard className="w-4 h-4 text-[#1E40AF] shrink-0" />
-                      <span>Tarjeta crédito / débito</span>
-                    </button>
-
-                    <button
-                      type="button"
-                      onClick={() => setPaymentMethod('local')}
-                      className={`flex items-center justify-center gap-2 px-3.5 py-2.5 rounded-xl border text-sm font-bold transition-all cursor-pointer ${
-                        paymentMethod === 'local'
-                          ? 'bg-white border-[#1E40AF] text-[#0F172A] ring-2 ring-[#1E40AF]/15'
-                          : 'bg-white/60 border-slate-200 text-[#475569] hover:border-slate-300'
-                      }`}
-                    >
-                      <Landmark className="w-4 h-4 text-[#1E40AF] shrink-0" />
-                      <span>Pago local / Transferencia</span>
-                    </button>
-                  </div>
-
-                  {paymentMethod === 'card' ? (
-                    <div className="space-y-3.5 pt-1">
-                      <div>
-                        <label
-                          htmlFor="checkout-card-number"
-                          className="block text-sm font-bold text-[#0F172A] mb-1.5"
-                        >
-                          Número de tarjeta
-                        </label>
-                        <div className="relative">
-                          <input
-                            id="checkout-card-number"
-                            type="text"
-                            inputMode="numeric"
-                            autoComplete="cc-number"
-                            placeholder="0000 0000 0000 0000"
-                            value={cardNumber}
-                            onChange={(e) => handleCardNumberChange(e.target.value)}
-                            className="w-full px-4 py-3 pr-24 text-base font-mono rounded-xl bg-white border border-slate-300 text-[#0F172A] placeholder-slate-400 focus:outline-none focus:border-[#1E40AF] focus:ring-2 focus:ring-[#1E40AF]/10 transition-all"
-                          />
-                          <span className="pointer-events-none absolute right-3.5 top-1/2 -translate-y-1/2 text-[11px] font-mono font-semibold text-slate-400">
-                            VISA · MC · AMEX
-                          </span>
-                        </div>
-                      </div>
-
-                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-                        <div>
-                          <label
-                            htmlFor="checkout-card-expiry"
-                            className="block text-sm font-bold text-[#0F172A] mb-1.5"
-                          >
-                            Vencimiento
-                          </label>
-                          <input
-                            id="checkout-card-expiry"
-                            type="text"
-                            inputMode="numeric"
-                            autoComplete="cc-exp"
-                            placeholder="MM/AA"
-                            value={cardExpiry}
-                            onChange={(e) => handleCardExpiryChange(e.target.value)}
-                            className="w-full px-4 py-3 text-base font-mono rounded-xl bg-white border border-slate-300 text-[#0F172A] placeholder-slate-400 focus:outline-none focus:border-[#1E40AF] focus:ring-2 focus:ring-[#1E40AF]/10 transition-all"
-                          />
-                        </div>
-
-                        <div>
-                          <label
-                            htmlFor="checkout-card-cvc"
-                            className="block text-sm font-bold text-[#0F172A] mb-1.5"
-                          >
-                            Código de seguridad (CVC)
-                          </label>
-                          <input
-                            id="checkout-card-cvc"
-                            type="text"
-                            inputMode="numeric"
-                            autoComplete="cc-csc"
-                            placeholder="123"
-                            value={cardCvc}
-                            onChange={(e) => handleCardCvcChange(e.target.value)}
-                            className="w-full px-4 py-3 text-base font-mono rounded-xl bg-white border border-slate-300 text-[#0F172A] placeholder-slate-400 focus:outline-none focus:border-[#1E40AF] focus:ring-2 focus:ring-[#1E40AF]/10 transition-all"
-                          />
-                        </div>
-                      </div>
-
-                      <div>
-                        <label
-                          htmlFor="checkout-card-holder"
-                          className="block text-sm font-bold text-[#0F172A] mb-1.5"
-                        >
-                          Nombre del titular
-                        </label>
-                        <input
-                          id="checkout-card-holder"
-                          type="text"
-                          autoComplete="cc-name"
-                          placeholder="Como aparece en tu tarjeta"
-                          value={cardHolder}
-                          onChange={(e) => setCardHolder(e.target.value)}
-                          className="w-full px-4 py-3 text-base rounded-xl bg-white border border-slate-300 text-[#0F172A] placeholder-slate-400 focus:outline-none focus:border-[#1E40AF] focus:ring-2 focus:ring-[#1E40AF]/10 transition-all"
-                        />
-                      </div>
-                    </div>
-                  ) : (
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 pt-1">
-                      <div>
-                        <label
-                          htmlFor="checkout-local-country"
-                          className="block text-sm font-bold text-[#0F172A] mb-1.5"
-                        >
-                          País de pago
-                        </label>
-                        <select
-                          id="checkout-local-country"
-                          value={localCountry}
-                          onChange={(e) => setLocalCountry(e.target.value)}
-                          className="w-full px-4 py-3 text-base rounded-xl bg-white border border-slate-300 text-[#0F172A] focus:outline-none focus:border-[#1E40AF] focus:ring-2 focus:ring-[#1E40AF]/10 transition-all"
-                        >
-                          <option value="MX">México (MXN)</option>
-                          <option value="CO">Colombia (COP)</option>
-                          <option value="AR">Argentina (ARS)</option>
-                          <option value="CL">Chile (CLP)</option>
-                          <option value="PE">Perú (PEN)</option>
-                          <option value="ES">España (EUR)</option>
-                          <option value="US">Estados Unidos (USD)</option>
-                        </select>
-                      </div>
-
-                      <div>
-                        <label
-                          htmlFor="checkout-local-option"
-                          className="block text-sm font-bold text-[#0F172A] mb-1.5"
-                        >
-                          Medio preferido
-                        </label>
-                        <select
-                          id="checkout-local-option"
-                          value={localOption}
-                          onChange={(e) => setLocalOption(e.target.value)}
-                          className="w-full px-4 py-3 text-base rounded-xl bg-white border border-slate-300 text-[#0F172A] focus:outline-none focus:border-[#1E40AF] focus:ring-2 focus:ring-[#1E40AF]/10 transition-all"
-                        >
-                          <option value="transfer">Transferencia bancaria / SPEI</option>
-                          <option value="wallet">Apple Pay / Google Pay</option>
-                          <option value="cash">Efectivo en punto de pago</option>
-                          <option value="pse">PSE / Débito local</option>
-                        </select>
-                      </div>
-                    </div>
-                  )}
-
-                  <p className="text-xs text-[#475569] leading-relaxed">
-                    Vista previa de campos para Dodo Payments: ningún dato de tarjeta se almacena ni se cobra todavía. Al confirmar pasas directo a la página de gracias para probar el recorrido completo.
+                  <p className="text-sm text-[#334155] leading-relaxed">
+                    Los cobros con tarjeta y moneda local se procesarán de forma segura mediante <strong>Dodo Payments</strong>. Muy pronto quedará habilitada la pasarela para completar tu pago.
                   </p>
                 </div>
 
                 <button
-                  type="submit"
-                  disabled={isSubmitting}
-                  className="w-full py-4 px-6 rounded-xl text-base font-extrabold text-[#0F172A] bg-gradient-to-r from-[#FBBF24] to-[#F97316] hover:from-[#FCD34D] hover:to-[#FB923C] shadow-[0_12px_28px_-8px_rgba(245,158,11,0.55)] transition-all flex items-center justify-center gap-2.5 cursor-pointer disabled:opacity-60"
+                  type="button"
+                  disabled
+                  aria-disabled="true"
+                  className="w-full py-4 px-6 rounded-xl text-base font-extrabold text-[#0F172A] bg-gradient-to-r from-[#FBBF24] to-[#F97316] shadow-[0_12px_28px_-8px_rgba(245,158,11,0.35)] transition-all flex items-center justify-center gap-2.5 opacity-60 cursor-not-allowed"
                 >
                   <Lock className="w-4 h-4 shrink-0" />
-                  <span>
-                    {isSubmitting
-                      ? 'Confirmando pedido...'
-                      : `Finalizar pedido · $${totalUsd} USD`}
-                  </span>
+                  <span>Pago disponible muy pronto</span>
                 </button>
               </form>
             </div>
