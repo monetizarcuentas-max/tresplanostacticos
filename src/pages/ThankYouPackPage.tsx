@@ -1,4 +1,4 @@
-import React, { useEffect, useRef } from 'react';
+import React, { useEffect } from 'react';
 import {
   ArrowLeft,
   BookOpen,
@@ -7,8 +7,8 @@ import {
   ShieldCheck,
   Sparkles,
 } from 'lucide-react';
+import { getConfirmedPayment, trackPurchase, trackUpsell } from '../whop';
 
-const UPSELL_TRACKED_KEY = 'sinergia_upsell_tracked_pack_acelerador_ia';
 
 interface ThankYouPackPageProps {
   onBackToThanks: () => void;
@@ -17,39 +17,12 @@ interface ThankYouPackPageProps {
 export const ThankYouPackPage: React.FC<ThankYouPackPageProps> = ({
   onBackToThanks,
 }) => {
-  const hasCheckedTracking = useRef(false);
-
   useEffect(() => {
-    if (hasCheckedTracking.current) return;
-    hasCheckedTracking.current = true;
-
-    const cameFromWhop = document.referrer.toLowerCase().includes('whop.com');
-    if (!cameFromWhop) return;
-
-    let alreadyTracked = false;
-    try {
-      alreadyTracked = window.localStorage.getItem(UPSELL_TRACKED_KEY) === '1';
-    } catch {
-      alreadyTracked = false;
-    }
-    if (alreadyTracked) return;
-
-    const win = window as Window & {
-      fbq?: (...args: unknown[]) => void;
-    };
-    if (typeof win.fbq === 'function') {
-      win.fbq('trackCustom', 'Upsell', {
-        value: 6,
-        currency: 'USD',
-        content_name: 'Pack Acelerador IA',
-      });
-    }
-
-    try {
-      window.localStorage.setItem(UPSELL_TRACKED_KEY, '1');
-    } catch {
-      // Ignorar si localStorage no está disponible
-    }
+    const payment = getConfirmedPayment();
+    if (!payment) return;
+    // Pagó todo junto: se cuentan los $27 del Atajo y, aparte, los $6 del Pack
+    if (window.location.search.includes('compra=completa')) trackPurchase(payment);
+    trackUpsell(payment);
   }, []);
 
   return (

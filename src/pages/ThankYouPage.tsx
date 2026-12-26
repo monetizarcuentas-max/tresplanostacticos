@@ -1,4 +1,4 @@
-import React, { useEffect, useRef } from 'react';
+import React, { useEffect } from 'react';
 import {
   ArrowLeft,
   ArrowRight,
@@ -8,48 +8,17 @@ import {
   ShieldCheck,
   Sparkles,
 } from 'lucide-react';
+import { getConfirmedPayment, trackPurchase } from '../whop';
 
-const PURCHASE_TRACKED_KEY = 'sinergia_purchase_tracked_el_atajo';
-const WHOP_PACK_URL = 'https://whop.com/sinergia-digital-fad3/pack-acelerador-ia';
 
 interface ThankYouPageProps {
   onBackToHome: () => void;
 }
 
 export const ThankYouPage: React.FC<ThankYouPageProps> = ({ onBackToHome }) => {
-  const hasCheckedTracking = useRef(false);
-
   useEffect(() => {
-    if (hasCheckedTracking.current) return;
-    hasCheckedTracking.current = true;
-
-    const cameFromWhop = document.referrer.toLowerCase().includes('whop.com');
-    if (!cameFromWhop) return;
-
-    let alreadyTracked = false;
-    try {
-      alreadyTracked = window.localStorage.getItem(PURCHASE_TRACKED_KEY) === '1';
-    } catch {
-      alreadyTracked = false;
-    }
-    if (alreadyTracked) return;
-
-    const win = window as Window & {
-      fbq?: (...args: unknown[]) => void;
-    };
-    if (typeof win.fbq === 'function') {
-      win.fbq('track', 'Purchase', {
-        value: 27,
-        currency: 'USD',
-        content_name: 'El Atajo de Meta Ads',
-      });
-    }
-
-    try {
-      window.localStorage.setItem(PURCHASE_TRACKED_KEY, '1');
-    } catch {
-      // Ignorar si localStorage no está disponible
-    }
+    const payment = getConfirmedPayment();
+    if (payment) trackPurchase(payment);
   }, []);
 
   const handleScrollToNextSteps = (e: React.MouseEvent<HTMLAnchorElement>) => {
@@ -154,7 +123,7 @@ export const ThankYouPage: React.FC<ThankYouPageProps> = ({ onBackToHome }) => {
 
             <div className="space-y-3 pt-1">
               <a
-                href={WHOP_PACK_URL}
+                href="/pago-pack"
                 className="w-full py-4 px-6 rounded-xl text-base sm:text-lg font-extrabold text-[#0F172A] bg-gradient-to-r from-[#FBBF24] to-[#F97316] hover:from-[#FCD34D] hover:to-[#FB923C] shadow-[0_12px_28px_-8px_rgba(245,158,11,0.55)] transition-all flex items-center justify-center gap-2.5"
               >
                 <span>Agregar el Pack por $6 USD</span>

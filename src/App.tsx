@@ -5,7 +5,7 @@ import { MobileStickyCta } from './components/MobileStickyCta';
 import { LegalDocumentView, type LegalDocType } from './components/LegalDocumentView';
 import { LongLandingPage } from './pages/LongLandingPage';
 import { ShortLandingPage } from './pages/ShortLandingPage';
-import { PaymentPage, WHOP_CHECKOUT_URL } from './pages/PaymentPage';
+import { PaymentPage } from './pages/PaymentPage';
 import { ThankYouPage } from './pages/ThankYouPage';
 import { ThankYouPackPage } from './pages/ThankYouPackPage';
 
@@ -14,6 +14,7 @@ type PageRoute =
   | 'larga'
   | 'corta'
   | 'pago'
+  | 'pago-pack'
   | 'gracias'
   | 'gracias-pack'
   | LegalDocType;
@@ -26,6 +27,14 @@ const getRouteFromLocation = (): PageRoute => {
 
   if (path === 'larga') return 'larga';
   if (path === 'corta') return 'corta';
+  // Un pago rechazado o cancelado vuelve al formulario, nunca a la página de gracias
+  const paymentFailed = /[?&]status=(failed|canceled)/.test(window.location.search);
+  if (paymentFailed && path === 'gracias') return 'pago';
+  if (paymentFailed && path === 'gracias-pack') {
+    return window.location.search.includes('compra=completa') ? 'pago' : 'pago-pack';
+  }
+
+  if (path === 'pago-pack') return 'pago-pack';
   if (path === 'pago' || path === 'checkout') return 'pago';
   if (path === 'gracias') return 'gracias';
   if (path === 'gracias-pack') return 'gracias-pack';
@@ -160,9 +169,7 @@ export default function App() {
       }
     }
 
-    setTimeout(() => {
-      window.location.assign(WHOP_CHECKOUT_URL);
-    }, 120);
+    navigateToPath('/pago', 'pago');
   };
 
   const isLegalRoute =
@@ -183,7 +190,13 @@ export default function App() {
             onSelectDoc={handleOpenLegalDoc}
           />
         ) : activeRoute === 'pago' ? (
-          <PaymentPage />
+          <PaymentPage key="atajo" mode="atajo" onBack={handleBackToLanding} />
+        ) : activeRoute === 'pago-pack' ? (
+          <PaymentPage
+            key="pack"
+            mode="pack"
+            onBack={() => navigateToPath('/gracias', 'gracias')}
+          />
         ) : activeRoute === 'gracias' ? (
           <ThankYouPage onBackToHome={handleBackToLanding} />
         ) : activeRoute === 'gracias-pack' ? (
