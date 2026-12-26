@@ -23,7 +23,7 @@ export const FinalCtaSection: React.FC<FinalCtaSectionProps> = ({ onOpenCheckout
         </h2>
 
         <p className="mt-5 text-base text-[#334155] max-w-2xl mx-auto leading-relaxed text-balance">
-          Descarga hoy los <strong className="text-[#0F172A]">3 Planos Tácticos PDF por $27 USD</strong> (<span className="line-through text-slate-400">$125 USD</span>) y arma tus campañas en 45 minutos.
+          Descarga hoy los <strong className="text-[#0F172A]">3 Planos Tácticos PDF · Hoy $27 USD</strong> (<span className="text-slate-600 font-medium">Valor total $125 USD</span>) y arma tus campañas en 45 minutos.
         </p>
 
         <p className="mt-3 text-base font-bold text-[#1E40AF]">

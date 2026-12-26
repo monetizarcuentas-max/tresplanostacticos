@@ -1,18 +1,61 @@
-import React from 'react';
-import { ArrowLeft, BookOpen, CheckCircle2, Mail, ShieldCheck, Sparkles } from 'lucide-react';
-import type { CheckoutOrderData } from './PaymentPage';
+import React, { useEffect, useRef } from 'react';
+import {
+  ArrowLeft,
+  ArrowRight,
+  BookOpen,
+  CheckCircle2,
+  Mail,
+  ShieldCheck,
+  Sparkles,
+} from 'lucide-react';
+
+const PURCHASE_TRACKED_KEY = 'sinergia_purchase_tracked_el_atajo';
+const WHOP_PACK_URL = 'https://whop.com/sinergia-digital-fad3/pack-acelerador-ia';
 
 interface ThankYouPageProps {
-  order: CheckoutOrderData | null;
   onBackToHome: () => void;
 }
 
-export const ThankYouPage: React.FC<ThankYouPageProps> = ({
-  order,
-  onBackToHome,
-}) => {
-  const email = order?.email;
-  const totalUsd = order?.totalUsd ?? 27;
+export const ThankYouPage: React.FC<ThankYouPageProps> = ({ onBackToHome }) => {
+  const hasCheckedTracking = useRef(false);
+
+  useEffect(() => {
+    if (hasCheckedTracking.current) return;
+    hasCheckedTracking.current = true;
+
+    const cameFromWhop = document.referrer.toLowerCase().includes('whop.com');
+    if (!cameFromWhop) return;
+
+    let alreadyTracked = false;
+    try {
+      alreadyTracked = window.localStorage.getItem(PURCHASE_TRACKED_KEY) === '1';
+    } catch {
+      alreadyTracked = false;
+    }
+    if (alreadyTracked) return;
+
+    const win = window as Window & {
+      fbq?: (...args: unknown[]) => void;
+    };
+    if (typeof win.fbq === 'function') {
+      win.fbq('track', 'Purchase', {
+        value: 27,
+        currency: 'USD',
+        content_name: 'El Atajo de Meta Ads',
+      });
+    }
+
+    try {
+      window.localStorage.setItem(PURCHASE_TRACKED_KEY, '1');
+    } catch {
+      // Ignorar si localStorage no está disponible
+    }
+  }, []);
+
+  const handleScrollToNextSteps = (e: React.MouseEvent<HTMLAnchorElement>) => {
+    e.preventDefault();
+    document.getElementById('proximos-pasos')?.scrollIntoView({ behavior: 'smooth' });
+  };
 
   return (
     <section className="py-12 sm:py-16 bg-[#F8FAFC] min-h-[75vh]">
@@ -24,24 +67,15 @@ export const ThankYouPage: React.FC<ThankYouPageProps> = ({
             </div>
 
             <div className="text-sm font-mono font-semibold text-[#1E40AF]">
-              Pedido confirmado · ${totalUsd} USD
+              Compra confirmada · $27 USD
             </div>
 
             <h1 className="text-2xl sm:text-4xl font-extrabold text-[#0F172A] tracking-tight">
-              ¡Gracias por tu compra{order?.name ? `, ${order.name.split(' ')[0]}` : ''}!
+              ¡Gracias por tu compra!
             </h1>
 
             <p className="text-base text-[#334155] max-w-xl mx-auto leading-relaxed">
-              {email ? (
-                <>
-                  Cuando se confirme el pago en <strong>Dodo Payments</strong>, recibirás el acceso completo en{' '}
-                  <strong className="text-[#0F172A]">{email}</strong>.
-                </>
-              ) : (
-                <>
-                  Cuando se confirme el pago en <strong>Dodo Payments</strong>, recibirás el acceso completo en tu correo electrónico.
-                </>
-              )}
+              Whop te envía el acceso a tu correo. Si no lo ves en unos minutos, revisa spam o promociones.
             </p>
           </div>
 
@@ -95,11 +129,54 @@ export const ThankYouPage: React.FC<ThankYouPageProps> = ({
                 </div>
                 <span className="font-mono font-bold text-emerald-700 shrink-0">Incluido</span>
               </div>
-
             </div>
           </div>
 
-          <div className="rounded-2xl bg-[#0F172A] text-white p-6 space-y-4">
+          {/* Tarjeta destacada siempre visible para sumar el Pack Acelerador IA */}
+          <div className="rounded-2xl border-2 border-[#F59E0B] bg-gradient-to-br from-[#FFFBEB] via-[#FEF3C7]/45 to-white p-6 sm:p-7 shadow-sm space-y-4">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <span className="font-mono text-xs font-bold text-[#B45309] uppercase tracking-wider">
+                Complemento exclusivo · Pago único
+              </span>
+              <span className="font-mono text-lg font-extrabold text-[#0F172A]">
+                $6 USD
+              </span>
+            </div>
+
+            <div>
+              <h2 className="text-xl sm:text-2xl font-extrabold text-[#0F172A] tracking-tight">
+                Antes de irte: suma el Pack Acelerador IA por $6 USD
+              </h2>
+              <p className="mt-1.5 text-base text-[#334155] leading-relaxed">
+                50 hooks y prompts maestros para crear tus anuncios más rápido. Pago único.
+              </p>
+            </div>
+
+            <div className="space-y-3 pt-1">
+              <a
+                href={WHOP_PACK_URL}
+                className="w-full py-4 px-6 rounded-xl text-base sm:text-lg font-extrabold text-[#0F172A] bg-gradient-to-r from-[#FBBF24] to-[#F97316] hover:from-[#FCD34D] hover:to-[#FB923C] shadow-[0_12px_28px_-8px_rgba(245,158,11,0.55)] transition-all flex items-center justify-center gap-2.5"
+              >
+                <span>Agregar el Pack por $6 USD</span>
+                <ArrowRight className="w-5 h-5 shrink-0" />
+              </a>
+
+              <div className="text-center">
+                <a
+                  href="#proximos-pasos"
+                  onClick={handleScrollToNextSteps}
+                  className="text-sm font-medium text-slate-500 hover:text-[#0F172A] underline underline-offset-4 transition-colors"
+                >
+                  No, gracias
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <div
+            id="proximos-pasos"
+            className="rounded-2xl bg-[#0F172A] text-white p-6 space-y-4"
+          >
             <div className="text-sm font-mono font-bold text-[#38BDF8]">
               Próximos pasos
             </div>
@@ -107,7 +184,7 @@ export const ThankYouPage: React.FC<ThankYouPageProps> = ({
               <div className="flex items-start gap-3">
                 <Mail className="w-5 h-5 text-[#38BDF8] shrink-0 mt-0.5" />
                 <span>
-                  Revisa tu bandeja de entrada (y Promociones o Spam por si acaso) para descargar tus planos.
+                  Whop te envía el acceso a tu correo. Si no lo ves en unos minutos, revisa spam o promociones.
                 </span>
               </div>
               <div className="flex items-start gap-3">

@@ -198,10 +198,12 @@ export const OfferSection: React.FC<OfferSectionProps> = ({ onOpenCheckout }) =>
               </div>
 
               <div className="mb-6">
+                <div className="text-sm font-mono font-semibold text-slate-300 mb-1">
+                  Valor total $125 USD
+                </div>
                 <div className="flex items-baseline gap-2.5 mb-2">
-                  <span className="text-slate-400 line-through font-mono text-lg">$125</span>
-                  <span className="text-5xl font-black font-mono text-white tracking-tight">
-                    $27
+                  <span className="text-4xl sm:text-5xl font-black font-mono text-white tracking-tight">
+                    Hoy $27
                   </span>
                   <span className="text-base font-mono font-bold text-[#38BDF8]">
                     USD
@@ -255,7 +257,7 @@ export const OfferSection: React.FC<OfferSectionProps> = ({ onOpenCheckout }) =>
             <div className="pt-5 border-t border-slate-800 space-y-2.5 text-sm text-slate-300">
               <div className="flex items-center gap-2">
                 <CreditCard className="w-4 h-4 text-[#38BDF8] shrink-0" />
-                <span>Pagas con tarjeta o en tu moneda local vía Dodo Payments</span>
+                <span>Pagas con tarjeta o en tu moneda local, pago seguro con Whop</span>
               </div>
               <div className="flex items-center gap-2">
                 <Zap className="w-4 h-4 text-[#38BDF8] shrink-0" />

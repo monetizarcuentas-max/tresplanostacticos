@@ -84,7 +84,7 @@ export const LegalDocumentView: React.FC<LegalDocumentViewProps> = ({
                 </h2>
                 <ul className="list-disc pl-5 space-y-2.5 text-sm sm:text-base leading-relaxed">
                   <li>
-                    <strong className="text-[#0F172A]">Datos de contacto y facturación:</strong> Al suscribirte o realizar una compra, recopilamos tu nombre y dirección de correo electrónico para entregarte el acceso al producto y enviarte comunicaciones relacionadas con tu pedido. Los datos financieros (tarjetas de crédito/débito) son procesados de forma encriptada directamente por nuestras pasarelas de pago certificadas (como DodoPayments / Mercado Pago); nosotros nunca almacenamos datos de tus tarjetas.
+                    <strong className="text-[#0F172A]">Datos de contacto y facturación:</strong> Al suscribirte o realizar una compra, recopilamos tu nombre y dirección de correo electrónico para entregarte el acceso al producto y enviarte comunicaciones relacionadas con tu pedido. Los datos financieros (tarjetas de crédito/débito) son procesados de forma encriptada directamente por nuestras pasarelas de pago certificadas (como Whop / Mercado Pago); nosotros nunca almacenamos datos de tus tarjetas.
                   </li>
                   <li>
                     <strong className="text-[#0F172A]">Datos de navegación y seguimiento:</strong> Utilizamos cookies y herramientas de medición como el <strong className="text-[#0F172A]">Meta Pixel</strong> para analizar el tráfico del sitio, medir la efectividad de nuestros anuncios y ofrecerte publicidad relevante en plataformas de Meta.

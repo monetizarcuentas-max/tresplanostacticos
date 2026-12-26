@@ -257,12 +257,12 @@ export const OfferBreakdown: React.FC<OfferBreakdownProps> = ({ onOpenCheckout }
             </div>
 
             <div className="lg:col-span-5 bg-white border border-slate-200 rounded-xl p-5 sm:p-8 text-center shadow-sm">
-              <div className="text-sm font-bold text-slate-500 mb-1">
-                Valor total real: <span className="line-through tabular-nums">$125 USD</span>
+              <div className="text-sm font-bold text-slate-600 mb-1 tabular-nums">
+                Valor total $125 USD
               </div>
               <div className="flex items-center justify-center gap-3">
                 <span className="text-4xl sm:text-5xl font-extrabold text-[#0F172A] tracking-tight tabular-nums">
-                  $27 <span className="text-lg font-bold text-slate-500">USD</span>
+                  Hoy $27 <span className="text-lg font-bold text-slate-500">USD</span>
                 </span>
               </div>
               <div className="text-sm text-slate-600 font-semibold mt-1.5">
@@ -304,7 +304,7 @@ export const OfferBreakdown: React.FC<OfferBreakdownProps> = ({ onOpenCheckout }
 
               <div className="mt-4 flex flex-wrap items-center justify-center gap-3 text-sm text-slate-500 font-medium">
                 <span className="flex items-center gap-1">
-                  <Lock className="w-3.5 h-3.5 text-[#1E40AF]" /> Tarjeta / Moneda local · Dodo Payments
+                  <Lock className="w-3.5 h-3.5 text-[#1E40AF]" /> Con tarjeta o en tu moneda local, pago seguro con Whop
                 </span>
                 <span className="text-slate-300">·</span>
                 <span>Descarga inmediata</span>

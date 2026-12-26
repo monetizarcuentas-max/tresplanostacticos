@@ -120,11 +120,11 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenCheckout }) => {
             {/* Tarjeta de oferta */}
             <div className="mt-6 w-full max-w-xl bg-slate-900/80 backdrop-blur-md border border-slate-700/80 rounded-xl px-3.5 py-4 sm:p-5">
               <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-                <span className="text-base sm:text-lg font-semibold text-slate-400 line-through tabular-nums">
-                  $125 USD
+                <span className="text-sm sm:text-base font-semibold text-slate-300 tabular-nums">
+                  Valor total $125 USD
                 </span>
-                <span className="text-4xl sm:text-5xl font-extrabold text-white tracking-tight tabular-nums">
-                  $27 USD
+                <span className="text-3xl sm:text-5xl font-extrabold text-white tracking-tight tabular-nums">
+                  Hoy $27 USD
                 </span>
                 <span className="text-sm font-medium text-slate-300">
                   Pago único · Acceso inmediato

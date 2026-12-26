@@ -27,7 +27,7 @@ export const FaqSection: React.FC<FaqSectionProps> = ({ onOpenCheckout }) => {
     },
     {
       q: '¿Cómo pago y cuánto tarda en llegar?',
-      a: 'Es un pago único de $27 USD que pagas en el checkout con tarjeta o en tu moneda local vía Dodo Payments. En cuanto se confirma, recibes el acceso automático en tu correo electrónico.',
+      a: 'Es un pago único de $27 USD que pagas con tarjeta o en tu moneda local, pago seguro con Whop. En cuanto se confirma, recibes el acceso automático en tu correo electrónico.',
     },
   ];
 

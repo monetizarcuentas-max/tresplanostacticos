@@ -1,12 +1,13 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { Navbar } from './components/Navbar';
 import { Footer } from './components/Footer';
 import { MobileStickyCta } from './components/MobileStickyCta';
 import { LegalDocumentView, type LegalDocType } from './components/LegalDocumentView';
 import { LongLandingPage } from './pages/LongLandingPage';
 import { ShortLandingPage } from './pages/ShortLandingPage';
-import { PaymentPage, type CheckoutOrderData } from './pages/PaymentPage';
+import { PaymentPage, WHOP_CHECKOUT_URL } from './pages/PaymentPage';
 import { ThankYouPage } from './pages/ThankYouPage';
+import { ThankYouPackPage } from './pages/ThankYouPackPage';
 
 type PageRoute =
   | 'home'
@@ -14,6 +15,7 @@ type PageRoute =
   | 'corta'
   | 'pago'
   | 'gracias'
+  | 'gracias-pack'
   | LegalDocType;
 
 type LandingPath = '/' | '/larga' | '/corta';
@@ -26,6 +28,7 @@ const getRouteFromLocation = (): PageRoute => {
   if (path === 'corta') return 'corta';
   if (path === 'pago' || path === 'checkout') return 'pago';
   if (path === 'gracias') return 'gracias';
+  if (path === 'gracias-pack') return 'gracias-pack';
   if (path === 'privacidad' || path === 'terminos' || path === 'garantias') {
     return path;
   }
@@ -53,7 +56,7 @@ export default function App() {
     const initial = getRouteFromLocation();
     return getLandingPathFromRoute(initial) ?? '/';
   });
-  const [completedOrder, setCompletedOrder] = useState<CheckoutOrderData | null>(null);
+  const hasFiredInitiateCheckoutRef = useRef(false);
 
   useEffect(() => {
     const stripStaleCheckoutHash = () => {
@@ -147,12 +150,19 @@ export default function App() {
   };
 
   const handleInitiatePurchase = () => {
-    navigateToPath('/pago', 'pago');
-  };
+    if (!hasFiredInitiateCheckoutRef.current) {
+      hasFiredInitiateCheckoutRef.current = true;
+      const win = window as Window & {
+        fbq?: (...args: unknown[]) => void;
+      };
+      if (typeof win.fbq === 'function') {
+        win.fbq('track', 'InitiateCheckout', { value: 27, currency: 'USD' });
+      }
+    }
 
-  const handleCompleteOrder = (order: CheckoutOrderData) => {
-    setCompletedOrder(order);
-    navigateToPath('/gracias', 'gracias');
+    setTimeout(() => {
+      window.location.assign(WHOP_CHECKOUT_URL);
+    }, 120);
   };
 
   const isLegalRoute =
@@ -163,10 +173,7 @@ export default function App() {
   return (
     <div className="min-h-screen overflow-x-clip bg-white text-[#334155] flex flex-col font-['Plus_Jakarta_Sans',sans-serif]">
       {/* Encabezado superior no fijo */}
-      <Navbar
-        onNavigateHome={() => handleNavigateLandingSection()}
-        showCheckoutTrust={activeRoute === 'pago'}
-      />
+      <Navbar onNavigateHome={() => handleNavigateLandingSection()} />
 
       <main className="flex-1">
         {isLegalRoute ? (
@@ -176,14 +183,12 @@ export default function App() {
             onSelectDoc={handleOpenLegalDoc}
           />
         ) : activeRoute === 'pago' ? (
-          <PaymentPage
-            onBack={handleBackToLanding}
-            onCompleteOrder={handleCompleteOrder}
-          />
+          <PaymentPage />
         ) : activeRoute === 'gracias' ? (
-          <ThankYouPage
-            order={completedOrder}
-            onBackToHome={handleBackToLanding}
+          <ThankYouPage onBackToHome={handleBackToLanding} />
+        ) : activeRoute === 'gracias-pack' ? (
+          <ThankYouPackPage
+            onBackToThanks={() => navigateToPath('/gracias', 'gracias')}
           />
         ) : isShortLanding ? (
           <ShortLandingPage
