@@ -8,7 +8,7 @@ import {
   ShieldCheck,
   Sparkles,
 } from 'lucide-react';
-import { getConfirmedPayment, trackPurchase } from '../whop';
+import { getConfirmedPayment, trackPurchase, yaTienePack } from '../whop';
 
 
 interface ThankYouPageProps {
@@ -101,46 +101,49 @@ export const ThankYouPage: React.FC<ThankYouPageProps> = ({ onBackToHome }) => {
             </div>
           </div>
 
-          {/* Tarjeta destacada siempre visible para sumar el Pack Acelerador IA */}
-          <div className="rounded-2xl border-2 border-[#F59E0B] bg-gradient-to-br from-[#FFFBEB] via-[#FEF3C7]/45 to-white p-6 sm:p-7 shadow-sm space-y-4">
-            <div className="flex flex-wrap items-center justify-between gap-2">
-              <span className="font-mono text-xs font-bold text-[#B45309] uppercase tracking-wider">
-                Complemento exclusivo · Pago único
-              </span>
-              <span className="font-mono text-lg font-extrabold text-[#0F172A]">
-                $6 USD
-              </span>
-            </div>
+          {/* Tarjeta del Pack: se muestra solo a quien todavía no lo tiene */}
+          {!yaTienePack() && (
+            <div className="rounded-2xl border-2 border-[#F59E0B] bg-gradient-to-br from-[#FFFBEB] via-[#FEF3C7]/45 to-white p-6 sm:p-7 shadow-sm space-y-4">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <span className="font-mono text-xs font-bold text-[#B45309] uppercase tracking-wider">
+                  Complemento exclusivo · Pago único
+                </span>
+                <span className="font-mono text-lg font-extrabold text-[#0F172A]">
+                  $6 USD
+                </span>
+              </div>
 
-            <div>
-              <h2 className="text-xl sm:text-2xl font-extrabold text-[#0F172A] tracking-tight">
-                Antes de irte: suma el Pack Acelerador IA por $6 USD
-              </h2>
-              <p className="mt-1.5 text-base text-[#334155] leading-relaxed">
-                50 hooks y prompts maestros para crear tus anuncios más rápido. Pago único.
-              </p>
-            </div>
+              <div>
+                <h2 className="text-xl sm:text-2xl font-extrabold text-[#0F172A] tracking-tight">
+                  Antes de irte: suma el Pack Acelerador IA por $6 USD
+                </h2>
+                <p className="mt-1.5 text-base text-[#334155] leading-relaxed">
+                  50 hooks y prompts maestros para crear tus anuncios más rápido. Pago único.
+                </p>
+              </div>
 
-            <div className="space-y-3 pt-1">
-              <a
-                href="/pago-pack"
-                className="w-full py-4 px-6 rounded-xl text-base sm:text-lg font-extrabold text-[#0F172A] bg-gradient-to-r from-[#FBBF24] to-[#F97316] hover:from-[#FCD34D] hover:to-[#FB923C] shadow-[0_12px_28px_-8px_rgba(245,158,11,0.55)] transition-all flex items-center justify-center gap-2.5"
-              >
-                <span>Agregar el Pack por $6 USD</span>
-                <ArrowRight className="w-5 h-5 shrink-0" />
-              </a>
-
-              <div className="text-center">
+              <div className="space-y-3 pt-1">
                 <a
-                  href="#proximos-pasos"
-                  onClick={handleScrollToNextSteps}
-                  className="text-sm font-medium text-slate-500 hover:text-[#0F172A] underline underline-offset-4 transition-colors"
+                  href="/pago-pack"
+                  className="w-full py-4 px-6 rounded-xl text-base sm:text-lg font-extrabold text-[#0F172A] bg-gradient-to-r from-[#FBBF24] to-[#F97316] hover:from-[#FCD34D] hover:to-[#FB923C] shadow-[0_12px_28px_-8px_rgba(245,158,11,0.55)] transition-all flex items-center justify-center gap-2.5"
                 >
-                  No, gracias
+                  <span>Agregar el Pack por $6 USD</span>
+                  <ArrowRight className="w-5 h-5 shrink-0" />
                 </a>
+
+                <div className="text-center">
+                  <a
+                    href="#proximos-pasos"
+                    onClick={handleScrollToNextSteps}
+                    className="text-sm font-medium text-slate-500 hover:text-[#0F172A] underline underline-offset-4 transition-colors"
+                  >
+                    No, gracias
+                  </a>
+                </div>
               </div>
             </div>
-          </div>
+          )}
+
 
           <div
             id="proximos-pasos"

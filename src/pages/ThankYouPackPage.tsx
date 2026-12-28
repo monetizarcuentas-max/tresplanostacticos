@@ -7,7 +7,7 @@ import {
   ShieldCheck,
   Sparkles,
 } from 'lucide-react';
-import { getConfirmedPayment, trackPurchase, trackUpsell } from '../whop';
+import { getConfirmedPayment, marcarPackComprado, trackPurchase, trackUpsell } from '../whop';
 
 
 interface ThankYouPackPageProps {
@@ -23,6 +23,7 @@ export const ThankYouPackPage: React.FC<ThankYouPackPageProps> = ({
     // Pagó todo junto: se cuentan los $27 del Atajo y, aparte, los $6 del Pack
     if (window.location.search.includes('compra=completa')) trackPurchase(payment);
     trackUpsell(payment);
+    marcarPackComprado();
   }, []);
 
   return (
