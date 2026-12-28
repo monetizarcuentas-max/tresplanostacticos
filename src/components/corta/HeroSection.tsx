@@ -167,7 +167,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenCheckout }) => {
               </button>
 
               <p className="mt-3.5 text-sm font-medium text-slate-300 flex flex-wrap items-center gap-x-2 gap-y-1">
-                <span className="text-[#38BDF8] font-semibold">Garantía de implementación de 7 días</span>
+                <span className="text-[#38BDF8] font-semibold">Devolución de 14 días</span>
                 <span className="text-slate-600" aria-hidden="true">·</span>
                 <span>Descarga en PDF</span>
                 <span className="text-slate-600" aria-hidden="true">·</span>

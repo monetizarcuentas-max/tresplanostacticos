@@ -251,7 +251,7 @@ export const OfferBreakdown: React.FC<OfferBreakdownProps> = ({ onOpenCheckout }
                 </div>
                 <div className="flex items-center gap-2">
                   <Check className="w-4 h-4 text-[#1E40AF] shrink-0" />
-                  <span>Garantía de implementación de 7 días</span>
+                  <span>Garantía de devolución de 14 días</span>
                 </div>
               </div>
             </div>
