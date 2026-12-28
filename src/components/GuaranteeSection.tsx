@@ -9,15 +9,15 @@ export const GuaranteeSection: React.FC<GuaranteeSectionProps> = ({ onOpenGuaran
   const stepsToClaim = [
     {
       num: '01',
-      text: 'Armas y dejas correr tu campaña siguiendo los planos durante al menos 4 días con el presupuesto sugerido ($5 USD por conjunto de anuncios).',
+      text: 'Armas tu campaña como indican los planos y la dejas activa al menos 4 días.',
     },
     {
       num: '02',
-      text: 'Nos escribes a hola@sinergiadigital.agency dentro de los 7 días de tu compra con tu comprobante y una captura de tu cuenta.',
+      text: 'Dentro de los 14 días desde tu compra, escribe a hola@sinergiadigital.agency desde el correo con el que compraste y adjunta las capturas de tu Administrador de anuncios.',
     },
     {
       num: '03',
-      text: 'En menos de 24 horas hábiles coordinamos tu videollamada 1 a 1 de 20 minutos para revisar métricas, ángulos y dejar todo rodando.',
+      text: 'Te devuelvo el 100 % por Whop al mismo medio de pago. Puede tardar de 3 a 7 días hábiles, porque depende de tu banco.',
     },
   ];
 
@@ -37,21 +37,21 @@ export const GuaranteeSection: React.FC<GuaranteeSectionProps> = ({ onOpenGuaran
 
             <div className="flex-1">
               <div className="text-sm font-mono font-bold text-[#1E40AF] mb-2 text-center sm:text-left">
-                Garantía de implementación · Revisión 1 a 1
+                Devolución del 100 % de tu dinero
               </div>
 
               <h2 className="text-2xl sm:text-3xl font-extrabold text-[#0F172A] tracking-tight leading-snug mb-4 text-center sm:text-left">
-                Garantía: una revisión 1 a 1 de 20 minutos por videollamada
+                Garantía de devolución de 14 días
               </h2>
 
               <p className="text-base text-[#334155] leading-relaxed mb-5">
-                Si armas tus campañas siguiendo los 3 planos, las dejas rodar 4 días completos y los números no mejoraron, te reúnes conmigo 20 minutos en vivo para revisar tu estructura, tus ángulos y tu semáforo de rentabilidad sin costo extra.
+                Aplica los planos, y si en 14 días desde tu compra sientes que no son para ti, te devuelvo el 100 % de tu dinero.
               </p>
 
               {/* Pasos claros para pedir la revisión */}
               <div className="rounded-2xl bg-[#F8FAFC] border border-slate-200 p-5 mb-5 space-y-3">
                 <div className="text-sm font-bold text-[#0F172A]">
-                  Cómo pedir tu revisión en 3 pasos:
+                  Cómo pedir la devolución en 3 pasos:
                 </div>
                 {stepsToClaim.map((step) => (
                   <div key={step.num} className="flex items-start gap-3 text-base text-[#334155]">
@@ -66,18 +66,18 @@ export const GuaranteeSection: React.FC<GuaranteeSectionProps> = ({ onOpenGuaran
               <div className="flex flex-wrap items-center gap-4 text-sm font-medium text-[#0F172A]">
                 <span className="inline-flex items-center gap-1.5">
                   <CheckCircle2 className="w-4 h-4 text-[#06B6D4] shrink-0" />
-                  <span>Auditoría en vivo sobre tu cuenta real</span>
+                  <span>Devolución del 100 %</span>
                 </span>
                 <span className="inline-flex items-center gap-1.5">
                   <CheckCircle2 className="w-4 h-4 text-[#06B6D4] shrink-0" />
-                  <span>Ajuste de ángulos y presupuesto</span>
+                  <span>Al mismo medio de pago</span>
                 </span>
               </div>
 
               {onOpenGuaranteePolicy && (
                 <div className="mt-5 pt-4 border-t border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                   <span className="text-sm text-slate-500">
-                    Al ser material digital descargable, no aplica devolución en dinero (ver condiciones).
+                    Se piden capturas de la campaña aplicada.
                   </span>
                   <a
                     href="#garantias"

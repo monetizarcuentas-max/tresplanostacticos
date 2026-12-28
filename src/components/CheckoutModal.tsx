@@ -122,7 +122,7 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
                 </div>
                 <div className="text-right text-xs">
                   <span className="font-semibold text-[#1E40AF] bg-[#1E40AF]/10 px-2 py-0.5 rounded font-mono">
-                    Garantía 7 días
+                    Devolución 14 días
                   </span>
                   <div className="text-[10px] text-slate-500 mt-1">Sin cobros recurrentes</div>
                 </div>
@@ -231,7 +231,7 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
                 <ShieldCheck className="w-3.5 h-3.5 text-[#06B6D4]" />
                 <span>Cifrado SSL 256-bit</span>
               </span>
-              <span>Garantía 7 días: Auditoría 1 a 1 incluida</span>
+              <span>Devolución de 14 días</span>
             </div>
           </div>
         ) : (

@@ -265,7 +265,7 @@ export const OfferSection: React.FC<OfferSectionProps> = ({ onOpenCheckout }) =>
               </div>
               <div className="flex items-center gap-2">
                 <Lock className="w-4 h-4 text-[#38BDF8] shrink-0" />
-                <span>Garantía de 7 días</span>
+                <span>Devolución de 14 días</span>
               </div>
             </div>
           </div>

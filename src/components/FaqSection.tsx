@@ -19,7 +19,7 @@ export const FaqSection: React.FC<FaqSectionProps> = ({ onOpenCheckout }) => {
     },
     {
       q: '¿Hay devolución de dinero?',
-      a: 'No. Como recibes y descargas los 3 planos en PDF y el acceso completo de forma inmediata y para siempre, no realizamos devoluciones de dinero. En su lugar tienes nuestra Garantía de Implementación Real: si dejas rodar tu campaña 4 días siguiendo los planos y necesitas ayuda, agendamos una revisión 1 a 1 de 20 minutos sin cargo.',
+      a: 'Sí. Tienes 14 días desde tu compra para pedir el 100 % de tu dinero. Escribe a hola@sinergiadigital.agency desde el correo con el que compraste y adjunta las capturas de tu Administrador de anuncios, donde se vea que armaste la campaña como indican los planos y que estuvo activa al menos 4 días.',
     },
     {
       q: '¿Cómo se aplica en la práctica sin ver horas de video?',

@@ -40,7 +40,7 @@ export const Navbar: React.FC<NavbarProps> = ({
           <div className="flex flex-wrap items-center gap-x-5 gap-y-1.5 text-xs sm:text-sm font-semibold text-[#334155]">
             <span className="inline-flex items-center gap-1.5 whitespace-nowrap">
               <ShieldCheck className="w-4 h-4 text-[#1E40AF] shrink-0" />
-              <span>Garantía de 7 días</span>
+              <span>Devolución de 14 días</span>
             </span>
             <span className="inline-flex items-center gap-1.5 whitespace-nowrap">
               <Zap className="w-4 h-4 text-[#1E40AF] shrink-0" />

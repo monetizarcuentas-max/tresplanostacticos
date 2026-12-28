@@ -156,7 +156,7 @@ export const LegalDocumentView: React.FC<LegalDocumentViewProps> = ({
                   1. Objeto y Naturaleza del Producto
                 </h2>
                 <p className="text-sm sm:text-base leading-relaxed">
-                  «El Atajo de Meta Ads» es un entrenamiento digital práctico de carácter educativo e informativo (compuesto por módulos en video, guías descargables en PDF y herramientas de configuración) diseñado para enseñar metodologías de creación y optimización de campañas publicitarias en plataformas de Meta.
+                  «El Atajo de Meta Ads» es un producto digital práctico de carácter educativo e informativo (compuesto por guías descargables en PDF y una mini app de cálculo) diseñado para enseñar metodologías de creación y optimización de campañas publicitarias en plataformas de Meta.
                 </p>
               </div>
 
@@ -165,7 +165,7 @@ export const LegalDocumentView: React.FC<LegalDocumentViewProps> = ({
                   2. Propiedad Intelectual
                 </h2>
                 <p className="text-sm sm:text-base leading-relaxed">
-                  Todo el contenido incluido en el entrenamiento (videos, documentos PDF, diagramas, textos y marcas) es propiedad intelectual exclusiva de Sinergia Digital. La compra otorga una licencia de uso personal, intransferible y no exclusiva. Queda estrictamente prohibida su reproducción, distribución, reventa o divulgación pública total o parcial sin autorización expresa por escrito.
+                  Todo el contenido incluido en el producto (documentos PDF, diagramas, textos y marcas) es propiedad intelectual exclusiva de Sinergia Digital. La compra otorga una licencia de uso personal, intransferible y no exclusiva. Queda estrictamente prohibida su reproducción, distribución, reventa o divulgación pública total o parcial sin autorización expresa por escrito.
                 </p>
               </div>
 
@@ -188,7 +188,7 @@ export const LegalDocumentView: React.FC<LegalDocumentViewProps> = ({
                   4. Acceso y Entrega
                 </h2>
                 <p className="text-sm sm:text-base leading-relaxed">
-                  El acceso al material digital es inmediato tras la confirmación del pago por parte de la pasarela procesadora. El usuario recibirá las credenciales o enlaces de acceso en el correo electrónico registrado al momento de la compra. El acceso se mantiene activo de por vida mientras la plataforma de alojamiento esté operativa, garantizando además la descarga directa de los materiales complementarios en PDF y/o video.
+                  El acceso al material digital es inmediato tras la confirmación del pago por parte de la pasarela procesadora. El usuario recibirá las credenciales o enlaces de acceso en el correo electrónico registrado al momento de la compra. El acceso se mantiene activo de por vida mientras la plataforma de alojamiento esté operativa, garantizando además la descarga directa de los materiales en PDF. Las devoluciones se rigen por la Política de Garantía de Devolución: 14 días desde la compra, con capturas de la campaña aplicada.
                 </p>
               </div>
 
@@ -217,65 +217,46 @@ export const LegalDocumentView: React.FC<LegalDocumentViewProps> = ({
                   DOCUMENTACIÓN LEGAL · SINERGIA DIGITAL
                 </div>
                 <h1 className="text-2xl sm:text-4xl font-extrabold text-[#0F172A] tracking-tight mb-2">
-                  Política de Garantías y Acompañamiento
+                  Política de Garantía de Devolución
                 </h1>
                 <p className="text-xs font-mono text-slate-500">
-                  <strong>Última actualización:</strong> Noviembre de 2026
+                  <strong>Última actualización:</strong> Diciembre de 2026
                 </p>
               </div>
 
               <p className="text-sm sm:text-base leading-relaxed">
-                En <strong className="text-[#0F172A]">Sinergia Digital</strong> estamos tan seguros de la efectividad práctica de <strong className="text-[#0F172A]">«El Atajo de Meta Ads»</strong> que respaldamos tu compra con una <strong className="text-[#0F172A]">Garantía Real de Implementación de 7 Días</strong>, diseñada para asegurarnos de que logres dejar tus campañas activas y funcionando correctamente.
+                Aplica los planos de <strong className="text-[#0F172A]">«El Atajo de Meta Ads»</strong>, y si en <strong className="text-[#0F172A]">14 días</strong> desde tu compra sientes que no son para ti, te devolvemos el <strong className="text-[#0F172A]">100 % de tu dinero</strong>.
               </p>
 
               <div className="space-y-3">
                 <h2 className="text-lg sm:text-xl font-bold text-[#0F172A]">
-                  1. Alcance de la Garantía de Implementación (7 Días)
+                  1. Requisitos
                 </h2>
-                <p className="text-sm sm:text-base leading-relaxed">
-                  Debido a la naturaleza digital, descargable y de consumo inmediato del entrenamiento (45 minutos en video y 4 guías tácticas en PDF), no realizamos devoluciones monetarias por simple cambio de opinión una vez descargado el material. En su lugar, ofrecemos una <strong className="text-[#0F172A]">garantía activa de resultados técnicos y acompañamiento</strong> durante los <strong className="text-[#0F172A]">7 días calendario</strong> posteriores a tu compra.
-                </p>
-              </div>
-
-              <div className="space-y-3">
-                <h2 className="text-lg sm:text-xl font-bold text-[#0F172A]">
-                  2. ¿En qué consiste la Garantía de Acompañamiento?
-                </h2>
-                <p className="text-sm sm:text-base leading-relaxed">
-                  Si dentro de los primeros 7 días aplicas el método, montas y corres tus campañas de prueba siguiendo las indicaciones del entrenamiento, pero tienes dudas técnicas o no logras que funcionen correctamente, <strong className="text-[#0F172A]">agendamos una llamada de auditoría 1 a 1 de 20 minutos conmigo por videollamada</strong>. En esa sesión revisaremos juntos tus activos en el Administrador de Anuncios, detectaremos cualquier error de montaje y dejaremos tu campaña rodando de forma óptima.
-                </p>
-              </div>
-
-              <div className="space-y-3">
-                <h2 className="text-lg sm:text-xl font-bold text-[#0F172A]">
-                  3. Requisitos para Activar la Sesión de Auditoría 1 a 1
-                </h2>
-                <p className="text-sm sm:text-base leading-relaxed">
-                  Para hacer válida esta garantía y agendar tu sesión de revisión personalizada, deberás cumplir con dos condiciones simples:
-                </p>
                 <ul className="list-disc pl-5 space-y-2.5 text-sm sm:text-base leading-relaxed">
-                  <li>
-                    Haber completado los módulos del entrenamiento y configurado tus activos siguiendo el paso a paso.
-                  </li>
-                  <li>
-                    Demostrar (mediante captura de pantalla de tu Administrador de Anuncios) que montaste la estructura recomendada y <strong className="text-[#0F172A]">dejaste rodar tus campañas de prueba durante al menos 4 días consecutivos</strong> con el presupuesto mínimo sugerido.
-                  </li>
+                  <li>Pedir la devolución dentro de los 14 días calendario desde la compra.</li>
+                  <li>Adjuntar capturas de tu Administrador de anuncios donde se vea que armaste la campaña como indican los planos y que estuvo activa al menos 4 días.</li>
                 </ul>
               </div>
 
               <div className="space-y-3">
                 <h2 className="text-lg sm:text-xl font-bold text-[#0F172A]">
-                  4. Cómo Solicitar tu Auditoría
+                  2. Cómo pedirla
                 </h2>
                 <p className="text-sm sm:text-base leading-relaxed">
-                  Envíanos un correo a{' '}
-                  <a
-                    href="mailto:hola@sinergiadigital.agency"
-                    className="font-bold text-[#1E40AF] hover:underline"
-                  >
+                  Escribe a{' '}
+                  <a href="mailto:hola@sinergiadigital.agency" className="font-bold text-[#1E40AF] hover:underline">
                     hola@sinergiadigital.agency
                   </a>{' '}
-                  dentro de los 7 días calendario posteriores a tu compra con el asunto <em>«Garantía de Acompañamiento - El Atajo de Meta Ads»</em>, adjuntando tu comprobante de compra y la captura de tus campañas rodando por 4 días. Te responderemos en menos de 24 horas hábiles con el enlace de agenda para nuestra videollamada de 20 minutos.
+                  desde el correo con el que compraste, y adjunta las capturas.
+                </p>
+              </div>
+
+              <div className="space-y-3">
+                <h2 className="text-lg sm:text-xl font-bold text-[#0F172A]">
+                  3. Cómo se devuelve
+                </h2>
+                <p className="text-sm sm:text-base leading-relaxed">
+                  Se devuelve por Whop al mismo medio de pago. Puede tardar de 3 a 7 días hábiles en aparecer, porque depende de tu banco.
                 </p>
               </div>
             </div>

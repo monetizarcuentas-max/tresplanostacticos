@@ -112,7 +112,7 @@ export const Footer: React.FC<FooterProps> = ({
               }}
               className="hover:text-[#1E40AF] underline underline-offset-4 transition-colors cursor-pointer"
             >
-              Política de Garantías y Acompañamiento
+              Política de Garantía de Devolución
             </a>
           </div>
 
