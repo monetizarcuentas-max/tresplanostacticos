@@ -7,6 +7,8 @@ export const WHOP_PACK_URL = 'https://whop.com/sinergia-digital-fad3/pack-aceler
 const SCRIPT_URL = 'https://cdn.whop.com/elements/amber/elements.js';
 const PAGO_KEY = 'sinergia_ultimo_pago';
 const EVENTOS_KEY = 'sinergia_eventos_enviados';
+const CARRITO_KEY = 'sinergia_compra_con_pack'; // Sumó el Pack en el mismo pago
+const PACK_KEY = 'sinergia_pack_comprado'; // Compró el Pack después, aparte
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 type WhopWindow = Window & {
@@ -51,6 +53,11 @@ export const mountWhopCheckout = ({ target, plans, returnPath, onReady, onError 
   // Un pago anterior no debe contar para este
   try {
     window.sessionStorage.removeItem(PAGO_KEY);
+    // Recuerda si el último pago armado lleva Atajo + Pack. El cobro aparte del Pack no lo toca.
+    if (plans.includes(PLAN_ATAJO)) {
+      if (plans.includes(PLAN_PACK)) window.sessionStorage.setItem(CARRITO_KEY, '1');
+      else window.sessionStorage.removeItem(CARRITO_KEY);
+    }
   } catch {
     // Sin sessionStorage
   }
@@ -111,6 +118,28 @@ export const getConfirmedPayment = (): string | null => {
     // Sin sessionStorage
   }
   return document.referrer.toLowerCase().includes('whop.com') ? 'desde-whop' : null;
+};
+
+const leer = (key: string): boolean => {
+  try {
+    return window.sessionStorage.getItem(key) === '1';
+  } catch {
+    return false;
+  }
+};
+
+/** El Pack entró en el mismo pago que El Atajo. */
+export const sumoPackEnElPago = (): boolean => leer(CARRITO_KEY);
+
+/** Ya tiene el Pack: no hay que volver a ofrecérselo. */
+export const yaTienePack = (): boolean => leer(CARRITO_KEY) || leer(PACK_KEY);
+
+export const marcarPackComprado = () => {
+  try {
+    window.sessionStorage.setItem(PACK_KEY, '1');
+  } catch {
+    // Sin sessionStorage
+  }
 };
 
 /** Envía un evento al píxel una sola vez por pago. */

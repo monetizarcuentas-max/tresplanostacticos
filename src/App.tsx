@@ -8,6 +8,7 @@ import { ShortLandingPage } from './pages/ShortLandingPage';
 import { PaymentPage } from './pages/PaymentPage';
 import { ThankYouPage } from './pages/ThankYouPage';
 import { ThankYouPackPage } from './pages/ThankYouPackPage';
+import { sumoPackEnElPago } from './whop';
 
 type PageRoute =
   | 'home'
@@ -20,6 +21,16 @@ type PageRoute =
   | LegalDocType;
 
 type LandingPath = '/' | '/larga' | '/corta';
+
+// Si sumó el Pack al pagar y Whop lo devuelve a /gracias, se lo lleva a la página de compra completa
+const redirigirCompraCompleta = () => {
+  const path = window.location.pathname.replace(/^\/+|\/+$/g, '').toLowerCase();
+  if (path !== 'gracias' || !sumoPackEnElPago()) return;
+  if (/[?&]status=(failed|canceled)/.test(window.location.search)) return;
+  const params = new URLSearchParams(window.location.search);
+  params.set('compra', 'completa');
+  window.history.replaceState(null, '', `/gracias-pack?${params.toString()}`);
+};
 
 const getRouteFromLocation = (): PageRoute => {
   const path = window.location.pathname.replace(/^\/+|\/+$/g, '').toLowerCase();
@@ -60,7 +71,10 @@ const getLandingPathFromRoute = (route: PageRoute): LandingPath | null => {
 };
 
 export default function App() {
-  const [activeRoute, setActiveRoute] = useState<PageRoute>(() => getRouteFromLocation());
+  const [activeRoute, setActiveRoute] = useState<PageRoute>(() => {
+    redirigirCompraCompleta();
+    return getRouteFromLocation();
+  });
   const [lastLandingPath, setLastLandingPath] = useState<LandingPath>(() => {
     const initial = getRouteFromLocation();
     return getLandingPathFromRoute(initial) ?? '/';
