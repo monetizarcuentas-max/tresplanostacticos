@@ -58,7 +58,7 @@ export const FinalCtaSection: React.FC<FinalCtaSectionProps> = ({ onOpenCheckout
             <span className="text-slate-300" aria-hidden="true">·</span>
             <span className="flex items-center gap-1.5">
               <ShieldCheck className="w-4 h-4 text-[#1E40AF]" />
-              Garantía de 7 días
+              Devolución de 14 días
             </span>
           </div>
         </div>
