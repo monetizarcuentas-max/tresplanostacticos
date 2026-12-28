@@ -46,6 +46,15 @@ export const ThankYouPage: React.FC<ThankYouPageProps> = ({ onBackToHome }) => {
             <p className="text-base text-[#334155] max-w-xl mx-auto leading-relaxed">
               Whop te envía el acceso a tu correo. Si no lo ves en unos minutos, revisa spam o promociones.
             </p>
+            <a
+              href="/guia-acceso-a-tus-productos.pdf"
+              target="_blank"
+              rel="noopener"
+              className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl text-base font-extrabold text-white bg-[#1E40AF] hover:bg-[#1D3A9E] transition-colors"
+            >
+              <BookOpen className="w-5 h-5 shrink-0" />
+              <span>Cómo entrar a tus productos</span>
+            </a>
           </div>
 
           <div className="space-y-3">
