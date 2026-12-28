@@ -131,13 +131,26 @@ export const ThankYouPackPage: React.FC<ThankYouPackPageProps> = ({
               <div className="flex items-start gap-3">
                 <ShieldCheck className="w-5 h-5 text-[#38BDF8] shrink-0 mt-0.5" />
                 <span>
-                  Si dejas correr tu campaña 4 días siguiendo los planos y los números no mejoran, escríbenos dentro de los 7 días a{' '}
-                  <strong className="text-white">hola@sinergiadigital.agency</strong> para coordinar tu revisión 1 a 1.
+                  Tienes 14 días para pedir la devolución, con capturas de tu campaña armada y activa al menos 4 días. Escribe a{' '}
+                  <strong className="text-white">hola@sinergiadigital.agency</strong>.
                 </span>
               </div>
             </div>
           </div>
 
+          <div className="rounded-2xl bg-[#F8FAFC] border border-slate-200 p-6 space-y-3 text-center">
+            <p className="text-base text-[#334155] leading-relaxed">
+              Aplicar los planos por tu cuenta está incluido en tu compra. Pero si quieres que yo revise tus anuncios o que me encargue de administrarlos, entonces agenda una llamada conmigo y vemos tu caso.
+            </p>
+            <a
+              href="https://calendly.com/sinergiadigitalinteligente/20min"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-block text-base font-bold text-[#1E40AF] hover:text-[#1E3A8A] underline underline-offset-4"
+            >
+              Agendar una llamada
+            </a>
+          </div>
           <div className="pt-2 flex justify-center">
             <button
               type="button"
