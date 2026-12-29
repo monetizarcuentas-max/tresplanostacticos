@@ -1,9 +1,9 @@
 {
   "redirects": [
     {
-      "source": "/:path*",
+      "source": "/(.*)",
       "has": [{ "type": "host", "value": "tresplanostacticos.vercel.app" }],
-      "destination": "https://elatajo.sinergiadigital.agency/:path*",
+      "destination": "https://elatajo.sinergiadigital.agency/$1",
       "permanent": false
     }
   ],
