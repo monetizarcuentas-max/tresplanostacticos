@@ -90,6 +90,10 @@ export const mountWhopCheckout = ({ target, plans, returnPath, onReady, onError 
           } catch {
             // Sin sessionStorage: la página de gracias usa los datos de la dirección
           }
+          // La compra se cuenta acá, con el pago confirmado, aunque Whop no vuelva con datos a la página de gracias.
+          // Mismo identificador que usan las páginas de gracias: cada pago se envía una sola vez.
+          if (plans.includes(PLAN_ATAJO)) trackPurchase(result.paymentId);
+          if (plans.includes(PLAN_PACK)) trackUpsell(result.paymentId);
         },
       });
       checkout.create('checkout', { onReady, onError }).mount(target);
@@ -142,6 +146,14 @@ export const marcarPackComprado = () => {
   }
 };
 
+const yaEnviado = (id: string): boolean => {
+  try {
+    return (JSON.parse(window.localStorage.getItem(EVENTOS_KEY) || '[]') as string[]).includes(id);
+  } catch {
+    return false;
+  }
+};
+
 /** Envía un evento al píxel una sola vez por pago. */
 const sendOnce = (kind: 'track' | 'trackCustom', name: string, value: number, content: string, payment: string) => {
   const id = `${name}_${payment}`;
@@ -162,8 +174,12 @@ const sendOnce = (kind: 'track' | 'trackCustom', name: string, value: number, co
   }
 };
 
-export const trackPurchase = (payment: string) =>
-  sendOnce('track', 'Purchase', 27, 'El Atajo de Meta Ads', payment);
+export const trackPurchase = (payment: string) => {
+  // Un pago que fue solo del Pack no es una compra de El Atajo, aunque Whop devuelva a /gracias
+  if (yaEnviado(`Upsell_${payment}`) && !yaEnviado(`Purchase_${payment}`)) return;
+  // Valor cobrado de verdad: 33 si sumó el Pack en el mismo pago
+  sendOnce('track', 'Purchase', sumoPackEnElPago() ? 33 : 27, 'El Atajo de Meta Ads', payment);
+};
 
 export const trackUpsell = (payment: string) =>
   sendOnce('trackCustom', 'Upsell', 6, 'Pack Acelerador IA', payment);
