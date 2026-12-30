@@ -181,7 +181,7 @@ export const OfferBreakdown: React.FC<OfferBreakdownProps> = ({ onOpenCheckout }
               <div className="w-32 shrink-0 bg-[#000B18] rounded-xl p-2.5 flex items-center justify-center">
                 <img
                   src="/assets/aistudio/mockup_calculadora_blanca_afd39669.webp"
-                  alt="Vista previa del Bonus 2 — Mini App «Tu Límite por Venta»"
+                  alt="Vista previa del Bonus 2 — Calculadora Margen Real"
                   loading="lazy"
                   decoding="async"
                   referrerPolicy="no-referrer"
@@ -198,7 +198,7 @@ export const OfferBreakdown: React.FC<OfferBreakdownProps> = ({ onOpenCheckout }
                   <span className="text-sm font-extrabold text-[#1E40AF]">GRATIS</span>
                 </div>
                 <h3 className="text-xl font-bold text-[#0F172A]">
-                  Mini App «Tu Límite por Venta»
+                  Calculadora Margen Real
                 </h3>
                 <p className="mt-1.5 text-base font-semibold text-[#0F172A] leading-snug">
                   Controla tus márgenes con un semáforo real de decisión antes de escalar.
@@ -209,7 +209,7 @@ export const OfferBreakdown: React.FC<OfferBreakdownProps> = ({ onOpenCheckout }
               </div>
             </div>
             <div className="pt-4 border-t border-slate-200/80 text-sm font-semibold text-[#1E40AF]">
-              Acceso inmediato online · Mini App Web incluida
+              Acceso inmediato online · Calculadora Margen Real incluida
             </div>
           </div>
         </div>
@@ -247,7 +247,7 @@ export const OfferBreakdown: React.FC<OfferBreakdownProps> = ({ onOpenCheckout }
                 </div>
                 <div className="flex items-center gap-2">
                   <Check className="w-4 h-4 text-[#1E40AF] shrink-0" />
-                  <span>Bonus 2: Mini App «Tu Límite por Venta»</span>
+                  <span>Bonus 2: Calculadora Margen Real</span>
                 </div>
                 <div className="flex items-center gap-2">
                   <Check className="w-4 h-4 text-[#1E40AF] shrink-0" />
@@ -284,7 +284,7 @@ export const OfferBreakdown: React.FC<OfferBreakdownProps> = ({ onOpenCheckout }
                   </span>
                 </div>
                 <div className="flex items-center justify-between gap-2 whitespace-nowrap">
-                  <span className="text-slate-700 font-semibold truncate">Bonus 2: Mini App «Tu Límite por Venta»</span>
+                  <span className="text-slate-700 font-semibold truncate">Bonus 2: Calculadora Margen Real</span>
                   <span className="shrink-0 tabular-nums">
                     <span className="text-slate-400 line-through mr-1">$29</span>
                     <span className="font-extrabold text-[#1E40AF]">GRATIS</span>

@@ -13,7 +13,7 @@ export const ResultsAndReviewsSection: React.FC = () => {
             Así se ve cuando dejas de adivinar en Meta Ads
           </h2>
           <p className="mt-3 text-base text-[#334155] leading-relaxed">
-            Métricas reales en ventas de productos físicos y servicios aplicando la estructura de los 3 Planos Tácticos y controlando números con la <strong className="text-[#0F172A]">Mini App «Tu Límite por Venta»</strong>.
+            Métricas reales en ventas de productos físicos y servicios aplicando la estructura de los 3 Planos Tácticos y controlando números con la <strong className="text-[#0F172A]">Calculadora Margen Real</strong>.
           </p>
         </div>
 
@@ -139,6 +139,7 @@ export const ResultsAndReviewsSection: React.FC = () => {
                   referrerPolicy="no-referrer"
                   className="w-full h-auto block object-contain select-none pointer-events-none"
                 />
+                <p className="px-2 py-1 text-xs text-slate-500 text-center">Captura original en pesos argentinos</p>
               </div>
 
               <div className="space-y-2 text-sm">
@@ -178,12 +179,13 @@ export const ResultsAndReviewsSection: React.FC = () => {
                 <div className="rounded-lg border border-slate-200 bg-white overflow-hidden">
                   <img
                     src="/assets/aistudio/captura_motos_mensajes_b0fb8100.webp"
-                    alt="Captura real de Meta Ads para Rubro Motos: 205 conversaciones iniciadas, $259,75 ARS por chat y $53.249,04 ARS invertidos"
+                    alt="Captura real de Meta Ads para Rubro Motos: 205 conversaciones iniciadas, $0,15 USD por chat y $31,32 USD invertidos (captura original en pesos argentinos)"
                     loading="lazy"
                     decoding="async"
                     referrerPolicy="no-referrer"
                     className="w-full h-auto block object-contain select-none pointer-events-none"
                   />
+                  <p className="px-2 py-1 text-xs text-slate-500 text-center">Captura original en pesos argentinos</p>
                 </div>
               </div>
 

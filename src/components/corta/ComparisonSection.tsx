@@ -76,7 +76,7 @@ export const ComparisonSection: React.FC = () => {
                 <div className="flex items-start gap-3">
                   <CheckCircle2 className="w-5 h-5 text-[#1E40AF] shrink-0 mt-0.5" />
                   <p className="text-base text-[#0F172A] font-semibold leading-snug">
-                    Decides con semáforo de KPIs y la Mini App «Tu Límite por Venta».
+                    Decides con semáforo de KPIs y la Calculadora Margen Real.
                   </p>
                 </div>
               </div>

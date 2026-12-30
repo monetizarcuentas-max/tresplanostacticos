@@ -27,7 +27,7 @@ export const FinalCtaSection: React.FC<FinalCtaSectionProps> = ({ onOpenCheckout
         </p>
 
         <p className="mt-3 text-base font-bold text-[#1E40AF]">
-          Incluye gratis: Guiones de Cierre WhatsApp e IG + Mini App «Tu Límite por Venta»
+          Incluye gratis: Guiones de Cierre WhatsApp e IG + Calculadora Margen Real
         </p>
 
         <div className="mt-8 flex flex-col items-center">
@@ -41,7 +41,7 @@ export const FinalCtaSection: React.FC<FinalCtaSectionProps> = ({ onOpenCheckout
             <span className="text-sm font-medium text-blue-100 leading-snug">
               + Bonus 1: Guiones WhatsApp e IG (Gratis)
               <br />
-              + Bonus 2: Mini App «Tu Límite por Venta» (Gratis)
+              + Bonus 2: Calculadora Margen Real (Gratis)
             </span>
           </button>
 

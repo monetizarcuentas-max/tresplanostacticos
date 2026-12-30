@@ -37,7 +37,7 @@ const floatingMockups = [
   {
     id: 'bonus-2',
     src: '/assets/aistudio/mockup_calculadora_blanca_afd39669.webp',
-    alt: 'Bonus 2 — Mini App «Tu Límite por Venta»',
+    alt: 'Bonus 2 — Calculadora Margen Real',
     wrapperClass:
       'right-[1%] sm:right-[0%] bottom-[-3%] w-[51%] sm:w-[51%] z-40 rotate-2 mockup-float-5',
   },
@@ -144,7 +144,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenCheckout }) => {
 
                 <div className="flex items-center justify-between gap-2 whitespace-nowrap">
                   <span className="font-semibold text-slate-100 truncate">
-                    Bonus 2: Mini App «Tu Límite por Venta»
+                    Bonus 2: Calculadora Margen Real
                   </span>
                   <span className="shrink-0 flex items-center gap-1.5 tabular-nums">
                     <span className="text-slate-400 line-through">$29</span>

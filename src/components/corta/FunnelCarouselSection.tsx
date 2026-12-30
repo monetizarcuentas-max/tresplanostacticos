@@ -216,7 +216,7 @@ const slides: CarouselSlide[] = [
   {
     id: 6,
     label: '06 · Todo lo que incluye',
-    bottomText: '3 Planos PDF + Guiones WhatsApp/IG + Mini App «Tu Límite por Venta».',
+    bottomText: '3 Planos PDF + Guiones WhatsApp/IG + Calculadora Margen Real.',
     renderVisual: () => (
       <div className="relative flex-1 flex flex-col items-center justify-center p-4 overflow-hidden">
         <div
@@ -261,7 +261,7 @@ const slides: CarouselSlide[] = [
           />
           <img
             src="/assets/aistudio/mockup_calculadora_blanca_afd39669.webp"
-            alt="Bonus 2 Mini App «Tu Límite por Venta»"
+            alt="Bonus 2 Calculadora Margen Real"
             loading="lazy"
             decoding="async"
             referrerPolicy="no-referrer"
