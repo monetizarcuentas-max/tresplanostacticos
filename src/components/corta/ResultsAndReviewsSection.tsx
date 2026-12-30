@@ -216,7 +216,7 @@ export const ResultsAndReviewsSection: React.FC = () => {
                   <span className="font-extrabold text-emerald-700 tabular-nums">1.915x</span>
                 </div>
                 <p className="pt-1 text-xs text-slate-500 leading-snug">
-                  *Meta Ads mide los 205 chats ($31,32 USD a $1.700 ARS); sin tienda web, las 3 ventas se verifican en el cierre por WhatsApp.
+                  Se vendieron 3 motos de alta gama de unos US$ 20.000 cada una, US$ 60.000 en total, a partir de consultas calificadas por WhatsApp. En anuncios se invirtieron unos US$ 31. La cuenta: 60.000 ÷ 31,32 = 1.915 veces lo invertido. Es un cálculo nuestro: Meta muestra las conversaciones y el gasto, no las ventas.
                 </p>
               </div>
             </div>
