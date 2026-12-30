@@ -96,15 +96,24 @@ export const ResultsAndReviewsSection: React.FC = () => {
                   referrerPolicy="no-referrer"
                   className="w-full h-auto block object-contain select-none pointer-events-none"
                 />
+                <p className="px-2 py-1 text-xs text-slate-500 text-center">Captura original en pesos argentinos</p>
               </div>
 
               <div className="space-y-2 text-sm">
+                <div className="flex items-center justify-between">
+                  <span className="text-slate-600">Fechas</span>
+                  <span className="font-bold text-[#0F172A] tabular-nums">Junio 2026 · Día del Padre</span>
+                </div>
+                <div className="flex items-center justify-between">
+                  <span className="text-slate-600">Compras en la web</span>
+                  <span className="font-bold text-[#0F172A] tabular-nums">14</span>
+                </div>
                 <div className="flex items-center justify-between">
                   <span className="text-slate-600">Campaña</span>
                   <span className="font-semibold text-[#0F172A]">Web · Mates CBO</span>
                 </div>
                 <div className="flex items-center justify-between">
-                  <span className="text-slate-600">Compras iniciadas</span>
+                  <span className="text-slate-600">Pagos iniciados</span>
                   <span className="font-bold text-[#0F172A] tabular-nums">47</span>
                 </div>
                 <div className="flex items-center justify-between">
