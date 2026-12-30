@@ -274,7 +274,7 @@ const slides: CarouselSlide[] = [
   {
     id: 7,
     label: '07 · El resultado',
-    bottomText: 'Captura real del Administrador de Anuncios: ROAS (retorno sobre la inversión) 12,92 y 47 compras iniciadas.',
+    bottomText: 'Captura real del Administrador de Anuncios: ROAS (retorno sobre la inversión) 12,92 y 47 pagos iniciados.',
     renderVisual: () => (
       <div className="relative flex-1 flex flex-col justify-center p-4">
         <div className="bg-[#061529] border border-[#38BDF8]/40 rounded-xl p-3.5 space-y-3">
@@ -291,7 +291,7 @@ const slides: CarouselSlide[] = [
           <div className="bg-white rounded-lg p-2 border border-slate-200 shadow-inner overflow-hidden">
             <img
               src="/assets/aistudio/captura_mates_compras_19ca6c36.webp"
-              alt="Captura real del Administrador de Anuncios con ROAS de 12,92 y 47 compras iniciadas"
+              alt="Captura real del Administrador de Anuncios con ROAS de 12,92 y 47 pagos iniciados"
               loading="lazy"
               decoding="async"
               referrerPolicy="no-referrer"

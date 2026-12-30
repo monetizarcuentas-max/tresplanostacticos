@@ -90,7 +90,7 @@ export const ResultsAndReviewsSection: React.FC = () => {
               <div className="rounded-lg border border-slate-200 bg-white overflow-hidden">
                 <img
                   src="/assets/aistudio/captura_mates_compras_19ca6c36.webp"
-                  alt="Captura real de Meta Ads para Tienda de Mates: 47 compras iniciadas, $1.699,39 ARS por inicio y ROAS 12,92"
+                  alt="Captura real de Meta Ads para Tienda de Mates: 47 pagos iniciados, $1.699,39 ARS por inicio y ROAS 12,92"
                   loading="lazy"
                   decoding="async"
                   referrerPolicy="no-referrer"
