@@ -98,7 +98,7 @@ export const ThankYouPackPage: React.FC<ThankYouPackPageProps> = ({
                   <Sparkles className="w-5 h-5 text-[#1E40AF] shrink-0" />
                   <div>
                     <div className="font-bold text-[#0F172A]">
-                      Bonus 02 · Mini App «Tu Límite por Venta»
+                      Bonus 02 · Calculadora Margen Real
                     </div>
                     <div className="text-[#334155]">
                       Margen real por pedido, CPA máximo, CPA objetivo y ROAS de equilibrio

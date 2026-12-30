@@ -19,7 +19,7 @@ const INCLUDED = [
   'Plano 02 · Ángulos y 12 anuncios',
   'Plano 03 · KPIs y semáforos',
   'Bonus 01 · Guiones de cierre',
-  'Bonus 02 · Mini App «Tu Límite por Venta»',
+  'Bonus 02 · Calculadora Margen Real',
 ];
 
 export const PaymentPage: React.FC<PaymentPageProps> = ({ mode, onBack }) => {
