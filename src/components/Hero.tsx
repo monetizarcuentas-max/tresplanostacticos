@@ -105,7 +105,7 @@ export const Hero: React.FC = () => {
             </div>
 
             <p className="mt-4 text-center text-sm sm:text-base text-[#475569]">
-              47 ventas en 3 semanas en una tienda de mates
+              14 compras web en junio de 2026, por el Día del Padre, en una tienda de mates
             </p>
           </div>
         </div>

@@ -34,13 +34,13 @@ export const ResultsSection: React.FC = () => {
 
         {/* 3 Interactive 3D Flip Cards: Mates 1, Mates 2, Motos 3 */}
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-          {/* TARJETA 1: Rubro Mates, termos y accesorios (3 semanas) */}
+          {/* TARJETA 1: Rubro Mates, termos y accesorios (junio 2026) */}
           <div
             className="[perspective:1200px] cursor-pointer focus:outline-none"
             role="button"
             tabIndex={0}
             aria-pressed={!!flippedCards[0]}
-            aria-label="Tarjeta Mates, termos y accesorios $3.031.104,45 ARS en ventas. Toca para ver los números."
+            aria-label="Tarjeta Mates, termos y accesorios US$ 607 en compras. Toca para ver los números."
             onClick={() => handleToggle(0)}
             onKeyDown={(e) => handleKeyDown(e, 0)}
           >
@@ -60,28 +60,28 @@ export const ResultsSection: React.FC = () => {
                   </div>
 
                   <div className="text-3xl sm:text-4xl font-black font-mono text-white tracking-tight mb-1">
-                    $3.031.104,45 ARS
+                    US$ 607
                   </div>
                   <div className="text-sm font-mono font-bold text-[#F472B6] mb-3">
-                    Invertido: $79.871 ARS · 37,95x ROAS
+                    Invertido: US$ 47 · 12,92x ROAS
                   </div>
 
                   <p className="text-base text-slate-300 leading-relaxed mb-5">
-                    En 3 semanas entraron <strong className="text-white">47 ventas</strong> en tienda online y <strong className="text-white">61 mensajes</strong> de consulta con una inversión acotada y constante.
+                    En junio de 2026, por el Día del Padre, entraron <strong className="text-white">14 compras</strong> en la tienda online y <strong className="text-white">61 conversaciones</strong> por mensaje.
                   </p>
 
                   {/* Gráfico de Barras Comparativo Real */}
                   <div className="rounded-xl bg-slate-900/90 border border-slate-800 p-4 mb-4">
                     <div className="flex items-center justify-between text-xs font-mono text-slate-400 mb-3">
                       <span>Inversión vs. Ventas</span>
-                      <span className="text-[#FBBF24] font-bold">37,95x ROAS</span>
+                      <span className="text-[#FBBF24] font-bold">12,92x ROAS</span>
                     </div>
 
                     <div className="space-y-3 py-1">
                       <div>
                         <div className="flex items-center justify-between text-xs font-mono mb-1.5">
                           <span className="text-slate-300">Inversión en pauta</span>
-                          <span className="font-bold text-[#38BDF8]">$79.871 ARS</span>
+                          <span className="font-bold text-[#38BDF8]">US$ 47</span>
                         </div>
                         <div className="h-5 w-full rounded-lg bg-slate-800 overflow-hidden p-0.5">
                           <div className="h-full w-[12%] min-w-[26px] rounded-md bg-gradient-to-r from-[#3B82F6] to-[#06B6D4]"></div>
@@ -90,13 +90,13 @@ export const ResultsSection: React.FC = () => {
 
                       <div>
                         <div className="flex items-center justify-between text-xs font-mono mb-1.5">
-                          <span className="text-white font-semibold">47 ventas generadas</span>
-                          <span className="font-black text-[#FBBF24]">$3.031.104,45 ARS</span>
+                          <span className="text-white font-semibold">14 compras en la web</span>
+                          <span className="font-black text-[#FBBF24]">US$ 607</span>
                         </div>
                         <div className="h-7 w-full rounded-lg bg-slate-800 overflow-hidden p-0.5">
                           <div className="h-full w-full rounded-md bg-gradient-to-r from-[#8B5CF6] via-[#EC4899] to-[#F59E0B] flex items-center justify-end pr-2.5">
                             <span className="text-[11px] font-mono font-extrabold text-white">
-                              37,95x
+                              12,92x
                             </span>
                           </div>
                         </div>
@@ -122,30 +122,30 @@ export const ResultsSection: React.FC = () => {
                       Sitio web · Mates y termos
                     </span>
                     <span className="text-sm font-mono font-bold text-white">
-                      37,95x ROAS
+                      12,92x ROAS
                     </span>
                   </div>
 
                   <div className="divide-y divide-slate-800/90 text-base">
                     <div className="py-2.5 flex items-center justify-between gap-3">
                       <span className="text-slate-400">Estado y duración</span>
-                      <span className="font-mono text-sm font-semibold text-white">Activa · 3 semanas</span>
+                      <span className="font-mono text-sm font-semibold text-white">Junio 2026</span>
                     </div>
                     <div className="py-2.5 flex items-center justify-between gap-3">
                       <span className="text-slate-400">Mensajes recibidos</span>
                       <span className="font-mono font-bold text-white">61</span>
                     </div>
                     <div className="py-2.5 flex items-center justify-between gap-3">
-                      <span className="text-slate-400">Ventas en tienda</span>
-                      <span className="font-mono font-bold text-[#F472B6]">47</span>
+                      <span className="text-slate-400">Compras en la web</span>
+                      <span className="font-mono font-bold text-[#F472B6]">14</span>
                     </div>
                     <div className="py-2.5 flex items-center justify-between gap-3">
                       <span className="text-slate-400">Inversión</span>
-                      <span className="font-mono font-bold text-white">$79.871 ARS</span>
+                      <span className="font-mono font-bold text-white">US$ 47</span>
                     </div>
                     <div className="py-2.5 flex items-center justify-between gap-3">
-                      <span className="text-slate-400">Ventas totales</span>
-                      <span className="font-mono font-extrabold text-[#FBBF24]">$3.031.104,45 ARS</span>
+                      <span className="text-slate-400">Valor de las compras</span>
+                      <span className="font-mono font-extrabold text-[#FBBF24]">US$ 607</span>
                     </div>
                   </div>
                 </div>
