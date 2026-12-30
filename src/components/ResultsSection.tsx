@@ -32,8 +32,71 @@ export const ResultsSection: React.FC = () => {
           </p>
         </div>
 
-        {/* 3 Interactive 3D Flip Cards: Mates 1, Mates 2, Motos 3 */}
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        {/* Tarjetas que se dan vuelta: caso principal, mates de junio, mates de 2 semanas y motos */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          {/* TARJETA 0: Mates, caso principal (19 nov al 18 dic 2026) */}
+          <div
+            className="[perspective:1200px] cursor-pointer focus:outline-none"
+            role="button"
+            tabIndex={0}
+            aria-pressed={!!flippedCards[3]}
+            aria-label="Tarjeta Mates y termos, 23 compras en 30 días. Toca para ver los números."
+            onClick={() => handleToggle(3)}
+            onKeyDown={(e) => handleKeyDown(e, 3)}
+          >
+            <div className={`grid preserve-3d transition-transform duration-500 ease-out h-full ${flippedCards[3] ? 'rotate-y-180' : ''}`}>
+              <div className="col-start-1 row-start-1 backface-hidden p-6 sm:p-7 rounded-2xl bg-[#0F172A] text-white border border-slate-800 flex flex-col justify-between">
+                <div>
+                  <div className="flex items-center justify-between gap-2 mb-4">
+                    <span className="text-sm font-semibold text-emerald-400">Sitio Web · Mates y termos</span>
+                    <TrendingUp className="w-4 h-4 text-emerald-400 shrink-0" />
+                  </div>
+                  <div className="text-3xl sm:text-4xl font-black font-mono text-white tracking-tight mb-1">23 compras</div>
+                  <div className="text-sm font-mono font-bold text-emerald-400 mb-3">Invertido: US$ 82 · 8,44x ROAS</div>
+                  <p className="text-base text-slate-300 leading-relaxed mb-5">
+                    En 30 días, del 19 de noviembre al 18 de diciembre de 2026, entraron <strong className="text-white">23 compras</strong> en la web y <strong className="text-white">51 conversaciones</strong> por mensaje. Resultado de un negocio, no garantiza el tuyo.
+                  </p>
+                </div>
+                <div className="pt-3 border-t border-slate-800 flex items-center justify-end gap-2 text-sm font-semibold text-emerald-400">
+                  <RotateCw className="w-4 h-4 shrink-0" />
+                  <span>Toca aquí para ver los números</span>
+                </div>
+              </div>
+              <div className="col-start-1 row-start-1 backface-hidden rotate-y-180 p-6 sm:p-7 rounded-2xl bg-[#0B1324] text-white border border-emerald-400/50 flex flex-col justify-between">
+                <div className="divide-y divide-slate-800/90 text-base">
+                    <div className="py-2.5 flex items-center justify-between gap-3">
+                      <span className="text-slate-400">Fechas</span>
+                      <span className="font-mono font-bold text-white">19 nov al 18 dic 2026</span>
+                    </div>
+                    <div className="py-2.5 flex items-center justify-between gap-3">
+                      <span className="text-slate-400">Compras en la web</span>
+                      <span className="font-mono font-bold text-white">23</span>
+                    </div>
+                    <div className="py-2.5 flex items-center justify-between gap-3">
+                      <span className="text-slate-400">Conversaciones</span>
+                      <span className="font-mono font-bold text-white">51</span>
+                    </div>
+                    <div className="py-2.5 flex items-center justify-between gap-3">
+                      <span className="text-slate-400">CTR (todos)</span>
+                      <span className="font-mono font-bold text-white">4,21%</span>
+                    </div>
+                    <div className="py-2.5 flex items-center justify-between gap-3">
+                      <span className="text-slate-400">Inversión</span>
+                      <span className="font-mono font-bold text-white">US$ 82</span>
+                    </div>
+                    <div className="py-2.5 flex items-center justify-between gap-3">
+                      <span className="text-slate-400">ROAS de compras</span>
+                      <span className="font-mono font-bold text-white">8,44</span>
+                    </div>
+                </div>
+                <div className="pt-4 mt-4 border-t border-slate-800 flex items-center justify-between gap-2 text-sm text-slate-300">
+                  <span>Importes convertidos a $1.700 por dólar</span>
+                  <span className="font-semibold text-emerald-400">Toca para volver</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
           {/* TARJETA 1: Rubro Mates, termos y accesorios (junio 2026) */}
           <div
             className="[perspective:1200px] cursor-pointer focus:outline-none"
@@ -333,7 +396,7 @@ export const ResultsSection: React.FC = () => {
                   </div>
 
                   <p className="text-base text-slate-300 leading-relaxed mb-5">
-                    En 2 semanas entraron <strong className="text-white">205 mensajes</strong> calificados y se cerraron <strong className="text-white">3 motos</strong> siguiendo los guiones por chat.
+                    Se vendieron 3 motos de alta gama de unos US$ 20.000 cada una, US$ 60.000 en total, a partir de consultas calificadas por WhatsApp. En anuncios se invirtieron unos US$ 31. La cuenta: 60.000 ÷ 31,32 = 1.915 veces lo invertido. Es un cálculo nuestro: Meta muestra las conversaciones y el gasto, no las ventas.
                   </p>
 
                   {/* Gráfico SVG de Área */}

@@ -105,7 +105,7 @@ export const Hero: React.FC = () => {
             </div>
 
             <p className="mt-4 text-center text-sm sm:text-base text-[#475569]">
-              14 compras web en junio de 2026, por el Día del Padre, en una tienda de mates
+              23 compras en 30 días, con un ROAS de 8,44, en una tienda online de mates y termos (19 nov al 18 dic 2026). Resultado de un negocio, no garantiza el tuyo.
             </p>
           </div>
         </div>
