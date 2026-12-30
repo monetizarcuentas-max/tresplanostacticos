@@ -37,7 +37,7 @@ const floatingMockups = [
   {
     id: 'bonus-2',
     src: '/assets/aistudio/mockup_calculadora_blanca_afd39669.webp',
-    alt: 'Bonus 2 — Mini App «Tu Límite por Venta»',
+    alt: 'Bonus 2 — Calculadora Margen Real',
     wrapperClass:
       'right-[1%] sm:right-[0%] bottom-[-3%] w-[51%] sm:w-[51%] z-40 rotate-2 mockup-float-5',
   },
@@ -81,11 +81,11 @@ export const OfferSection: React.FC<OfferSectionProps> = ({ onOpenCheckout }) =>
     },
     {
       code: 'Bonus 02',
-      title: 'Mini App «Tu Límite por Venta»',
+      title: 'Calculadora Margen Real',
       value: '$29 USD',
       isBonus: true,
       imageSrc: '/assets/aistudio/mockup_calculadora_blanca_afd39669.webp',
-      imageAlt: 'Mockup Bonus 02: Mini App Tu Límite por Venta',
+      imageAlt: 'Mockup Bonus 02: Calculadora Margen Real',
     },
   ];
 

@@ -334,7 +334,7 @@ export const BlueprintsSection: React.FC = () => {
           </div>
         </div>
 
-        {/* Bonus 02 Incluido: Mini App «Tu Límite por Venta» */}
+        {/* Bonus 02 Incluido: Calculadora Margen Real */}
         <div className="rounded-2xl bg-[#0B1324] text-white border border-slate-800 p-6 sm:p-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
             <div className="lg:col-span-7 space-y-6">
@@ -345,14 +345,14 @@ export const BlueprintsSection: React.FC = () => {
                   <span className="text-slate-300">Herramienta web</span>
                 </div>
                 <h3 className="text-xl sm:text-2xl font-bold text-white mb-2">
-                  Mini App «Tu Límite por Venta»
+                  Calculadora Margen Real
                 </h3>
                 <p className="text-base text-slate-300 leading-relaxed">
                   Controla tus márgenes con un semáforo real de decisión. Calcula tu margen real por pedido, tu CPA máximo, tu CPA objetivo y tu ROAS de equilibrio para saber exactamente cuándo escalar, optimizar o apagar tus anuncios.
                 </p>
               </div>
 
-              {/* Muestra Visual de la Mini App */}
+              {/* Muestra visual de la Calculadora Margen Real */}
               <div className="rounded-xl bg-[#0F172A] border border-slate-800 overflow-hidden">
                 <div className="px-4 py-3 border-b border-slate-800 flex flex-wrap items-center justify-between gap-2">
                   <span className="text-sm font-bold text-white">
@@ -479,7 +479,7 @@ export const BlueprintsSection: React.FC = () => {
               {!failedImages['bonus2'] ? (
                 <img
                   src="/assets/aistudio/mockup_calculadora_blanca_afd39669.webp"
-                  alt="Mockup 3D de la Mini App Tu Límite por Venta de Sinergia Digital"
+                  alt="Mockup 3D de la Calculadora Margen Real de Sinergia Digital"
                   referrerPolicy="no-referrer"
                   decoding="async"
                   onError={() => handleImageError('bonus2')}
@@ -491,7 +491,7 @@ export const BlueprintsSection: React.FC = () => {
                   <div className="space-y-2">
                     <Calculator className="w-8 h-8 text-[#38BDF8]" />
                     <div className="text-base font-bold leading-snug">
-                      Mini App «Tu Límite por Venta»
+                      Calculadora Margen Real
                     </div>
                   </div>
                   <span className="text-sm text-slate-400">

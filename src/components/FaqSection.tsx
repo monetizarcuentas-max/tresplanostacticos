@@ -23,7 +23,7 @@ export const FaqSection: React.FC<FaqSectionProps> = ({ onOpenCheckout }) => {
     },
     {
       q: '¿Cómo se aplica en la práctica sin ver horas de video?',
-      a: 'Abres el plano correspondiente al lado de tu pantalla: armas la campaña con el Plano 01, defines tus 12 anuncios con el Plano 02 y lees las métricas del semáforo con el Plano 03 junto a la Mini App «Tu Límite por Venta».',
+      a: 'Abres el plano correspondiente al lado de tu pantalla: armas la campaña con el Plano 01, defines tus 12 anuncios con el Plano 02 y lees las métricas del semáforo con el Plano 03 junto a la Calculadora Margen Real.',
     },
     {
       q: '¿Cómo pago y cuánto tarda en llegar?',
@@ -85,7 +85,7 @@ export const FaqSection: React.FC<FaqSectionProps> = ({ onOpenCheckout }) => {
               Deja tus campañas andando con criterio hoy
             </h3>
             <p className="text-base text-slate-300">
-              3 Planos Tácticos PDF + Guiones + Mini App «Tu Límite por Venta» · $27 USD pago único.
+              3 Planos Tácticos PDF + Guiones + Calculadora Margen Real · $27 USD pago único.
             </p>
           </div>
           <button

@@ -167,7 +167,7 @@ export const ResultsSection: React.FC = () => {
             role="button"
             tabIndex={0}
             aria-pressed={!!flippedCards[1]}
-            aria-label="Tarjeta Ventas Sitio Web Mates y termos $503.030 ARS en ventas. Toca para ver los números."
+            aria-label="Tarjeta Ventas Sitio Web Mates y termos US$ 296 en ventas. Toca para ver los números."
             onClick={() => handleToggle(1)}
             onKeyDown={(e) => handleKeyDown(e, 1)}
           >
@@ -187,10 +187,10 @@ export const ResultsSection: React.FC = () => {
                   </div>
 
                   <div className="text-3xl sm:text-4xl font-black font-mono text-white tracking-tight mb-1">
-                    $503.030 ARS
+                    US$ 296
                   </div>
                   <div className="text-sm font-mono font-bold text-[#FBBF24] mb-3">
-                    Invertido: $100.606 ARS · 5,00x ROAS
+                    Invertido: US$ 59 · 5,00x ROAS
                   </div>
 
                   <p className="text-base text-slate-300 leading-relaxed mb-5">
@@ -280,11 +280,11 @@ export const ResultsSection: React.FC = () => {
                     </div>
                     <div className="py-2.5 flex items-center justify-between gap-3">
                       <span className="text-slate-400">Inversión</span>
-                      <span className="font-mono font-bold text-white">$100.606 ARS</span>
+                      <span className="font-mono font-bold text-white">US$ 59</span>
                     </div>
                     <div className="py-2.5 flex items-center justify-between gap-3">
                       <span className="text-slate-400">Ventas totales</span>
-                      <span className="font-mono font-extrabold text-emerald-400">$503.030 ARS</span>
+                      <span className="font-mono font-extrabold text-emerald-400">US$ 296</span>
                     </div>
                   </div>
                 </div>

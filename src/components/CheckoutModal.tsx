@@ -277,7 +277,7 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
                 <div className="flex items-center gap-3">
                   <Sparkles className="w-4 h-4 text-[#1E40AF] shrink-0" />
                   <div>
-                    <div className="font-bold text-[#0F172A]">Bonus 02: Mini App Semáforo de Márgenes</div>
+                    <div className="font-bold text-[#0F172A]">Bonus 02: Calculadora Margen Real</div>
                     <div className="text-slate-500">Margen por pedido, CPA máximo, CPA objetivo y ROAS de equilibrio</div>
                   </div>
                 </div>
