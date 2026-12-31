@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Quiz Diagnóstico Meta Ads - Sinergia Digital</title>
+<meta name="description" content="Responde unas preguntas y recibe un diagnóstico técnico de cómo estás manejando tus anuncios en Meta.">
+<link rel="icon" type="image/png" href="/quiz/favicon.png">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script>
+// Píxel: en la vista previa local no se carga, así las pruebas no envían eventos reales.
+(function(){
+  var local = location.protocol === 'file:' || /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname);
+  if (local) return;
+  !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+  fbq('set','autoConfig',false,'1158851759823830');
+  fbq('init','1158851759823830');
+  fbq('track','PageView');
+})();
+</script>
+<style>
+:root{--t:#0F172A;--n:#334155;--l:#DCDFE6;--c:#F8FAFC;--m:#1E40AF;--a:#38BDF8}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Plus Jakarta Sans',system-ui,sans-serif;color:var(--t);background:#fff;line-height:1.55}
+header{display:flex;justify-content:space-between;align-items:center;padding:14px 20px;border-bottom:1px solid var(--l);font-weight:800;font-size:15px}
+header button{border:0;background:none;color:var(--n);font:600 13px inherit;font-family:inherit;cursor:pointer}
+main{max-width:680px;margin:0 auto;padding:24px 18px 60px}
+h1{font-size:clamp(26px,6vw,38px);line-height:1.18;font-weight:800;margin-bottom:14px}
+h2{font-size:clamp(21px,4.8vw,27px);line-height:1.25;font-weight:800;margin-bottom:8px}
+h3{font-size:17px;font-weight:800;margin-bottom:8px}
+p{color:var(--n);margin-bottom:12px}
+.eti{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--m);background:#EFF6FF;border-radius:999px;padding:5px 12px;margin-bottom:14px}
+.btn{display:block;width:100%;text-align:center;text-decoration:none;border:0;border-radius:14px;background:var(--m);color:#fff;font:800 16px 'Plus Jakarta Sans',system-ui,sans-serif;padding:17px 18px;cursor:pointer;margin-top:18px}
+.barra{height:7px;background:#E2E8F0;border-radius:9px;margin-bottom:8px;overflow:hidden}
+.barra i{display:block;height:100%;background:linear-gradient(90deg,var(--m),var(--a));transition:width .4s}
+.cuenta{font-size:12px;font-weight:700;color:var(--n);margin-bottom:18px}
+.op{display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left;background:#fff;border:2px solid var(--l);border-radius:16px;padding:15px;margin-top:11px;cursor:pointer;font-family:inherit;font-size:15.5px;font-weight:600;color:var(--t);transition:border-color .15s,transform .15s}
+.op:hover{border-color:var(--m)}
+.op:active{transform:scale(.99)}
+.op.sel{border-color:var(--m);background:#EFF6FF}
+.op b{flex:none;width:28px;height:28px;border-radius:8px;background:var(--c);border:1px solid var(--l);display:grid;place-items:center;font-size:13px}
+.op small{display:block;font-weight:500;color:#64748B;font-size:13px;margin-top:3px}
+.caja{background:var(--c);border:1px solid var(--l);border-radius:18px;padding:20px;margin-top:18px}
+.oscura{background:var(--t);border:0}
+.oscura,.oscura p,.oscura h3{color:#E2E8F0}
+.paso{display:flex;gap:12px;margin-top:13px}
+.paso b{flex:none;width:30px;height:30px;border-radius:50%;background:var(--m);color:#fff;display:grid;place-items:center;font-size:13px}
+.paso div{color:var(--n);font-size:14.5px}
+.paso strong{display:block;color:var(--t)}
+details{border-top:1px solid var(--l);padding:11px 0}
+summary{font-weight:700;cursor:pointer;font-size:14.5px}
+details p{font-size:14.5px;margin:8px 0 0}
+.semaforo{display:grid;gap:8px;margin-top:8px}
+.semaforo div{border-radius:10px;padding:10px 12px;font-size:14px;font-weight:600}
+.v{background:#ECFDF5;color:#065F46}.am{background:#FFFBEB;color:#92400E}.r{background:#FEF2F2;color:#991B1B}
+.check{display:flex;gap:10px;align-items:flex-start;margin-top:11px;font-size:14.5px;cursor:pointer}
+.check input{width:19px;height:19px;margin-top:2px;accent-color:var(--m);flex:none}
+.fila{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.nota{font-size:13px;color:#64748B;text-align:center;margin-top:10px}
+.aparece{animation:ap .35s ease both}
+@keyframes ap{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<header><span>Sinergia Digital</span><button id="reiniciar" hidden>Reiniciar</button></header>
+<main id="app"></main>
+<script>
+var PREGUNTAS = {
+ canal:{t:'¿Dónde quieres que termine la venta?',s:'Con esto ajustamos los consejos a tu caso.',o:[
+  ['En WhatsApp o mensajes de Instagram','Conversas con la persona antes de cobrar.','mensajes'],
+  ['En mi tienda o página web','La persona compra sola.','web'],
+  ['En los dos','Una parte compra sola y otra escribe.','ambos']]},
+ forma:{t:'Cuando quieres promocionar algo en Instagram, ¿cómo lo haces?',o:[
+  ["Toco el botón azul de 'Promocionar' desde la app",'Es lo más rápido.','A'],
+  ['Entro al Administrador de anuncios, pero me confundo','Hay demasiados botones y opciones.','B'],
+  ['Armo campañas con objetivo de mensajes o ventas','Desde la computadora y con estructura.','C']]},
+ reaccion:{t:'Pasaron 48 horas y el anuncio no trae ni un mensaje ni una venta. ¿Qué haces?',o:[
+  ['Lo apago y siento que tiré el dinero','Me quedo sin saber qué falló.','A'],
+  ['Le subo el presupuesto para ver si reacciona','A lo mejor le falta llegar a más gente.','B'],
+  ['Miro clics y costo antes de decidir','Quiero saber si falló el anuncio o lo que viene después.','C']]},
+ metrica:{t:'¿Qué número miras para saber si el anuncio funcionó?',o:[
+  ['Me gusta, comentarios y seguidores','Lo que se ve en la publicación.','A'],
+  ['Los mensajes o las ventas que llegaron','Lo que entra al negocio.','B'],
+  ['Costo por resultado, ROAS y CTR','Retorno y eficiencia.','C']]},
+ gasto:{t:'Más o menos, ¿cuánto inviertes en anuncios por día?',s:'En dólares.',o:[
+  ['Menos de US$ 10','','bajo'],['Entre US$ 10 y US$ 30','','medio'],['Más de US$ 30','','alto'],
+  ['Todavía no invierto, o prefiero no decir','','nd']]},
+ traba:{t:'¿Qué es lo que más te traba hoy?',o:[
+  ['Casi nadie hace clic en mis anuncios','','clic'],
+  ['Hacen clic o preguntan, pero no compran','','cierre'],
+  ['Funcionaba y de golpe se encareció','','fatiga'],
+  ['No sé qué número mirar para decidir','','lectura']]},
+ tiempo:{t:'¿Cómo llevas la parte técnica de los anuncios?',o:[
+  ['Me quita tiempo y preferiría delegarla','Quiero ocuparme de atender y vender.','A'],
+  ['Hago lo que puedo, pero improviso','Me falta un orden claro.','B'],
+  ['Tengo un sistema y sé qué ajustar','Ahora quiero crecer sin que se dispare el costo.','C']]}
+};
+var PANTALLAS = {
+ causa:{e:'Antes de seguir',t:'Casi nunca el problema es un solo botón',h:'<p>Un anuncio puede fallar en tres lugares distintos y cada uno se arregla de otra manera.</p>'+
+  '<div class="paso"><b>1</b><div><strong>El anuncio</strong>Si casi nadie hace clic, cambia el gancho o la imagen antes de tocar el público.</div></div>'+
+  '<div class="paso"><b>2</b><div><strong>El destino</strong>Si hacen clic y no avanzan, revisa la página o el primer mensaje del chat.</div></div>'+
+  '<div class="paso"><b>3</b><div><strong>El cierre</strong>Si preguntan o inician el pago y no compran, el freno está en el precio, la confianza o la respuesta.</div></div>'+
+  '<p style="margin-top:14px">Subir el presupuesto no arregla ninguno de los tres.</p>'},
+ forma:{e:'La forma ordenada',t:'Primero la estructura, después los creativos y al final el semáforo',h:'<p>Así trabajan los 3 Planos Tácticos, y el orden importa porque cada uno usa lo del anterior.</p>'+
+  '<div class="paso"><b>1</b><div><strong>Estructura</strong>Una campaña para probar ideas con presupuesto separado y otra para hacer crecer las que funcionan.</div></div>'+
+  '<div class="paso"><b>2</b><div><strong>Creativos</strong>Varios ángulos y formatos, para que el anuncio encuentre a quién le interesa.</div></div>'+
+  '<div class="paso"><b>3</b><div><strong>Semáforo</strong>Reglas escritas de cuándo dejar, ajustar o apagar, para no decidir con nervios.</div></div>'}
+};
+var ORDEN = ['canal','forma','reaccion','*causa','metrica','gasto','traba','*forma','tiempo'];
+
+var PERFILES = {
+ A:{n:'Bloqueo operativo',i:'La parte técnica te está frenando más que el anuncio en sí.',
+  d:['Hoy publicas con poco control sobre a quién se le muestra y qué acción le pides a Meta que busque. El botón Promocionar es cómodo, pero te deja menos opciones de objetivo, de estructura y de lectura que el Administrador de anuncios.',
+     'Cuando no hay un objetivo claro ni un número de referencia, cada anuncio que no responde se siente como dinero perdido y no deja aprendizaje. Lo primero no es invertir más, sino ordenar la cuenta o dejarla en manos de alguien que lo haga.'],
+  tips:[['Elige el objetivo por lo que quieres que pase','Si vendes por chat, la campaña tiene que optimizar por conversaciones iniciadas. Si vendes en tu web, por compras. Los clics y las visitas no son el final del camino.'],
+   ['Anota tu costo máximo antes de publicar','Calcula cuánto te queda de una venta después de tus costos. Ese número es el techo de lo que puedes pagar por conseguirla.'],
+   ['No juzgues un anuncio el primer día','Los datos tardan en consolidarse. Deja 96 horas sin cambios, salvo que haya un enlace roto o un anuncio rechazado.'],
+   ['Prueba ideas distintas, no copias','Prepara al menos tres enfoques: el problema, el resultado que se busca y la duda que frena la compra.'],
+   ['Contesta rápido','Si la venta es por chat, responde en los primeros 5 a 15 minutos, mientras la persona todavía recuerda tu anuncio.']],
+  semana:[['Días 1 y 2','Revisa que tengas cuenta publicitaria, medio de pago, píxel o WhatsApp conectado, y anota tu costo máximo.'],['Día 3','Arma una sola campaña desde el Administrador con el objetivo correcto y tres anuncios distintos.'],['Días 4 a 7','No la toques. Al cumplir 96 horas compara clics, costo y resultados.']],
+  cta:'Agendar mi consultoría gratis de 20 minutos',sub:'Vemos tu cuenta y evaluamos si te conviene delegar tus campañas.',href:'https://calendly.com/sinergiadigitalinteligente/20min'},
+ B:{n:'Operando a ciegas',i:'Ya usas las herramientas, pero te falta un método para decidir.',
+  d:['Entras al Administrador y ves resultados, aunque no siempre sabes cuál de todos los números manda. Entonces se cambia el presupuesto, el público o la imagen a la vez, y después no se puede saber qué fue lo que ayudó o empeoró.',
+     'Lo que te falta es un orden fijo de lectura y reglas escritas antes de publicar. Con eso un anuncio que no funciona deja información para el siguiente.'],
+  tips:[['Lee de izquierda a derecha','Primero la entrega y la fecha del último cambio importante, después resultados y costo por resultado, y al final CTR y frecuencia.'],
+   ['Separa las ideas en conjuntos distintos (ABO)','Cada conjunto con su presupuesto y un ángulo. Así ninguna idea se queda con todo el dinero antes de que puedas compararlas.'],
+   ['Cambia una sola cosa por vez','Un gancho nuevo, o una página nueva, pero no las dos juntas.'],
+   ['No subas presupuesto a un anuncio sin resultados','Más dinero sobre un mensaje que no conecta suele traer el mismo problema, más caro.'],
+   ['Usa Comparar antes de apagar','Contrasta dos períodos iguales y mira el gráfico. Un día caro aislado no es una tendencia.']],
+  semana:[['Día 1','Guarda una vista de columnas con entrega, última edición, resultados, costo por resultado, CTR y frecuencia.'],['Día 2','Publica tres o cuatro ángulos en conjuntos separados.'],['Días 3 a 5','No edites nada mientras se cumplen las 96 horas.'],['Días 6 y 7','Apaga lo que está en rojo y deja corriendo lo que da resultados dentro de tu costo máximo.']],
+  cta:'Ver los 3 Planos para ordenar mis campañas',sub:'Estructura, creativos y semáforo, con la Calculadora Margen Real incluida.',href:'https://elatajo.sinergiadigital.agency'},
+ C:{n:'Perfil avanzado',i:'Tienes las bases. Tu reto es crecer sin que el costo se dispare.',
+  d:['Ya sabes configurar y mirar métricas, así que las mejoras fáciles de estructura probablemente ya las hiciste. A este nivel el rendimiento suele caer por dos motivos: cambios bruscos que reinician el aprendizaje y creativos que la misma gente ya vio demasiadas veces.',
+     'Conviene separar con claridad dónde pruebas y dónde escalas, y tener decidido de antemano cuánto subes, cuándo frenas y cada cuánto entra material nuevo.'],
+  tips:[['Escala en pasos chicos','Un 2 % cada 24 a 48 horas, o como mucho entre 15 y 20 % cada tres días si tienes volumen de conversiones. Antes, espera 48 a 72 horas en verde.'],
+   ['Lleva los ganadores con su Post ID','Pásalos de tu campaña de prueba (ABO) a la de escala (CBO) usando la publicación existente, y conservas comentarios e historial.'],
+   ['No edites la campaña ganadora','Cambiar texto, creativo o público dentro de ella puede devolverla a aprendizaje. Las ideas nuevas se prueban aparte.'],
+   ['Vigila la frecuencia de 7 días','Entre 2,2 y 3 prepara material nuevo. Por encima de 3, con resultados cayendo, rota creativos o amplía el público.'],
+   ['Frena a tiempo','Si al subir presupuesto el costo por resultado empeora más de 20 a 30 % durante 48 a 72 horas, vuelve al escalón anterior.']],
+  semana:[['Lunes','Compara los últimos 7 días con los 7 anteriores y decide si hay margen para subir.'],['Jueves','Apaga anuncios en rojo y mueve ganadores con Post ID.'],['Viernes','Produce dos o tres piezas nuevas para la próxima ronda.']],
+  cta:'Ver los 3 Planos y qué incluyen',sub:'Las reglas de prueba y escala en formato de consulta rápida, con la Calculadora Margen Real.',href:'https://elatajo.sinergiadigital.agency/corta'}
+};
+var TRABAS = {
+ clic:{t:'Tu freno probable: la atención',p:'Si casi nadie hace clic, el problema suele estar en el gancho o en el ángulo. No toques público ni presupuesto todavía: cambia los primeros 3 segundos del video o el titular de la imagen.',s:['CTR de enlace: 0,9 % o más','Entre 0,8 % y 0,9 %: prueba otro gancho','0,8 % o menos: cambia el anuncio']},
+ cierre:{t:'Tu freno probable: lo que pasa después del clic',p:'El anuncio está llamando la atención y algo se corta más adelante. Compara la promesa del anuncio con el título de tu página o tu primer mensaje, revisa que la página abra rápido en el celular y que el precio y la forma de pago no sorprendan.',s:['Web: más de 40 % de los pagos iniciados terminan en compra','Entre 25 % y 40 %: haz seguimiento','Menos de 25 %: revisa el pago, los costos y la confianza'],
+   m:['Chat: más de 15 % de las conversaciones compran o agendan','Entre 5 % y 15 %: mejora tu guion de respuesta','Menos de 5 %: tu anuncio atrae curiosos, aclara precio o requisitos']},
+ fatiga:{t:'Tu freno probable: desgaste o un cambio reciente',p:'Mira la columna de última edición importante. Si cambiaste algo hace poco, espera 48 a 72 horas. Si no, revisa la frecuencia: cuando la misma persona ve demasiado el anuncio, el costo sube.',s:['Frecuencia de 7 días: entre 1 y 2,2','Entre 2,2 y 3: prepara creativos nuevos','Más de 3 y resultados cayendo: rota el material']},
+ lectura:{t:'Tu freno probable: no tener un número que mande',p:'El que manda es el costo por resultado, es decir cuánto pagas por cada compra o conversación. Los demás sirven para encontrar dónde está la falla.',s:['En tu costo objetivo o por debajo: déjalo correr','Hasta 25 % por encima: revisa qué anuncio gasta sin traer resultados','Más de 50 % por encima tras gastar 1,5 veces tu objetivo: apaga']}
+};
+var CANAL = {
+ mensajes:['Para vender por mensajes','Pon en el anuncio para quién es y el precio desde el que trabajas, porque así llegan menos personas que solo preguntan. Pide permiso antes de mandar catálogos o audios largos y haz el seguimiento dentro de las 24 horas.'],
+ web:['Para vender en tu web','Comprueba que el píxel registre la compra una sola vez y, si tu plataforma lo permite, suma la API de Conversiones. Sin ese dato Meta optimiza a medias y puedes apagar algo que sí vendía.'],
+ ambos:['Para vender por los dos caminos','Separa una campaña de mensajes y otra de ventas web, porque cada una se mide distinto. Si las mezclas, el costo por resultado deja de ser comparable.']
+};
+var GASTO = {
+ bajo:'Con menos de US$ 10 por día conviene probar pocas cosas: una campaña y dos o tres anuncios. Repartir muy poco dinero entre muchos conjuntos no deja datos suficientes en ninguno.',
+ medio:'Con US$ 10 a 30 por día puedes comparar tres ángulos, siempre que tu costo por resultado permita que cada uno junte algunos resultados en 96 horas.',
+ alto:'Con más de US$ 30 por día ya tiene sentido separar la campaña de prueba de la de escala, y tener material nuevo en preparación.',
+ nd:'Antes de invertir, define el presupuesto a partir de tu margen: cuánto puedes pagar por una venta y cuántos días puedes sostener la prueba sin apurarte.'
+};
+
+var app=document.getElementById('app'), btnR=document.getElementById('reiniciar');
+var i=0, resp={}, enviados={};
+function track(ev){ if(enviados[ev])return; enviados[ev]=1; if(typeof window.fbq==='function') window.fbq('trackCustom',ev); }
+function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;')}
+function pintar(h){app.innerHTML='<div class="aparece">'+h+'</div>'; window.scrollTo(0,0); btnR.hidden = i===0 && !Object.keys(resp).length;}
+function portada(){
+ i=0; resp={}; enviados={};
+ pintar('<span class="eti">Diagnóstico gratuito</span><h1>¿Sabes dónde se está frenando tu anuncio de Meta?</h1>'+
+ '<p>Responde 7 preguntas cortas y recibe un diagnóstico según tu forma de trabajar.</p>'+
+ '<div class="caja"><h3>Al terminar te llevas</h3><p>Tu perfil explicado y el siguiente paso para tu caso, ya sea que quieras ordenar tus anuncios por tu cuenta o prefieras ayuda.</p></div>'+
+ '<button class="btn" id="go">Empezar mi diagnóstico</button><p class="nota">Unos 2 minutos · No pedimos tu correo</p>');
+ document.getElementById('go').onclick=function(){i=0;mostrar()};
+}
+function mostrar(){
+ if(i>=ORDEN.length) return analisis();
+ var id=ORDEN[i], tot=ORDEN.length;
+ var barra='<div class="barra"><i style="width:'+Math.round((i+1)/(tot+1)*100)+'%"></i></div>';
+ if(id[0]==='*'){
+  var s=PANTALLAS[id.slice(1)];
+  pintar(barra+'<div class="cuenta">'+s.e+'</div><h2>'+s.t+'</h2>'+s.h+'<button class="btn" id="seg">Seguir</button>');
+  document.getElementById('seg').onclick=function(){i++;mostrar()}; return;
+ }
+ var q=PREGUNTAS[id], n=ORDEN.slice(0,i+1).filter(function(x){return x[0]!=='*'}).length;
+ pintar(barra+'<div class="cuenta">Pregunta '+n+' de 7</div><h2>'+q.t+'</h2>'+(q.s?'<p>'+q.s+'</p>':'')+
+  q.o.map(function(o,k){return '<button class="op'+(resp[id]===k?' sel':'')+'" data-k="'+k+'"><b>'+'ABCD'[k]+'</b><span>'+esc(o[0])+(o[1]?'<small>'+esc(o[1])+'</small>':'')+'</span></button>'}).join('')+
+  (i>0?'<button class="btn" id="atras" style="background:#fff;color:#334155;border:1px solid #DCDFE6">Anterior</button>':''));
+ var avanzado=false;
+ app.querySelectorAll('.op').forEach(function(b){b.onclick=function(){
+  if(avanzado)return; avanzado=true; track('QuizInicio'); resp[id]=+b.dataset.k; b.classList.add('sel'); setTimeout(function(){i++;mostrar()},240)}});
+ var a=document.getElementById('atras'); if(a)a.onclick=function(){i--;mostrar()};
+}
+function val(id){return PREGUNTAS[id].o[resp[id]][2]}
+function perfil(){
+ var p={A:0,B:0,C:0}; p[val('forma')]+=2; p[val('reaccion')]+=2; p[val('metrica')]+=2; p[val('tiempo')]+=3;
+ var max=Math.max(p.A,p.B,p.C), t=val('tiempo');
+ return p[t]===max ? t : ['B','A','C'].filter(function(k){return p[k]===max})[0];
+}
+function delega(){return perfil()==='A' && val('tiempo')==='A'}
+function resultadoDelegar(){
+ var P=PERFILES.A;
+ track('QuizCompletado');
+ var paso=function(n,t,x){return '<div class="paso"><b>'+n+'</b><div><strong>'+t+'</strong>'+x+'</div></div>'};
+ pintar('<span class="eti">Tu diagnóstico</span><h1>'+P.n+'</h1><p style="font-size:18px;font-weight:700;color:#0F172A">No tienes que aprender todo esto para que alguien te ayude.</p>'+
+  '<p>Por lo que respondiste, la parte técnica de los anuncios te quita tiempo y atención de tu negocio. Es normal, porque atender, vender y además entender el Administrador de anuncios es mucho para una sola persona.</p>'+
+  '<div class="caja"><h3>Cómo te puedo ayudar</h3><p>Te propongo una consultoría gratuita de 20 minutos en la que hacemos dos cosas juntos.</p>'+
+  paso(1,'Reviso tus campañas','Miro lo que hiciste hasta ahora y te explico con palabras simples lo que veo. Si todavía no tienes campañas, partimos de lo que has publicado.')+
+  paso(2,'Buscamos los ángulos de tu negocio','Un ángulo es el motivo por el que alguien te compraría. Te hago preguntas sobre lo que vendes y sobre tus clientes para encontrar qué conviene contar en tus anuncios.')+
+  '</div>'+
+  '<div class="caja"><h3>Qué necesitas traer</h3><p style="margin:0">Solo contarme qué vendes y a quién. No hace falta preparar nada técnico.</p></div>'+
+  '<a class="btn cta" href="'+esc(conUTM(P.href))+'" target="_blank" rel="noopener noreferrer">'+P.cta+'</a><p class="nota">Sin costo y sin compromiso.</p>');
+ app.querySelector('.cta').addEventListener('click',function(){track('QuizClicOferta')});
+}
+// los UTM con los que llegó la persona viajan a los botones finales
+function conUTM(href){
+ var u=new URL(href), de=new URLSearchParams(location.search);
+ de.forEach(function(v,k){if(/^(utm_|fbclid$)/.test(k))u.searchParams.set(k,v)});
+ return u.toString();
+}
+function analisis(){
+ var pasos=['Revisando cómo publicas y decides','Ubicando dónde se frena tu venta','Armando tus consejos y tu semana'];
+ pintar('<h2>Leyendo tus respuestas</h2>'+pasos.map(function(t){return '<div class="caja"><p style="margin-bottom:8px;font-weight:700">'+t+'</p><div class="barra"><i style="width:0;transition:width 1s"></i></div></div>'}).join('')+'<div id="pregunta"></div>');
+ var bs=app.querySelectorAll('.barra i');
+ bs.forEach(function(b,k){setTimeout(function(){b.style.width='100%'},200+k*900)});
+ setTimeout(function(){
+  var d=document.getElementById('pregunta'); if(!d)return;
+  if(delega()) return resultado();
+  d.innerHTML='<div class="caja aparece"><h3>Una última cosa: ¿puedes dejar un anuncio 96 horas sin tocarlo?</h3><div class="fila"><button class="btn" data-v="si">Sí</button><button class="btn" data-v="no" style="background:#334155">Me cuesta</button></div></div>';
+  d.querySelectorAll('button').forEach(function(b){b.onclick=function(){resultado(b.dataset.v)}}); d.scrollIntoView({behavior:'smooth'});
+ },3000);
+}
+function resultado(paciencia){
+ if(delega()) return resultadoDelegar();
+ var k=perfil(), P=PERFILES[k], T=TRABAS[val('traba')], canal=val('canal');
+ track('QuizCompletado');
+ var sem = (val('traba')==='cierre' && canal==='mensajes') ? T.m : T.s;
+ var extra = (val('traba')==='cierre' && canal==='ambos') ? T.m : null;
+ var luces=function(s){return '<div class="semaforo"><div class="v">'+s[0]+'</div><div class="am">'+s[1]+'</div><div class="r">'+s[2]+'</div></div>'};
+ var lecturas=['forma','reaccion','metrica','tiempo'].map(function(id){return '<li style="margin:6px 0 0 18px">'+esc(PREGUNTAS[id].o[resp[id]][0])+'</li>'}).join('');
+ var cta='<a class="btn cta" href="'+esc(conUTM(P.href))+'" target="_blank" rel="noopener noreferrer">'+P.cta+'</a><p class="nota">'+P.sub+'</p>';
+ pintar('<span class="eti">Tu diagnóstico</span><h1>'+P.n+'</h1><p style="font-size:18px;font-weight:700;color:#0F172A">'+P.i+'</p>'+
+  P.d.map(function(x){return '<p>'+x+'</p>'}).join('')+
+  '<div class="caja"><h3>Lo que respondiste</h3><ul style="color:#334155;font-size:14.5px">'+lecturas+'</ul></div>'+
+  '<div class="caja"><h3>'+T.t+'</h3><p>'+T.p+'</p>'+luces(sem)+(extra?'<p style="margin:14px 0 0;font-weight:700">Y en tus chats:</p>'+luces(extra):'')+'<p style="font-size:13px;margin:10px 0 0">Son referencias para orientarte. Tu número depende de tu margen y de tu rubro.</p></div>'+
+  '<div class="caja"><h3>5 consejos para tu perfil</h3><p style="font-size:13px">Toca cada uno para abrirlo.</p>'+P.tips.map(function(t,n){return '<details'+(n===0?' open':'')+'><summary>'+(n+1)+'. '+t[0]+'</summary><p>'+t[1]+'</p></details>'}).join('')+'</div>'+
+  '<div class="caja"><h3>'+CANAL[canal][0]+'</h3><p>'+CANAL[canal][1]+'</p><h3 style="margin-top:16px">Según tu inversión</h3><p>'+GASTO[val('gasto')]+'</p>'+
+  (paciencia==='no'?'<h3 style="margin-top:16px">Sobre las 96 horas</h3><p>Dijiste que te cuesta esperar. Escribe antes de publicar qué día vas a mirar y con qué número vas a apagar, y no entres a editar antes.</p>':'')+'</div>'+
+  '<div class="caja oscura"><h3>Tu plan para esta semana</h3>'+P.semana.map(function(s,n){return '<label class="check"><input type="checkbox"><span><strong>'+s[0]+':</strong> '+s[1]+'</span></label>'}).join('')+'</div>'+
+  cta);
+ app.querySelectorAll('.cta').forEach(function(a){a.addEventListener('click',function(){track('QuizClicOferta')})});
+}
+btnR.onclick=portada;
+document.addEventListener('keydown',function(e){var n='abcd'.indexOf(e.key.toLowerCase()); var b=app.querySelectorAll('.op'); if(n>=0&&b[n]&&!e.ctrlKey&&!e.metaKey)b[n].click()});
+portada();
+</script>
+</body>
+</html>
