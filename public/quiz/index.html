@@ -196,7 +196,7 @@ function perfil(){
  var max=Math.max(p.A,p.B,p.C), t=val('tiempo');
  return p[t]===max ? t : ['B','A','C'].filter(function(k){return p[k]===max})[0];
 }
-function delega(){return perfil()==='A' && val('tiempo')==='A'}
+function delega(){return val('tiempo')==='A'}
 function resultadoDelegar(){
  var P=PERFILES.A;
  track('QuizCompletado');
